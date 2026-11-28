@@ -19,6 +19,7 @@ function replay(category: string, reply: (step: string) => string, facts0: Facts
   for (let i = 0; i < 40; i++) {
     const n = planNext(facts, answers, category);
     if (n === "submit") return { asked, facts, done: true };
+    if (n === "no_name") return { asked, facts, done: false };
     const s: Step = n === "confirm" ? { step: "confirm", prompt: confirmLine(facts) } : n;
     asked.push(s);
     const text = reply(s.step);
@@ -62,7 +63,7 @@ test("FIRM-A1: a capitalised business name with a how-I-asked word is a name; th
   for (const t of ["Contact Realty", "Called Home Properties", "Text Plus Wireless", "Sent Right Movers LLC"]) {
     assert.equal(isNameLike(t), true, t);
   }
-  for (const t of ["Emailed and called", "called", "yes", "Called", "emailed them", "Called them twice", "I Called Them", "Contact"]) {
+  for (const t of ["Emailed and called", "called", "yes", "Called", "emailed them", "Called them twice", "I Called Them", "Contact", "no idea", "No clue."]) {
     assert.equal(isNameLike(t), false, t);
   }
 });

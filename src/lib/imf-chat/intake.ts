@@ -182,7 +182,7 @@ function isBusinessNameWithAskWord(t: string): boolean {
   if (!words.every((w) => /^[A-Z0-9&]/.test(w))) return false;
   return words.some((w) => !HOW_ASKED_WORD.test(w) && !FILLER_WORD.test(w));
 }
-const NON_ANSWER = /^(?:yes|yep|yeah|y|no|nope|n|ok|okay|idk|i don'?t know|dunno|not sure|unsure|none|nothing|n\/a|na)[.!]?$/i;
+const NON_ANSWER = /^(?:yes|yep|yeah|y|no|nope|n|ok|okay|idk|i don'?t know|dunno|no idea|no clue|not sure|unsure|none|nothing|n\/a|na)[.!]?$/i;
 
 /** True only for something that reads like a name, never a complaint sentence or a bare role. */
 export function isNameLike(text: string): boolean {
@@ -410,7 +410,10 @@ const ALL_CLEAR = "(?:yes|yep|yeah|y|ok|okay|correct|right|good|fine|all good|lo
 const NOTHING_TO_FIX = new RegExp(`^${ALL_CLEAR}(?:[\\s,.!-]+${ALL_CLEAR})*[\\s.!]*$`, "i");
 
 /** Next question: skip known answers, at most one `<step>_more` per step, then confirm, then submit. */
-export function planNext(facts: Facts, answered: Answers, category: string | null | undefined): NextStep | "confirm" | "submit" {
+export const RECIPIENT_PROMPT = "A letter needs a named recipient. Who should it go to? A business name is fine.";
+export const NO_NAME_LINE = "I can't write the letter without a name to send it to. If you find their name, start again and I'll pick it up from there.";
+
+export function planNext(facts: Facts, answered: Answers, category: string | null | undefined): NextStep | "confirm" | "submit" | "no_name" {
   for (const s of stepsFor(category)) {
     const a = answered[s.id];
     if (a === undefined) {
@@ -420,6 +423,10 @@ export function planNext(facts: Facts, answered: Answers, category: string | nul
     if (answered[s.id + "_more"] === undefined && s.thin(a, facts)) {
       return { step: s.id + "_more", prompt: s.more(facts), kind: "text" };
     }
+  }
+  // FIRM-A1 (2): a letter needs a named recipient. With none, ask once more; still none -> no letter.
+  if (!(facts.counterparty && isNameLike(facts.counterparty))) {
+    return answered.recipient === undefined ? { step: "recipient", prompt: RECIPIENT_PROMPT, kind: "text" } : "no_name";
   }
   const c = answered.confirm;
   if (c === undefined) return "confirm";
@@ -451,7 +458,7 @@ export function applyAnswer(facts: Facts, step: string, text: string): Facts {
     case "story":
       f = mergeFacts(f, guardFacts(rulesExtract(t, { state: f.state, category: f.category })));
       break;
-    case "counterparty":
+    case "counterparty": case "recipient":
       if (isNameLike(t)) f.counterparty = t;
       break;
     case "address":

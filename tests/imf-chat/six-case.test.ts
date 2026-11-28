@@ -34,7 +34,7 @@ async function runCase(state: string, category: string, script: Script, ordered?
   const asked: Nx[] = [];
   let storyFacts: Record<string, unknown> = {};
   const queue = ordered ? [...ordered] : null; // literal replies in order, regardless of the question
-  for (let i = 0; i < 30 && next.step !== "submit"; i++) {
+  for (let i = 0; i < 30 && next.step !== "submit" && next.kind !== "end"; i++) {
     asked.push(next);
     const a = queue && queue.length ? queue.shift()! : script[next.step];
     assert.ok(a !== undefined, `no scripted answer for ${next.step}`);
@@ -73,6 +73,7 @@ const confirmOf = (r: Awaited<ReturnType<typeof runCase>>) => r.asked.find((n) =
 
 test("case 1 Nick's shape: story, then 'Pay me', then 'Emailed and called' as the next two replies", async () => {
   const r = await runCase("AZ", "deposit", {
+    recipient: "Desert Sun Rentals",
     address: "12 Palm Rd, Tempe, AZ 85281",
     moveout: "2025",
     asked: "Emailed and called",
@@ -86,11 +87,36 @@ test("case 1 Nick's shape: story, then 'Pay me', then 'Emailed and called' as th
   assert.deepEqual(r.storyFacts.amount_usd, 3000);
   assert.equal(r.storyFacts.counterparty_role, "landlord");
   assert.deepEqual(r.steps.slice(0, 3), ["story", "counterparty", "counterparty_more"]);
-  // neither reply is a name: the letter is never addressed to "Pay me" or "Emailed and called"
-  assert.equal(r.row.counterparty, null);
+  // neither reply is a name: the letter is never addressed to "Pay me" or "Emailed and called".
+  // FIRM-A1 (2): with no name, the visitor is asked once more before the confirm line; the name given there is used.
+  const rec = r.asked.find((n) => n.step === "recipient");
+  assert.ok(rec, r.steps.join(","));
+  assert.equal(rec!.prompt, "A letter needs a named recipient. Who should it go to? A business name is fine.");
+  assert.equal(r.steps[r.steps.indexOf("recipient") + 1], "confirm");
+  assert.equal(r.row.counterparty, "Desert Sun Rentals");
   common(r, ["amount"]);
-  assert.match(confirmOf(r), /^So far: your landlord, Arizona, a \$3,000 deposit, moved out in October 2025/);
+  assert.match(confirmOf(r), /^So far: Desert Sun Rentals, Arizona, a \$3,000 deposit, moved out in October 2025/);
 });
+
+test("case 7 FIRM-A1: the visitor never names anyone -> asked once more, then no submit", async () => {
+  const r = await runCase("NV", "other", {
+    story: "The gym keeps charging my card $60 a month after I cancelled in August 2025.",
+    counterparty: "not sure",
+    counterparty_more: "I don't know their real name",
+    recipient: "no idea",
+    want: "Stop charging me and refund $180",
+    tried: "I called them twice",
+  });
+  assert.equal(r.steps.filter((s) => s === "recipient").length, 1, "asked once more, only once");
+  assert.ok(!r.steps.includes("confirm"), r.steps.join(","));
+  const end = r.asked.at(-1)!;
+  assert.equal(end.step, "recipient");
+  assert.equal(r.row.counterparty, null);
+  assert.equal(r.submit.status, 400);
+  assert.equal(r.submit.body.error, "intake_incomplete");
+  assert.equal(r.jobs.length, 0, "no letter is queued");
+});
+
 
 test("case 2 deposit story that gives everything: straight to the confirm line", async () => {
   const story =

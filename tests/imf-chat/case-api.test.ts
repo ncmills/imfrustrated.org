@@ -395,3 +395,18 @@ test("F1 generic category: story facts skip the amount step; the old fixed order
   assert.deepEqual(asked.map((n) => n.step), ["story", "counterparty", "want", "tried", "confirm"]);
   assert.equal(only(h).amount_usd, 240);
 });
+
+test("FIRM-A1 (2): submit requires a stored counterparty, not just text typed at the counterparty step", async () => {
+  const h = harness();
+  const t = await h.create();
+  assert.equal((await h.turn(t, "state", "CA")).status, 200);
+  assert.equal((await h.turn(t, "safety", { danger: false, deadline: false, lawyer: false })).status, 200);
+  assert.equal((await h.turn(t, "category", "deposit")).status, 200);
+  assert.equal((await h.turn(t, "story", "They kept my $1,250 deposit after I moved out.")).status, 200);
+  assert.equal((await h.turn(t, "counterparty", "Emailed and called")).status, 200);
+  assert.equal(only(h).counterparty, null);
+  const r = await h.turn(t, "submit");
+  assert.equal(r.status, 400);
+  assert.equal(r.body.error, "intake_incomplete");
+  assert.equal(h.store.jobs.length, 0);
+});

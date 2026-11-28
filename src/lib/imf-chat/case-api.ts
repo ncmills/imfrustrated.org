@@ -8,7 +8,7 @@ import { CRISIS_CARD, RESOURCES_LINE, crisisTierTurns } from "./crisis";
 import { chatEnabled, chatIsPublic } from "./flags";
 import { redact } from "./redact";
 import {
-  applyAnswer, confirmLine, guardFacts, mergeFacts, planNext, rulesExtract, stepsFor,
+  NO_NAME_LINE, RECIPIENT_PROMPT, applyAnswer, confirmLine, guardFacts, isNameLike, mergeFacts, planNext, rulesExtract, stepsFor,
   type Answers, type ExtractPass, type Facts,
 } from "./intake";
 import type { CaseRow, ChatStore } from "./store";
@@ -24,7 +24,7 @@ export const STATES = new Set(
 export const CATEGORIES = new Set(["deposit", "refund", "wages", "credit", "repair", "insurance", "other"]);
 // IFDO-INTAKE-ASK-MISSING: every step the planner (intake.planNext) can ask, plus its one follow-up.
 const PLAN_STEPS = ["story", "counterparty", "address", "moveout", "amount", "asked", "forwarding", "deductions", "want", "dates", "tried"];
-const TEXT_STEPS = new Set([...PLAN_STEPS, ...PLAN_STEPS.map((s) => s + "_more"), "confirm", "confirm_more"]);
+const TEXT_STEPS = new Set([...PLAN_STEPS, ...PLAN_STEPS.map((s) => s + "_more"), "recipient", "confirm", "confirm_more"]);
 const CONTROL_STEPS = new Set(["state", "safety", "category", "submit"]);
 const TURN_MAX = 2000;
 const STORY_MAX = 6000;
@@ -76,6 +76,7 @@ function answersFrom(turns: CaseRow["turns"]): Answers {
 function planned(facts: Facts, answers: Answers, category: string | null): Next {
   const n = planNext(facts, answers, category);
   if (n === "submit") return NEXT.submit;
+  if (n === "no_name") return { step: "no_name", prompt: NO_NAME_LINE, kind: "end" };
   if (n === "confirm") return { step: "confirm", prompt: confirmLine(facts), kind: "text" };
   return n;
 }
@@ -83,6 +84,7 @@ function planned(facts: Facts, answers: Answers, category: string | null): Next 
 function promptFor(step: string, f: Facts, category: string | null): string {
   if (step === "confirm") return confirmLine(f);
   if (step === "confirm_more") return "Thanks, noted. Anything else to fix?";
+  if (step === "recipient") return RECIPIENT_PROMPT;
   const base = step.replace(/_more$/, "");
   const def = stepsFor(category).find((s) => s.id === base);
   if (!def) return step;
@@ -293,7 +295,8 @@ async function stop(store: ChatStore, id: string, status: string, reason: string
 }
 
 async function submit(store: ChatStore, c: CaseRow, key: string, test: boolean, bypass: boolean, now: number): Promise<ApiOut> {
-  const named = !!c.counterparty || c.turns.some((t) => (t.step === "counterparty" || t.step === "counterparty_more") && t.text);
+  // FIRM-A1 (2): a stored, name-like counterparty is required; text typed at the counterparty step is not enough.
+  const named = !!c.counterparty && isNameLike(c.counterparty);
   if (!named || !c.turns.some((t) => t.step === "story")) return err(400, "intake_incomplete");
   // Per-IP case caps: skipped only for a beta test request (valid beta token + test header) or a
   // review fixture. The public site-wide letters-per-day cap is skipped ONLY for a beta test request
