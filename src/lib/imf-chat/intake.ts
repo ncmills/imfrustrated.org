@@ -191,14 +191,19 @@ function isBusinessNameWithAskWord(t: string): boolean {
 const NON_ANSWER = /^(?:yes|yep|yeah|y|no|nope|n|ok|okay|idk|i don'?t know|dunno|no idea|no clue|not sure|unsure|none|nothing|n\/a|na)[.!]?$/i;
 
 /** True only for something that reads like a name, never a complaint sentence or a bare role. */
+const BUSINESS_SUFFIX = /[A-Za-z0-9&.,'-]\s+(?:LLC|L\.L\.C\.|Inc\.?|Incorporated|Ltd\.?|LLP|PLLC|LP|Corp\.?|Corporation|Co\.?|Company|P\.?C\.?)$/i;
+const HOW_ASKED_START = /^(?:emailed|called|texted|messaged|wrote|asked|told|phoned|contacted)\b/i;
 export function isNameLike(text: string): boolean {
   const t = String(text ?? "").trim().replace(/\s+/g, " ");
-  if (t.length < 2 || t.length > 60) return false;
-  if (t.split(" ").length > 6) return false;
+  if (t.length < 2 || t.length > 80) return false;
   if (/[?!]/.test(t)) return false;
+  // A name ending in a business form is a business name ("We Buy Houses LLC", "Law Offices of ... LLP").
+  if (BUSINESS_SUFFIX.test(t) && t.split(" ").length <= 10 && !HOW_ASKED_START.test(t)) return true;
+  if (t.length > 60 || t.split(" ").length > 6) return false;
   if (ROLE_ONLY.test(t)) return false;
   if (NON_ANSWER.test(t)) return false;
-  if (COMPLAINT.test(t)) return false;
+  // A hyphenated brand ("Pay-Less Shoes") is one word, not the verb "pay".
+  if (COMPLAINT.test(t.replace(/\b[A-Za-z]+-[A-Za-z]+\b/g, "Brand"))) return false;
   if (HOW_ASKED.test(t) && !isBusinessNameWithAskWord(t)) return false;
   return /[a-z]/i.test(t);
 }
@@ -420,7 +425,7 @@ export function deadlineOffer(today: Date = new Date()): { iso: string; shown: s
   const iso = isoOf(new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()) + 14 * DAY_MS));
   return { iso, shown: shownIso(iso) };
 }
-const ACCEPT = /^(?:yes|yep|yeah|y|ok|okay|sure|fine|that works|sounds good|good)[\s.!]*$/i;
+const ACCEPT = /^(?:yes|yep|yeah|y|ok|okay|sure|fine|that works|sounds good|good|that one|do that)[\s.!]*$/i;
 const DECLINE = /^(?:no|nope|n|none|nothing|not sure|unsure|no idea|idk|i don'?t know|dunno|skip|n\/a|na|no deadline|no thanks|no next step)[\s.!]*$/i;
 
 /** ISO date, null (declined) or undefined (unclear: one follow-up). A typed date must be a real day, today or later. */
@@ -465,6 +470,10 @@ export function resolveNextStep(text: string, category: string | null | undefine
   const t = String(text ?? "").trim().replace(/\s+/g, " ");
   const opts = nextStepOptions(category);
   if (!t || DECLINE.test(t)) return null;
+  // "yes" to a one-option list picks it; with several options it is unclear (one follow-up).
+  if (ACCEPT.test(t)) return opts.length === 1 ? opts[0].short : undefined;
+  // "I won't go to court" names an option only to refuse it: unclear, ask again.
+  if (/\b(?:won'?t|will not|wouldn'?t|don'?t|do not|not|never|no)\b[^.]*\b(?:court|small[\s-]*claims?|cfpb|ftc|labou?r)\b/i.test(t)) return undefined;
   const num = t.match(/^#?(\d{1,2})[.)]?$/);
   if (num) return opts[Number(num[1]) - 1]?.short;
   const hit = opts.filter((o) => o.match.test(t));

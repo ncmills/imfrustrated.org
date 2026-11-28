@@ -37,7 +37,7 @@ function harness(env: Env = ENV, opts: { extract?: ExtractPass } = {}) {
     assert.equal((await turn(t, "story", "They kept my $1,250 deposit after I moved out.", hdrs, ip)).status, 200);
     return turn(t, "submit", undefined, hdrs, ip);
   };
-  return { store, call, tick, create, turn, toStory, fullCase };
+  return { store, call, tick, create, turn, toStory, fullCase, clock: () => now };
 }
 const only = (s: ReturnType<typeof harness>) => [...s.store.cases.values()][0];
 
@@ -294,7 +294,7 @@ async function replay(h: ReturnType<typeof harness>, answers: Record<string, str
     assert.equal(r.status, 200, JSON.stringify(r.body));
     seen.push({ step: next.step, counterparty: only(h).counterparty });
     // the resume poll's planner agrees with the turn handler's
-    assert.deepEqual(nextStepFor(only(h)), r.body.next);
+    assert.deepEqual(nextStepFor(only(h), h.clock()), r.body.next);
     next = r.body.next as Nx;
   }
   return { t, asked, seen, submit: () => h.turn(t, "submit") };
@@ -383,7 +383,7 @@ test("F2 seam: an injected extract pass is used for the story, and its counterpa
   assert.equal(only(h).counterparty, null);
   assert.equal(only(h).amount_usd, 777);
   assert.equal((r.body.next as Nx).step, "counterparty");
-  assert.deepEqual(nextStepFor(only(h)), r.body.next, "the poll replays the stored pass output, no second call");
+  assert.deepEqual(nextStepFor(only(h), h.clock()), r.body.next, "the poll replays the stored pass output, no second call");
   assert.equal(calls.length, 1);
 });
 

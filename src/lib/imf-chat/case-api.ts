@@ -102,7 +102,12 @@ function promptFor(step: string, f: Facts, category: string | null, now: number 
 export function offerBase(turns: CaseRow["turns"] | undefined, now: number): number {
   const at = (turns ?? []).find((t) => t.step === "story")?.at;
   const ms = at ? Date.parse(at) : NaN;
-  return Number.isFinite(ms) ? ms : now;
+  if (!Number.isFinite(ms)) return now;
+  // A case resumed after the offered date has passed must never offer (or accept) it: count from today
+  // instead. Until then the story time stands, so the turn handler and every resume poll agree.
+  const d = new Date(now);
+  const today = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  return ms + 14 * 86400000 < today ? today : ms;
 }
 /** U6 resume: the planner's next step for this intake case, by the same rules handleCaseTurn uses. */
 export function nextStepFor(c: Pick<CaseRow, "state" | "category" | "turns">, now: number = Date.now()): Next {

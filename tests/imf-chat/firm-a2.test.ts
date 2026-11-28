@@ -86,3 +86,26 @@ test("confirm line includes the deadline and next step when set, nothing when de
     "So far: Desert Sun Rentals, Arizona, a $3,000 deposit. Fix anything that's wrong.");
   assert.equal(stepOf(planNext({ ...KNOWN, deadline: null, next_step: null }, { story: STORY, deadline: "no", next_step: "no" }, "deposit", { today: TODAY })), "confirm");
 });
+
+// ---- review fixes (REVIEW-1325 ifdo74-76): yes, refusals, business names, a passed offer
+import { resolveNextStep as rns, isNameLike as nl } from "../../src/lib/imf-chat/intake";
+import { offerBase as ob } from "../../src/lib/imf-chat/case-api";
+
+test("next step: yes picks the only option; with several it is unclear; refusing court is not picking it", () => {
+  assert.equal(rns("yes", "deposit"), "small claims court");
+  assert.equal(rns("ok", "credit"), undefined);
+  assert.equal(rns("I won't go to court", "deposit"), undefined);
+  assert.equal(rns("not small claims", "credit"), undefined);
+  assert.equal(rns("1", "credit"), "small claims court");
+});
+
+test("names: a business form or a hyphenated brand is a name; how-I-asked text is not", () => {
+  for (const s of ["We Buy Houses LLC", "Pay-Less Shoes", "Law Offices of Smith Jones and Brown LLP", "Contact Realty", "Acme Property Management Inc."]) assert.equal(nl(s), true, s);
+  for (const s of ["Emailed and called", "Emailed them LLC", "they won't pay"]) assert.equal(nl(s), false, s);
+});
+
+test("deadline offer: a resumed case whose offer has passed counts from today, never a past date", () => {
+  const story = [{ step: "story", text: "x", at: new Date(Date.UTC(2026, 10, 1, 12)).toISOString() }] as never;
+  assert.equal(ob(story, Date.UTC(2026, 10, 2, 9)), Date.UTC(2026, 10, 1, 12));
+  assert.equal(ob(story, Date.UTC(2026, 10, 21, 9)), Date.UTC(2026, 10, 21));
+});
