@@ -228,8 +228,8 @@ export default function FreeToolsPage() {
                   This tool generates a self-prepared will. It is not legal advice and does not replace
                   consultation with a licensed estate-planning attorney for complex situations (significant
                   assets, blended families, special-needs beneficiaries, business interests, or contested
-                  family dynamics). For situations like those, email{" "}
-                  <span className="text-sage">info@imfrustrated.org</span> for a free conversation first.
+                  family dynamics). For situations like those, please speak with a licensed estate-planning
+                  attorney or your local legal aid office.
                 </p>
               </a>
             </Reveal>

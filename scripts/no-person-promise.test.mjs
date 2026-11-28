@@ -13,7 +13,7 @@ const PROMISE =
 // Scoped to site copy; src/data letter bodies are demands the user sends to third parties, not IFDO promises.
 const REPLY_TIME =
   /(reply|respond|answer|hear back|get back|check back|back to you|response)\b[^.\n]{0,60}\bwithin (a|an|one|two|three|few|\d+)\b[ a-z]{0,12}(hour|day|week)s?|\bwithin (a|an|one|two|three|few|\d+)\b[ a-z]{0,12}(hour|day|week)s?\b[^.\n]{0,40}(reply|respond|answer|hear back|get back|check back)|(usually|typically) within (a|an|one|two|few|\d+)\b[ a-z]{0,12}(hour|day|week)s?/i;
-const JSONLD_PROMISE = /get back to you|set up a conversation|a (real )?(person|human) (will|reads?|replies|responds)|we(['’]ll| will) (reply|call|talk)/i;
+const JSONLD_PROMISE = /get back to you|set up a conversation|a (real )?(person|human) (will|reads?|replies|responds)|we(['’]ll| will) (reply|call|talk)|someone who understands the law|free conversation|honest conversation/i;
 const COPY_DIRS = ["src/app", "src/components", "src/lib/imf-chat"];
 
 const walk = (dir) =>
@@ -59,7 +59,13 @@ test("positive control: reply-time and JSON-LD promise matchers catch the retire
   for (const bad of [
     "We'll get back to you and set up a conversation.",
     "A real person will reply.",
+    "just an honest conversation with someone who understands the law and wants to help.",
+    "email info@imfrustrated.org for a free conversation first.",
   ]) assert.match(bad, JSONLD_PROMISE, bad);
+  for (const ok of [
+    "Our tools are completely free. There is no commitment, no invoice, and no judgment.",
+    "email info@imfrustrated.org, or speak with a licensed estate-planning attorney or legal aid.",
+  ]) assert.doesNotMatch(ok, JSONLD_PROMISE, ok);
   for (const ok of ["Messages go to our inbox.", "Keep this link and check back.", "respond within thirty days of receipt"])
     assert.doesNotMatch(ok, REPLY_TIME, ok);
 });
