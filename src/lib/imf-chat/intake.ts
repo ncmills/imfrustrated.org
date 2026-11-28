@@ -287,12 +287,14 @@ const COUNTERPARTY: StepDef = {
   known: (f) => !!f.counterparty && isNameLike(f.counterparty),
   thin: (_a, f) => !(f.counterparty && isNameLike(f.counterparty)),
 };
+/** "None", "no money", "nothing", "$0": a full answer that there is no amount at stake. */
+const NO_MONEY = /^\s*(?:none|nothing|zero|\$?0|no money|no amount|not about (?:the )?money|n\/a)\b/i;
 const AMOUNT: StepDef = {
   id: "amount",
   prompt: (f) => (f.category === "deposit" ? "How much was the deposit?" : "How much money is involved?"),
   more: () => "Roughly how much, in dollars? An estimate is fine.",
   known: (f) => f.amount_usd != null,
-  thin: (_a, f) => f.amount_usd == null,
+  thin: (a, f) => f.amount_usd == null && !NO_MONEY.test(a),
 };
 
 export const DEPOSIT_STEPS: StepDef[] = [
