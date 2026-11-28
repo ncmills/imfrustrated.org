@@ -365,7 +365,9 @@ export function stepsFor(category: string | null | undefined): StepDef[] {
   return [STORY_STEP, ...(category === "deposit" ? DEPOSIT_STEPS : GENERIC_STEPS)];
 }
 
-const NOTHING_TO_FIX = /^(?:yes|yep|yeah|y|ok|okay|correct|right|good|fine|all good|looks (?:good|right|fine)|that'?s (?:right|correct|all)|no|nope|none|nothing|no changes?)\b/i;
+// The WHOLE reply must be an all-clear: "No, the deposit was $2,400" starts with "no" but is a correction.
+const ALL_CLEAR = "(?:yes|yep|yeah|y|ok|okay|correct|right|good|fine|all good|looks (?:good|right|fine)|that'?s (?:right|correct|all|it)|no|nope|none|nothing|no changes?|nothing to (?:fix|change)|thanks|thank you)";
+const NOTHING_TO_FIX = new RegExp(`^${ALL_CLEAR}(?:[\\s,.!-]+${ALL_CLEAR})*[\\s.!]*$`, "i");
 
 /** Next question: skip known answers, at most one `<step>_more` per step, then confirm, then submit. */
 export function planNext(facts: Facts, answered: Answers, category: string | null | undefined): NextStep | "confirm" | "submit" {
