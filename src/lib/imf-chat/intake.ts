@@ -169,7 +169,8 @@ function niceDate(d: string): string {
 // ---------------------------------------------------------------- names
 
 const ROLE_ONLY = /^(?:the |my |our |a )?(?:landlord|landlady|property manager|manager|owner|company|business|boss|employer|store|shop|insurer|insurance company|contractor|him|her|them|he|she|they|it)$/i;
-const COMPLAINT = /\b(?:wont|won't|will not|wouldn't|refus\w*|owe[sd]?|pay|paid|give|gave|keep\w*|kept|return\w*|didn't|did not|doesn't|does not|isn't|stole|charged|ignor\w*|my|me|i|i'm|we|was|were|is|are|has|have|had)\b/i;
+const COMPLAINT = /\b(?:wont|won't|will not|wouldn't|refus\w*|owe[sd]?|pay|paid|give|gave|keep\w*|kept|return\w*|didn't|did not|doesn't|does not|isn't|stole|charged|ignor\w*|my|me|i|i'm|we|was|were|is|are|has|have|had|email\w*|call\w*|text\w*|asked|ask|sent|send|told|tell|wrote|write|contact\w*|tried|try)\b/i;
+const NON_ANSWER = /^(?:yes|yep|yeah|y|no|nope|n|ok|okay|idk|i don'?t know|dunno|not sure|unsure|none|nothing|n\/a|na)[.!]?$/i;
 
 /** True only for something that reads like a name, never a complaint sentence or a bare role. */
 export function isNameLike(text: string): boolean {
@@ -178,6 +179,7 @@ export function isNameLike(text: string): boolean {
   if (t.split(" ").length > 6) return false;
   if (/[?!]/.test(t)) return false;
   if (ROLE_ONLY.test(t)) return false;
+  if (NON_ANSWER.test(t)) return false;
   if (COMPLAINT.test(t)) return false;
   return /[a-z]/i.test(t);
 }
