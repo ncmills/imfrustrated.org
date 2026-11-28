@@ -85,7 +85,7 @@ export default function IntakeForm() {
           Dear friend,
         </p>
         <p className="font-serif italic text-ink text-lg md:text-xl leading-[1.55]">
-          Thanks for writing. We&rsquo;ll try to email you a draft self-help letter you can edit and send yourself. If we can&rsquo;t help with your situation, we&rsquo;ll tell you. It&rsquo;s legal information, not legal advice; no one acts as your lawyer.
+          Thanks for writing. We&rsquo;ll try to email you a draft self-help letter you can edit and send yourself. If we can&rsquo;t help with your situation, we may tell you so, but we can&rsquo;t promise a reply. It&rsquo;s legal information, not legal advice; no one acts as your lawyer.
         </p>
         <p className="script text-[2rem] md:text-[2.25rem] leading-tight mt-7 -rotate-1">
           With thanks,

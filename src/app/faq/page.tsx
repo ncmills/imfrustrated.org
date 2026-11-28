@@ -33,7 +33,7 @@ const FAQS: { question: string; answer: string }[] = [
   {
     question: "What if no letter fits?",
     answer:
-      "If you can't find a letter that fits, you can tell us what happened using the form on our home page, and we'll try to email you a draft self-help letter you can edit and send yourself. If we can't help with your situation, we'll tell you. This is legal information, not legal advice.",
+      "If you can't find a letter that fits, you can tell us what happened using the form on our home page, and we'll try to email you a draft self-help letter you can edit and send yourself. If we can't help with your situation, we may tell you so, but we can't promise a reply. This is legal information, not legal advice.",
   },
   {
     question: "What's the catch?",
