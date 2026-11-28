@@ -25,7 +25,13 @@ export type Facts = {
   deductions?: string | null;
   want?: string | null;
   tried?: string | null;
+  /** FIRM-A2: ISO yyyy-mm-dd the visitor agreed to; null = declined; undefined = not asked yet. */
+  deadline?: string | null;
+  /** FIRM-A2: the next step the visitor picked or typed; null = declined; undefined = not asked yet. */
+  next_step?: string | null;
 };
+/** FIRM-A2: the clock (deadline offer) and the category (next-step options) a step may need. */
+export type PlanOpts = { today?: Date; category?: string | null };
 export type Answers = Record<string, string>;
 export type ExtractCtx = { state?: string | null; category?: string | null };
 export type ExtractPass = (text: string, ctx: ExtractCtx) => Facts | Promise<Facts>;
@@ -169,18 +175,36 @@ function niceDate(d: string): string {
 // ---------------------------------------------------------------- names
 
 const ROLE_ONLY = /^(?:the |my |our |a )?(?:landlord|landlady|property manager|manager|owner|company|business|boss|employer|store|shop|insurer|insurance company|contractor|him|her|them|he|she|they|it)$/i;
-const COMPLAINT = /\b(?:wont|won't|will not|wouldn't|refus\w*|owe[sd]?|pay|paid|give|gave|keep\w*|kept|return\w*|didn't|did not|doesn't|does not|isn't|stole|charged|ignor\w*|my|me|i|i'm|we|was|were|is|are|has|have|had|email\w*|call\w*|text\w*|asked|ask|sent|send|told|tell|wrote|write|contact\w*|tried|try)\b/i;
-const NON_ANSWER = /^(?:yes|yep|yeah|y|no|nope|n|ok|okay|idk|i don'?t know|dunno|not sure|unsure|none|nothing|n\/a|na)[.!]?$/i;
+const COMPLAINT = /\b(?:wont|won't|will not|wouldn't|refus\w*|owe[sd]?|pay|paid|give|gave|keep\w*|kept|return\w*|didn't|did not|doesn't|does not|isn't|stole|charged|ignor\w*|my|me|i|i'm|we|was|were|is|are|has|have|had)\b/i;
+/** How-I-asked words: a complaint on their own ("called them"), but legal inside a business name ("Contact Realty"). */
+const HOW_ASKED = /\b(?:email\w*|call\w*|text\w*|asked|ask|sent|send|told|tell|wrote|write|contact\w*|tried|try)\b/i;
+const HOW_ASKED_WORD = /^(?:email\w*|call\w*|text\w*|asked|ask|sent|send|told|tell|wrote|write|contact\w*|tried|try)$/i;
+const FILLER_WORD = /^(?:them|him|her|it|they|back|twice|again|once|and|or|then|but|the|a|to)$/i;
+
+/** A capitalised multi-word name ("Called Home Properties") with at least one real name word beside the how-I-asked word. */
+function isBusinessNameWithAskWord(t: string): boolean {
+  const words = t.replace(/[,.]/g, " ").split(" ").filter(Boolean);
+  if (words.length < 2) return false;
+  if (!words.every((w) => /^[A-Z0-9&]/.test(w))) return false;
+  return words.some((w) => !HOW_ASKED_WORD.test(w) && !FILLER_WORD.test(w));
+}
+const NON_ANSWER = /^(?:yes|yep|yeah|y|no|nope|n|ok|okay|idk|i don'?t know|dunno|no idea|no clue|not sure|unsure|none|nothing|n\/a|na)[.!]?$/i;
 
 /** True only for something that reads like a name, never a complaint sentence or a bare role. */
+const BUSINESS_SUFFIX = /[A-Za-z0-9&.,'-]\s+(?:LLC|L\.L\.C\.|Inc\.?|Incorporated|Ltd\.?|LLP|PLLC|LP|Corp\.?|Corporation|Co\.?|Company|P\.?C\.?)$/i;
+const HOW_ASKED_START = /^(?:emailed|called|texted|messaged|wrote|asked|told|phoned|contacted)\b/i;
 export function isNameLike(text: string): boolean {
   const t = String(text ?? "").trim().replace(/\s+/g, " ");
-  if (t.length < 2 || t.length > 60) return false;
-  if (t.split(" ").length > 6) return false;
+  if (t.length < 2 || t.length > 80) return false;
   if (/[?!]/.test(t)) return false;
+  // A name ending in a business form is a business name ("We Buy Houses LLC", "Law Offices of ... LLP").
+  if (BUSINESS_SUFFIX.test(t) && t.split(" ").length <= 10 && !HOW_ASKED_START.test(t)) return true;
+  if (t.length > 60 || t.split(" ").length > 6) return false;
   if (ROLE_ONLY.test(t)) return false;
   if (NON_ANSWER.test(t)) return false;
-  if (COMPLAINT.test(t)) return false;
+  // A hyphenated brand ("Pay-Less Shoes") is one word, not the verb "pay".
+  if (COMPLAINT.test(t.replace(/\b[A-Za-z]+-[A-Za-z]+\b/g, "Brand"))) return false;
+  if (HOW_ASKED.test(t) && !isBusinessNameWithAskWord(t)) return false;
   return /[a-z]/i.test(t);
 }
 
@@ -388,8 +412,98 @@ export const GENERIC_STEPS: StepDef[] = [
   textStep("tried", "What have you already tried?", "Who did you contact, how, and roughly when?"),
 ];
 
-export function stepsFor(category: string | null | undefined): StepDef[] {
-  return [STORY_STEP, ...(category === "deposit" ? DEPOSIT_STEPS : GENERIC_STEPS)];
+// ---------------------------------------------------------------- FIRM-A2: deadline + next step
+
+const DAY_MS = 86_400_000;
+const isoOf = (d: Date) => d.toISOString().slice(0, 10);
+const shownIso = (iso: string) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${MONTH_NAMES[m - 1]} ${d}, ${y}`;
+};
+/** The date offered: today + 14 days (UTC calendar day). */
+export function deadlineOffer(today: Date = new Date()): { iso: string; shown: string } {
+  const iso = isoOf(new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()) + 14 * DAY_MS));
+  return { iso, shown: shownIso(iso) };
+}
+const ACCEPT = /^(?:yes|yep|yeah|y|ok|okay|sure|fine|that works|sounds good|good|that one|do that)[\s.!]*$/i;
+const DECLINE = /^(?:no|nope|n|none|nothing|not sure|unsure|no idea|idk|i don'?t know|dunno|skip|n\/a|na|no deadline|no thanks|no next step)[\s.!]*$/i;
+
+/** ISO date, null (declined) or undefined (unclear: one follow-up). A typed date must be a real day, today or later. */
+export function resolveDeadline(text: string, today: Date = new Date()): string | null | undefined {
+  const t = String(text ?? "").trim();
+  if (ACCEPT.test(t)) return deadlineOffer(today).iso;
+  if (DECLINE.test(t)) return null;
+  const m = [...t.matchAll(dateRegex())][0];
+  if (!m) return undefined;
+  let y: number | null = null, mo: number, d: number;
+  if (m[1]) { y = Number(m[1]); mo = Number(m[2]); d = Number(m[3]); }
+  else if (m[4]) { mo = Number(m[4]); d = Number(m[5]); if (m[6]) y = m[6].length === 2 ? 2000 + Number(m[6]) : Number(m[6]); }
+  else if (m[7] && m[8]) { mo = MONTHS.indexOf(m[7].toLowerCase().slice(0, 3)) + 1; d = Number(m[8]); if (m[9]) y = Number(m[9]); }
+  else return undefined; // a month with no day is not a deadline
+  const start = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
+  const at = (yy: number) => {
+    const x = new Date(Date.UTC(yy, mo - 1, d));
+    return x.getUTCMonth() === mo - 1 && x.getUTCDate() === d ? x : null;
+  };
+  let when = at(y ?? today.getUTCFullYear());
+  if (when && y == null && when.getTime() < start) when = at(today.getUTCFullYear() + 1);
+  if (!when || when.getTime() < start) return undefined;
+  return isoOf(when);
+}
+
+export type NextOption = { label: string; short: string; match: RegExp };
+const SMALL_CLAIMS: NextOption = { label: "Take them to small claims court", short: "small claims court", match: /\bsmall[\s-]*claims?\b|\bcourt\b/i };
+/** Agencies only where that category's letter data (src/data/letters) names one: credit-card/consumer
+ *  name the CFPB, consumer/hotel name ReportFraud.ftc.gov, employer names the state labor agency.
+ *  The deposit and repair letters name none. No dollar limits: the repo has no sourced figures. */
+const AGENCY: Record<string, NextOption> = {
+  credit: { label: "File a complaint with the Consumer Financial Protection Bureau (CFPB)", short: "a complaint to the CFPB", match: /\bcfpb\b|consumer financial/i },
+  refund: { label: "Report them to the FTC at ReportFraud.ftc.gov", short: "a report to the FTC at ReportFraud.ftc.gov", match: /\bftc\b|report ?fraud|federal trade/i },
+  wages: { label: "File a wage complaint with your state labor agency", short: "a complaint to your state labor agency", match: /\blabor\b|wage[\s-]and[\s-]hour|labou?r (?:agency|department|board)/i },
+};
+export function nextStepOptions(category: string | null | undefined): NextOption[] {
+  const a = category ? AGENCY[category] : undefined;
+  return a ? [SMALL_CLAIMS, a] : [SMALL_CLAIMS];
+}
+/** The option's short text, the visitor's own step, null (declined) or undefined (a number with no option). */
+export function resolveNextStep(text: string, category: string | null | undefined): string | null | undefined {
+  const t = String(text ?? "").trim().replace(/\s+/g, " ");
+  const opts = nextStepOptions(category);
+  if (!t || DECLINE.test(t)) return null;
+  // "yes" to a one-option list picks it; with several options it is unclear (one follow-up).
+  if (ACCEPT.test(t)) return opts.length === 1 ? opts[0].short : undefined;
+  // "I won't go to court" names an option only to refuse it: unclear, ask again.
+  if (/\b(?:won'?t|will not|wouldn'?t|don'?t|do not|not|never|no)\b[^.]*\b(?:court|small[\s-]*claims?|cfpb|ftc|labou?r)\b/i.test(t)) return undefined;
+  const num = t.match(/^#?(\d{1,2})[.)]?$/);
+  if (num) return opts[Number(num[1]) - 1]?.short;
+  const hit = opts.filter((o) => o.match.test(t));
+  if (hit.length === 1) return hit[0].short;
+  return t.slice(0, 200);
+}
+
+function closingSteps(category: string | null | undefined, opts: PlanOpts): StepDef[] {
+  const today = opts.today ?? new Date();
+  const options = nextStepOptions(category);
+  return [
+    {
+      id: "deadline",
+      prompt: () => `Give them until ${deadlineOffer(today).shown}? Say yes, or type another date.`,
+      more: () => `What date should they have until? For example, ${deadlineOffer(today).shown}. Or say no.`,
+      known: (f) => f.deadline !== undefined,
+      thin: (_a, f) => f.deadline === undefined,
+    },
+    {
+      id: "next_step",
+      prompt: () => `If they don't, what will you do next? ${options.map((o, i) => `${i + 1}. ${o.label}`).join(" ")} Type a number, your own next step, or none.`,
+      more: () => `Type ${options.length === 1 ? "1" : `a number from 1 to ${options.length}`}, your own next step, or none.`,
+      known: (f) => f.next_step !== undefined,
+      thin: (_a, f) => f.next_step === undefined,
+    },
+  ];
+}
+
+export function stepsFor(category: string | null | undefined, opts: PlanOpts = {}): StepDef[] {
+  return [STORY_STEP, ...(category === "deposit" ? DEPOSIT_STEPS : GENERIC_STEPS), ...closingSteps(category, opts)];
 }
 
 // The WHOLE reply must be an all-clear: "No, the deposit was $2,400" starts with "no" but is a correction.
@@ -397,8 +511,13 @@ const ALL_CLEAR = "(?:yes|yep|yeah|y|ok|okay|correct|right|good|fine|all good|lo
 const NOTHING_TO_FIX = new RegExp(`^${ALL_CLEAR}(?:[\\s,.!-]+${ALL_CLEAR})*[\\s.!]*$`, "i");
 
 /** Next question: skip known answers, at most one `<step>_more` per step, then confirm, then submit. */
-export function planNext(facts: Facts, answered: Answers, category: string | null | undefined): NextStep | "confirm" | "submit" {
-  for (const s of stepsFor(category)) {
+export const RECIPIENT_PROMPT = "A letter needs a named recipient. Who should it go to? A business name is fine.";
+export const NO_NAME_LINE = "I can't write the letter without a name to send it to. If you find their name, start again and I'll pick it up from there.";
+
+export function planNext(
+  facts: Facts, answered: Answers, category: string | null | undefined, opts: PlanOpts = {},
+): NextStep | "confirm" | "submit" | "no_name" {
+  for (const s of stepsFor(category, opts)) {
     const a = answered[s.id];
     if (a === undefined) {
       if (s.known(facts)) continue;
@@ -407,6 +526,10 @@ export function planNext(facts: Facts, answered: Answers, category: string | nul
     if (answered[s.id + "_more"] === undefined && s.thin(a, facts)) {
       return { step: s.id + "_more", prompt: s.more(facts), kind: "text" };
     }
+  }
+  // FIRM-A1 (2): a letter needs a named recipient. With none, ask once more; still none -> no letter.
+  if (!(facts.counterparty && isNameLike(facts.counterparty))) {
+    return answered.recipient === undefined ? { step: "recipient", prompt: RECIPIENT_PROMPT, kind: "text" } : "no_name";
   }
   const c = answered.confirm;
   if (c === undefined) return "confirm";
@@ -419,7 +542,7 @@ export function planNext(facts: Facts, answered: Answers, category: string | nul
 const appendText = (old: string | null | undefined, t: string) => (old ? `${old}. ${t}` : t);
 
 /** Folds one answer into the facts. Pure; Part B calls it once per turn. */
-export function applyAnswer(facts: Facts, step: string, text: string): Facts {
+export function applyAnswer(facts: Facts, step: string, text: string, opts: PlanOpts = {}): Facts {
   const t = String(text ?? "").trim();
   const base = step.replace(/_more$/, "");
   let f: Facts = { ...facts, key_dates: facts.key_dates ? [...facts.key_dates] : undefined };
@@ -438,7 +561,7 @@ export function applyAnswer(facts: Facts, step: string, text: string): Facts {
     case "story":
       f = mergeFacts(f, guardFacts(rulesExtract(t, { state: f.state, category: f.category })));
       break;
-    case "counterparty":
+    case "counterparty": case "recipient":
       if (isNameLike(t)) f.counterparty = t;
       break;
     case "address":
@@ -465,6 +588,16 @@ export function applyAnswer(facts: Facts, step: string, text: string): Facts {
     case "forwarding": case "deductions": case "want": case "tried":
       f[base] = appendText(f[base], t);
       break;
+    case "deadline": {
+      const d = resolveDeadline(t, opts.today ?? new Date());
+      f.deadline = d === undefined && step !== base ? null : d; // still unclear after the follow-up -> none
+      break;
+    }
+    case "next_step": {
+      const n = resolveNextStep(t, opts.category ?? f.category);
+      f.next_step = n === undefined && step !== base ? null : n;
+      break;
+    }
     case "confirm": {
       // A correction re-reads only the amount; other fixes reach the letter as the visitor's words.
       const v = parseAmount(t, { bare: false });
@@ -491,6 +624,10 @@ export function confirmLine(f: Facts): string {
     const on = /\d/.test(d.date.replace(/\b(19|20)\d{2}\b/, "")) ? "on" : "in";
     parts.push(d.what === "date" ? shown : `${d.what} ${on} ${shown}`);
   }
-  if (!parts.length) return "Before I write, is there anything you want to add or fix?";
-  return `So far: ${parts.join(", ")}. Fix anything that's wrong.`;
+  // FIRM-A2: only what the visitor picked; a declined deadline or next step is left out.
+  const tail: string[] = [];
+  if (f.deadline) tail.push(`deadline ${shownIso(f.deadline)}`);
+  if (f.next_step) tail.push(`next step: ${f.next_step}`);
+  if (!parts.length && !tail.length) return "Before I write, is there anything you want to add or fix?";
+  return `So far: ${[parts.join(", "), ...tail].filter(Boolean).join("; ")}. Fix anything that's wrong.`;
 }

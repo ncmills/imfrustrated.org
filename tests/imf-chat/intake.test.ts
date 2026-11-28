@@ -19,6 +19,7 @@ function replay(category: string, reply: (step: string) => string, facts0: Facts
   for (let i = 0; i < 40; i++) {
     const n = planNext(facts, answers, category);
     if (n === "submit") return { asked, facts, done: true };
+    if (n === "no_name") return { asked, facts, done: false };
     const s: Step = n === "confirm" ? { step: "confirm", prompt: confirmLine(facts) } : n;
     asked.push(s);
     const text = reply(s.step);
@@ -55,6 +56,16 @@ test("F3: a figure in the story fills amount_usd and the amount is never asked",
   assert.ok(r.done);
   assert.ok(!r.asked.some((s) => s.step.startsWith("amount")), r.asked.map((s) => s.step).join(","));
   assert.equal(r.facts.amount_usd, 3000);
+});
+
+// ---------- FIRM-A1 (3): business names that contain a how-I-asked word ----------
+test("FIRM-A1: a capitalised business name with a how-I-asked word is a name; the bare words are not", () => {
+  for (const t of ["Contact Realty", "Called Home Properties", "Text Plus Wireless", "Sent Right Movers LLC"]) {
+    assert.equal(isNameLike(t), true, t);
+  }
+  for (const t of ["Emailed and called", "called", "yes", "Called", "emailed them", "Called them twice", "I Called Them", "Contact", "no idea", "No clue."]) {
+    assert.equal(isNameLike(t), false, t);
+  }
 });
 
 // ---------- F2: counterparty guard ----------
@@ -128,6 +139,7 @@ test("F1: planNext skips every step whose answer is already known", () => {
     state: "AZ", category: "deposit", counterparty: "Desert Rentals LLC", address: "12 Palm Rd, Tempe, AZ 85281",
     amount_usd: 3000, key_dates: [{ what: "moved out", date: "October 2025", raw: "October 2025", year: 2025 }],
     asked: "emailed them November 3, 2025", forwarding: "yes", deductions: "none", want: "return the full deposit",
+    deadline: "2026-12-12", next_step: "small claims court", // FIRM-A2: both answered
   };
   assert.equal(planNext(known, { story: STORY }, "deposit"), "confirm");
   assert.equal(planNext(known, { story: STORY, confirm: "yes" }, "deposit"), "submit");
@@ -156,7 +168,7 @@ test("F1: other categories keep the generic steps but skip known ones", () => {
 test("F5: a one- or two-word answer gets exactly one follow-up", () => {
   const base: Facts = { counterparty: "Desert Rentals LLC", address: "12 Palm Rd, Tempe, AZ 85281", amount_usd: 3000,
     key_dates: [{ what: "moved out", date: "October 2025", raw: "x", year: 2025 }],
-    asked: "emailed November 3, 2025", forwarding: "yes", deductions: "none" };
+    asked: "emailed November 3, 2025", forwarding: "yes", deductions: "none", deadline: null, next_step: null }; // FIRM-A2: declined
   const a1: Answers = { story: STORY, want: "Pay me" };
   const f1 = applyAnswer(base, "want", "Pay me");
   assert.equal(stepOf(planNext(f1, a1, "deposit")), "want_more");
@@ -184,7 +196,7 @@ test("confirm: one correctable plain line, then one confirm_more at most", () =>
   assert.doesNotMatch(line, /\b[A-Z]{2,}\b|_|USD|null|undefined/);
   const done: Facts = { ...f, counterparty: "Desert Rentals LLC", address: "12 Palm Rd, Tempe, AZ 85281",
     key_dates: [{ what: "moved out", date: "october", raw: "x", year: 2025 }], asked: "emailed November 3, 2025",
-    forwarding: "yes", deductions: "none", want: "return the full deposit" };
+    forwarding: "yes", deductions: "none", want: "return the full deposit", deadline: null, next_step: null };
   assert.equal(stepOf(planNext(done, { story: STORY, confirm: "the amount is 3,200" }, "deposit")), "confirm_more");
   assert.equal(planNext(done, { story: STORY, confirm: "the amount is 3,200", confirm_more: "that's all" }, "deposit"), "submit");
   assert.equal(applyAnswer(done, "confirm", "the amount is $3,200").amount_usd, 3200);
@@ -203,6 +215,8 @@ function syntheticDeposit(step: string): string {
     deductions: "They said cleaning but sent no list",
     want: "Pay me",
     want_more: "Return the whole $3,000 within two weeks",
+    deadline: "yes", // FIRM-A2
+    next_step: "1",
     confirm: "yes",
   };
   return a[step] ?? `UNEXPECTED STEP ${step}`;
@@ -213,7 +227,7 @@ test("replay: Nick's intake shape, questions in order, amount never asked", () =
   assert.ok(r.done);
   const steps = r.asked.map((s) => s.step);
   assert.deepEqual(steps, [
-    "story", "counterparty", "address", "moveout", "asked", "asked_more", "forwarding", "deductions", "want", "want_more", "confirm",
+    "story", "counterparty", "address", "moveout", "asked", "asked_more", "forwarding", "deductions", "want", "want_more", "deadline", "next_step", "confirm",
   ]);
   if (process.env.INTAKE_REPLAY) for (const s of r.asked) console.log(`${s.step}\t${s.prompt}`);
 });

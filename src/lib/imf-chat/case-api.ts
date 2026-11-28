@@ -8,7 +8,7 @@ import { CRISIS_CARD, RESOURCES_LINE, crisisTierTurns } from "./crisis";
 import { chatEnabled, chatIsPublic } from "./flags";
 import { redact } from "./redact";
 import {
-  applyAnswer, confirmLine, guardFacts, mergeFacts, planNext, rulesExtract, stepsFor,
+  NO_NAME_LINE, RECIPIENT_PROMPT, applyAnswer, resolveDeadline, resolveNextStep, confirmLine, guardFacts, isNameLike, mergeFacts, planNext, rulesExtract, stepsFor,
   type Answers, type ExtractPass, type Facts,
 } from "./intake";
 import type { CaseRow, ChatStore } from "./store";
@@ -23,8 +23,8 @@ export const STATES = new Set(
 );
 export const CATEGORIES = new Set(["deposit", "refund", "wages", "credit", "repair", "insurance", "other"]);
 // IFDO-INTAKE-ASK-MISSING: every step the planner (intake.planNext) can ask, plus its one follow-up.
-const PLAN_STEPS = ["story", "counterparty", "address", "moveout", "amount", "asked", "forwarding", "deductions", "want", "dates", "tried"];
-const TEXT_STEPS = new Set([...PLAN_STEPS, ...PLAN_STEPS.map((s) => s + "_more"), "confirm", "confirm_more"]);
+const PLAN_STEPS = ["story", "counterparty", "address", "moveout", "amount", "asked", "forwarding", "deductions", "want", "dates", "tried", "deadline", "next_step"];
+const TEXT_STEPS = new Set([...PLAN_STEPS, ...PLAN_STEPS.map((s) => s + "_more"), "recipient", "confirm", "confirm_more"]);
 const CONTROL_STEPS = new Set(["state", "safety", "category", "submit"]);
 const TURN_MAX = 2000;
 const STORY_MAX = 6000;
@@ -63,6 +63,13 @@ export function factsFrom(c: Pick<CaseRow, "state" | "category" | "turns">, skip
   let f: Facts = { state: c.state, category: c.category };
   for (const t of c.turns ?? []) {
     if (!t.text || t.step === skip || !TEXT_STEPS.has(t.step)) continue;
+    // FIRM-A2: the deadline and next step are decided once, when answered, and stored on the turn;
+    // replay reads the stored key (no clock), and a turn without the key (unclear) decides nothing.
+    const base = t.step.replace(/_more$/, "");
+    if (base === "deadline" || base === "next_step") {
+      if (base in t) f = { ...f, [base]: (t[base] as string | null) ?? null };
+      continue;
+    }
     if (t.step === "story") f = mergeFacts(f, guardFacts((t.facts as Facts | undefined) ?? rulesExtract(t.text, ctx)));
     else f = applyAnswer(f, t.step, t.text);
   }
@@ -73,28 +80,42 @@ function answersFrom(turns: CaseRow["turns"]): Answers {
   for (const t of turns ?? []) if (t.text && TEXT_STEPS.has(t.step)) a[t.step] = t.text;
   return a;
 }
-function planned(facts: Facts, answers: Answers, category: string | null): Next {
-  const n = planNext(facts, answers, category);
+function planned(facts: Facts, answers: Answers, category: string | null, now: number = Date.now()): Next {
+  const n = planNext(facts, answers, category, { today: new Date(now), category });
   if (n === "submit") return NEXT.submit;
+  if (n === "no_name") return { step: "no_name", prompt: NO_NAME_LINE, kind: "end" };
   if (n === "confirm") return { step: "confirm", prompt: confirmLine(facts), kind: "text" };
   return n;
 }
 /** The question a text step asks, given the facts known before it was answered (stored as q). */
-function promptFor(step: string, f: Facts, category: string | null): string {
+function promptFor(step: string, f: Facts, category: string | null, now: number = Date.now()): string {
   if (step === "confirm") return confirmLine(f);
   if (step === "confirm_more") return "Thanks, noted. Anything else to fix?";
+  if (step === "recipient") return RECIPIENT_PROMPT;
   const base = step.replace(/_more$/, "");
-  const def = stepsFor(category).find((s) => s.id === base);
+  const def = stepsFor(category, { today: new Date(now), category }).find((s) => s.id === base);
   if (!def) return step;
   return base === step ? def.prompt(f) : def.more(f);
 }
+/** FIRM-A2: the deadline offer counts 14 days from when the story was told, so the turn handler and a
+ *  later resume poll offer (and a "yes" accepts) the same date; no story yet -> now. */
+export function offerBase(turns: CaseRow["turns"] | undefined, now: number): number {
+  const at = (turns ?? []).find((t) => t.step === "story")?.at;
+  const ms = at ? Date.parse(at) : NaN;
+  if (!Number.isFinite(ms)) return now;
+  // A case resumed after the offered date has passed must never offer (or accept) it: count from today
+  // instead. Until then the story time stands, so the turn handler and every resume poll agree.
+  const d = new Date(now);
+  const today = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  return ms + 14 * 86400000 < today ? today : ms;
+}
 /** U6 resume: the planner's next step for this intake case, by the same rules handleCaseTurn uses. */
-export function nextStepFor(c: Pick<CaseRow, "state" | "category" | "turns">): Next {
+export function nextStepFor(c: Pick<CaseRow, "state" | "category" | "turns">, now: number = Date.now()): Next {
   if (!c.state) return NEXT.state;
   const done = new Set((c.turns ?? []).map((t) => t.step));
   if (!done.has("safety")) return NEXT.safety;
   if (!c.category) return NEXT.category;
-  return planned(factsFrom(c), answersFrom(c.turns), c.category);
+  return planned(factsFrom(c), answersFrom(c.turns), c.category, offerBase(c.turns, now));
 }
 const STOP_CARDS: Record<string, string> = {
   urgent: "A deadline this close needs local help now: find free legal aid at LawHelp.org, or call your state bar's lawyer-referral service.",
@@ -244,7 +265,7 @@ export async function handleCasePost(
   } else if (step === "category") {
     if (typeof raw !== "string" || !CATEGORIES.has(raw)) return err(400, "bad_category");
     patch.category = raw;
-    next = planned({ state: c.state, category: raw }, {}, raw);
+    next = planned({ state: c.state, category: raw }, {}, raw, now);
   } else if (step === "submit") {
     return submit(store, c, key, test, bypass, now);
   } else {
@@ -258,7 +279,15 @@ export async function handleCasePost(
     turns.splice(0, turns.length, ...kept);
     const ctx = { state: c.state, category: c.category };
     const before = factsFrom({ ...c, turns: kept });
-    const turn: CaseRow["turns"][number] = { step, text: r.text, at, q: promptFor(step, before, c.category) };
+    const turn: CaseRow["turns"][number] = { step, text: r.text, at, q: promptFor(step, before, c.category, offerBase(kept, now)) };
+    const base = step.replace(/_more$/, "");
+    if (base === "deadline") {
+      const d = resolveDeadline(r.text, new Date(offerBase(kept, now)));
+      if (d !== undefined || step !== base) turn.deadline = d ?? null;
+    } else if (base === "next_step") {
+      const n = resolveNextStep(r.text, c.category);
+      if (n !== undefined || step !== base) turn.next_step = n ?? null;
+    }
     if (step === "story") {
       // One extract pass per story, on redacted text only; its output is stored so the poll replays it.
       let facts: Facts;
@@ -275,7 +304,7 @@ export async function handleCasePost(
     patch.counterparty = facts.counterparty ?? null;
     patch.amount_usd = facts.amount_usd ?? null;
     patch.key_dates = facts.key_dates?.length ? facts.key_dates : null;
-    next = planned(facts, answersFrom(turns), c.category);
+    next = planned(facts, answersFrom(turns), c.category, offerBase(turns, now));
   }
   patch.turns = turns;
   await store.updateCase(c.id, patch);
@@ -293,7 +322,8 @@ async function stop(store: ChatStore, id: string, status: string, reason: string
 }
 
 async function submit(store: ChatStore, c: CaseRow, key: string, test: boolean, bypass: boolean, now: number): Promise<ApiOut> {
-  const named = !!c.counterparty || c.turns.some((t) => (t.step === "counterparty" || t.step === "counterparty_more") && t.text);
+  // FIRM-A1 (2): a stored, name-like counterparty is required; text typed at the counterparty step is not enough.
+  const named = !!c.counterparty && isNameLike(c.counterparty);
   if (!named || !c.turns.some((t) => t.step === "story")) return err(400, "intake_incomplete");
   // Per-IP case caps: skipped only for a beta test request (valid beta token + test header) or a
   // review fixture. The public site-wide letters-per-day cap is skipped ONLY for a beta test request

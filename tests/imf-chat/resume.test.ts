@@ -35,7 +35,10 @@ test("resume: poll on an intake case reports the first unanswered step", async (
     [{ state: "OH", category: "refund",
        turns: [T("safety"), T("story", "The store refused my refund of $240 for a blender I returned on March 3, 2026."),
                T("counterparty", "Blendco"), T("want", "A full refund of $240 within 14 days"),
-               T("tried", "I called them twice in March 2026."), T("confirm", "looks good")] }, "submit"],
+               T("tried", "I called them twice in March 2026."),
+               // FIRM-A2: the deadline and next step, both declined (the decision is stored on the turn)
+               { ...T("deadline", "no"), deadline: null }, { ...T("next_step", "none"), next_step: null },
+               T("confirm", "looks good")] }, "submit"],
   ];
   for (const [patch, want] of cases) {
     const r = await handleCasePoll(TOKEN, await intake(patch));
