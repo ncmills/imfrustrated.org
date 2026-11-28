@@ -187,7 +187,7 @@ export function Header({ chatPublic = false }: { chatPublic?: boolean } = {}) {
               if (!menuOpen) trackCtaClicked("nav_mobile_menu");
               setMenuOpen((o) => !o);
             }}
-            className="sm:hidden inline-flex items-center justify-center w-9 h-9 min-[375px]:w-10 min-[375px]:h-10 -mr-1 rounded-full text-sage hover:bg-bg-2 transition-colors duration-300 shrink-0"
+            className="md:hidden inline-flex items-center justify-center w-9 h-9 min-[375px]:w-10 min-[375px]:h-10 -mr-1 rounded-full text-sage hover:bg-bg-2 transition-colors duration-300 shrink-0"
           >
             <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
@@ -197,12 +197,18 @@ export function Header({ chatPublic = false }: { chatPublic?: boolean } = {}) {
       </div>
 
       {menuOpen && (
-        <nav id="mobile-menu" aria-label="Menu" className="sm:hidden bg-bg border-b border-rule shadow-[0_8px_24px_rgba(38,48,43,0.08)] px-4 py-2 flex flex-col text-[1rem] font-medium text-sage">
+        <nav id="mobile-menu" aria-label="Menu" className="md:hidden bg-bg border-b border-rule shadow-[0_8px_24px_rgba(38,48,43,0.08)] px-4 py-2 flex flex-col text-[1rem] font-medium text-sage">
           {chatPublic && (
             <Link href="/#contact" onClick={() => { trackCtaClicked("header_ask_attorney"); setMenuOpen(false); }} className="py-3 border-b border-rule">
               Get a draft letter
             </Link>
           )}
+          <Link href="/free-tools" onClick={() => { trackCtaClicked("nav_free_tools"); setMenuOpen(false); }} className="py-3 border-b border-rule">
+            Free tools
+          </Link>
+          <Link href="/letters" onClick={() => { trackCtaClicked("nav_letters"); setMenuOpen(false); }} className="py-3 border-b border-rule">
+            Letters
+          </Link>
           <Link href="/how-it-works" onClick={() => { trackCtaClicked("nav_how_it_works"); setMenuOpen(false); }} className="py-3 border-b border-rule">
             How it works
           </Link>
