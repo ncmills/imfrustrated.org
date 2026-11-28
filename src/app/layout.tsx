@@ -125,7 +125,7 @@ export default function RootLayout({
             "email": "info@imfrustrated.org",
             "areaServed": "US",
             "priceRange": "Free",
-            "serviceType": "Legal Guidance and Referrals"
+            "serviceType": "Legal Information"
           }) }}
         />
         <script
@@ -171,7 +171,7 @@ export default function RootLayout({
                 "name": "How do I get in touch?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Email us at info@imfrustrated.org. We'll get back to you and set up a conversation."
+                  "text": "Email us at info@imfrustrated.org. Your message goes to our inbox. We read what comes in, but we can't promise a reply or a timeline."
                 }
               }
             ]

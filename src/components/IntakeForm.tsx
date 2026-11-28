@@ -88,7 +88,7 @@ export default function IntakeForm() {
           Thanks for writing. We&rsquo;ll try to email you a draft self-help letter you can edit and send yourself. If we can&rsquo;t help with your situation, we&rsquo;ll tell you. It&rsquo;s legal information, not legal advice; no one acts as your lawyer.
         </p>
         <p className="script text-[2rem] md:text-[2.25rem] leading-tight mt-7 -rotate-1">
-          Talk soon,
+          With thanks,
         </p>
         <p className="text-muted-warm text-sm mt-2">
           — I&rsquo;m Frustrated
@@ -160,7 +160,7 @@ export default function IntakeForm() {
               maxLength={2000}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="A few sentences is enough. The more we know, the better we can point you in the right direction."
+              placeholder="A few sentences is enough. The more you tell us, the better we can understand your situation."
               className="letter-textarea"
             />
             <span className="textarea-ink" aria-hidden="true" />

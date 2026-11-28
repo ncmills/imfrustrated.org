@@ -53,7 +53,7 @@ const FAQS: { question: string; answer: string }[] = [
   {
     question: "What kinds of problems do you help with?",
     answer:
-      "Anything that has you frustrated with a system or a person and you don't know what to do next. Common ones: landlord-tenant disputes, small business questions, contract confusion, denial letters from insurance or government agencies, family law situations that haven't escalated yet, estate planning questions, employment issues, and consumer disputes. If we can't help with your specific issue, we'll tell you and try to point you in the right direction.",
+      "Anything that has you frustrated with a system or a person and you don't know what to do next. Common ones: landlord-tenant disputes, small business questions, contract confusion, denial letters from insurance or government agencies, family law situations that haven't escalated yet, estate planning questions, employment issues, and consumer disputes. If we can't help with your specific issue, we may tell you so, but we can't promise a reply.",
   },
   {
     question: "Can you help me write a will or plan my estate?",
@@ -68,7 +68,7 @@ const FAQS: { question: string; answer: string }[] = [
   {
     question: "How fast will I hear back?",
     answer:
-      "Usually within a few days. We don't promise an immediate response, but we try to answer every email within a week. If your situation is time-sensitive (a court date, an eviction notice, a contract deadline), don't wait on us: contact a licensed attorney or your local legal aid office now.",
+      "Your request is saved and sent to our inbox, and a person reads it. We can't promise a reply or a timeframe, and we don't send an automatic confirmation email. If your situation is time-sensitive (a court date, an eviction notice, a contract deadline), don't wait on us: contact a licensed attorney or your local legal aid office now.",
   },
   {
     question: "Can I change the letters?",
