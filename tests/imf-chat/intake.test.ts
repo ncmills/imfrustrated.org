@@ -57,6 +57,16 @@ test("F3: a figure in the story fills amount_usd and the amount is never asked",
   assert.equal(r.facts.amount_usd, 3000);
 });
 
+// ---------- FIRM-A1 (3): business names that contain a how-I-asked word ----------
+test("FIRM-A1: a capitalised business name with a how-I-asked word is a name; the bare words are not", () => {
+  for (const t of ["Contact Realty", "Called Home Properties", "Text Plus Wireless", "Sent Right Movers LLC"]) {
+    assert.equal(isNameLike(t), true, t);
+  }
+  for (const t of ["Emailed and called", "called", "yes", "Called", "emailed them", "Called them twice", "I Called Them", "Contact"]) {
+    assert.equal(isNameLike(t), false, t);
+  }
+});
+
 // ---------- F2: counterparty guard ----------
 test("F2: a complaint sentence is never stored as the counterparty", () => {
   for (const t of [
