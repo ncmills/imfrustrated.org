@@ -485,7 +485,8 @@ function closingSteps(category: string | null | undefined, opts: PlanOpts): Step
     },
     {
       id: "next_step",
-      prompt: () => `If they don't, what will you do next? ${options.map((o, i) => `${i + 1}. ${o.label}`).join(" ")} Type a number, your own next step, or none.`,
+      // DRV: one option per line (the chat bubble is whitespace-pre-wrap), so the numbered list reads as a list at 390 px.
+      prompt: () => `If they don't, what will you do next?\n${options.map((o, i) => `${i + 1}. ${o.label}`).join("\n")}\nType a number, your own next step, or none.`,
       more: () => `Type ${options.length === 1 ? "1" : `a number from 1 to ${options.length}`}, your own next step, or none.`,
       known: (f) => f.next_step !== undefined,
       thin: (_a, f) => f.next_step === undefined,
