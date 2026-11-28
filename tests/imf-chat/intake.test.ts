@@ -217,3 +217,24 @@ test("replay: Nick's intake shape, questions in order, amount never asked", () =
   ]);
   if (process.env.INTAKE_REPLAY) for (const s of r.asked) console.log(`${s.step}\t${s.prompt}`);
 });
+
+test("fault B: story extraction of address, asked, forwarding, deductions, want is conservative", () => {
+  const f = rulesExtract(
+    "My landlord, Sunrise Property Group, at 450 Oak Street, Portland, OR 97201, kept my $1,800 deposit. " +
+    "I moved out on June 30, 2025 and emailed them asking for it back on July 15, 2025. " +
+    "I gave them my forwarding address in writing. They never sent a list of deductions. I want the full deposit back within 14 days.",
+    { state: "OR", category: "deposit" });
+  assert.equal(f.address, "450 Oak Street, Portland, OR 97201");
+  assert.match(String(f.asked), /emailed them asking for it back on July 15, 2025/);
+  assert.match(String(f.forwarding), /forwarding address in writing/);
+  assert.match(String(f.deductions), /list of deductions/);
+  assert.equal(f.want, "I want the full deposit back within 14 days.");
+  // the visitor's own address is not the landlord's mailing address
+  const own = rulesExtract("I moved out of 12 Palm Rd, Tempe, AZ 85281 in May 2025 and my landlord kept the deposit.", { category: "deposit" });
+  assert.equal(own.address, undefined);
+  // no street number / no zip: no address; asking with no date is not an asked answer
+  const thin = rulesExtract("My landlord is on Oak Street in Portland. I emailed them but they ignore me.", { category: "deposit" });
+  assert.equal(thin.address, undefined);
+  assert.equal(thin.asked, undefined);
+  assert.equal(thin.want, undefined);
+});

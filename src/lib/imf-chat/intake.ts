@@ -212,6 +212,21 @@ const ROLE_RULES: [string, RegExp][] = [
   ["contractor", /\b(contractor|builder|roofer|plumber|electrician)\b/i],
 ];
 
+const STREET = "(?:Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Drive|Dr|Lane|Ln|Way|Court|Ct|Place|Pl|Parkway|Pkwy|Terrace|Ter|Circle|Cir|Highway|Hwy)";
+/** number + street + type [+ unit], city, 2-letter state, zip. Nothing shorter counts. */
+const ADDRESS_RE = new RegExp(
+  "\\b\\d{1,6}\\s+[A-Z][\\w.'-]*(?:\\s+[A-Z][\\w.'-]*){0,4}\\s+" + STREET + "\\.?" +
+  "(?:,?\\s+(?:Apt|Unit|Suite|Ste|#)\\.?\\s*[\\w-]+)?" +
+  ",\\s+[A-Z][A-Za-z.' ]{1,30},\\s+([A-Z]{2})\\s+\\d{5}(?:-\\d{4})?\\b", "g");
+/** The address must sit next to the other side, not the visitor's own place. */
+const ADDRESS_THEIRS = /\b(?:landlord|company|manager|management|office|owner|contractor|employer|business|store|they(?:'re| are)? (?:at|located)|their address|mail(?:ing)? address|send (?:it|mail) to)\b/i;
+const ADDRESS_MINE = /\b(?:moved out of|lived|living|live at|my (?:apartment|place|home|house|unit|old)|rented|renting|I was at|I'm at|I am at)\b/i;
+const sentences = (t: string) => t.split(/(?<=[.!?])\s+(?=[A-Z])/).map((x) => x.trim()).filter(Boolean);
+const ASKED_HOW = /\b(?:asked|emailed|texted|called|wrote|sent (?:them |him |her )?(?:a )?(?:letter|email|text|message)|requested|demanded)\b/i;
+const FORWARDING = /\bforwarding address\b/i;
+const DEDUCTIONS = /\b(?:deductions?|itemi[sz]ed|list of (?:charges|damages|repairs))\b/i;
+const WANT = /^(?:I|we)\s+(?:want|would like|'d like|need)\b/i;
+
 /** Deterministic pass over the free-text story. Never guesses: unknown stays absent. */
 export function rulesExtract(story: string, ctx: ExtractCtx = {}): Facts {
   const t = String(story ?? "");
@@ -236,6 +251,18 @@ export function rulesExtract(story: string, ctx: ExtractCtx = {}): Facts {
   }
   const dates = parseDates(t);
   if (dates.length) f.key_dates = dates;
+  for (const m of t.matchAll(ADDRESS_RE)) {
+    const before = t.slice(Math.max(0, (m.index ?? 0) - 60), m.index ?? 0);
+    const sentenceStart = before.split(/[.!?]\s+/).pop() ?? "";
+    if (STATE_NAMES[m[1]] && ADDRESS_THEIRS.test(sentenceStart) && !ADDRESS_MINE.test(sentenceStart)) { f.address = m[0]; break; }
+  }
+  // Sentences that already answer a later question, kept in the visitor's own words.
+  for (const s of sentences(t)) {
+    if (!f.asked && ASKED_HOW.test(s) && parseDates(s).some((d) => d.what === "asked")) f.asked = s;
+    if (!f.forwarding && FORWARDING.test(s)) f.forwarding = s;
+    if (!f.deductions && DEDUCTIONS.test(s)) f.deductions = s;
+    if (!f.want && WANT.test(s)) f.want = s;
+  }
   return f;
 }
 
