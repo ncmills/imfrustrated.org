@@ -91,7 +91,7 @@ export default function IntakeForm() {
           Talk soon,
         </p>
         <p className="text-muted-warm text-sm mt-2">
-          — the team at I&rsquo;m Frustrated
+          — I&rsquo;m Frustrated
           <span className="font-mono text-amber ml-1">.org</span>
         </p>
       </div>
