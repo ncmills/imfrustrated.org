@@ -155,7 +155,7 @@ export default function RootLayout({
                 "name": "How much does it cost to get legal guidance?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Our service is completely free. There is no commitment, no invoice, and no judgment — just an honest conversation with someone who understands the law and wants to help."
+                  "text": "Our service is completely free. There is no commitment, no invoice, and no judgment. It is a free self-help tool, not a law firm."
                 }
               },
               {
@@ -171,7 +171,7 @@ export default function RootLayout({
                 "name": "How do I get in touch?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Email us at info@imfrustrated.org. Your message goes to our inbox. We read what comes in, but we can't promise a reply or a timeline."
+                  "text": "Email us at info@imfrustrated.org. Messages go to our inbox."
                 }
               }
             ]
