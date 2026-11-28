@@ -487,7 +487,7 @@ export function confirmLine(f: Facts): string {
   if (f.state && STATE_NAMES[f.state]) parts.push(STATE_NAMES[f.state]);
   if (f.amount_usd != null) parts.push(f.category === "deposit" ? `a ${money(f.amount_usd)} deposit` : `${money(f.amount_usd)} at stake`);
   for (const d of f.key_dates ?? []) {
-    const shown = niceDate(d.date) + (d.year != null && !d.date.includes(String(d.year)) ? ` ${d.year}` : "");
+    const shown = niceDate(d.date) + (d.year != null && !d.date.includes(String(d.year)) ? `${/\d$/.test(d.date) ? "," : ""} ${d.year}` : "");
     const on = /\d/.test(d.date.replace(/\b(19|20)\d{2}\b/, "")) ? "on" : "in";
     parts.push(d.what === "date" ? shown : `${d.what} ${on} ${shown}`);
   }

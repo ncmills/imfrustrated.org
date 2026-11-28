@@ -137,7 +137,7 @@ test("case 4 refund with the amount in words ('about two grand')", async () => {
   assert.deepEqual(r.steps, ["story", "counterparty", "dates", "dates_more", "want", "tried", "confirm"]);
   assert.equal(r.row.amount_usd, 2000);
   assert.equal(confirmOf(r),
-    "So far: Volt Electronics, Ohio, $2,000 at stake, September 2 2026, September 9 2026. Fix anything that's wrong.");
+    "So far: Volt Electronics, Ohio, $2,000 at stake, September 2, 2026, September 9, 2026. Fix anything that's wrong.");
 });
 
 test("case 5 no amount and no counterparty name in the story", async () => {
