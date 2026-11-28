@@ -311,6 +311,8 @@ const NICK = {
   deductions: "They never sent a list of deductions.",
   want: "Pay me",
   want_more: "Return the full deposit within 14 days",
+  deadline: "yes", // FIRM-A2: accepts the offered date
+  next_step: "1", // FIRM-A2: small claims court
   confirm: "yes",
 };
 
@@ -319,7 +321,7 @@ test("F1 replay through handleCasePost: story first, then only what is missing, 
   const { asked, submit } = await replay(h, NICK);
   assert.deepEqual(asked.map((n) => n.step), [
     "story", "counterparty", "counterparty_more", "address", "moveout", "asked", "asked_more",
-    "forwarding", "deductions", "want", "want_more", "confirm",
+    "forwarding", "deductions", "want", "want_more", "deadline", "next_step", "confirm",
   ]);
   assert.ok(asked.every((n) => n.kind === "text" && n.prompt.length > 0));
   assert.match(asked.find((n) => n.step === "confirm")!.prompt, /^So far: Desert Rentals LLC, Arizona, a \$3,000 deposit, moved out in October 2025/);
@@ -390,9 +392,10 @@ test("F1 generic category: story facts skip the amount step; the old fixed order
   const { asked } = await replay(h, {
     story: "The store refused my refund of $240 for a broken blender I returned on March 3, 2026.",
     counterparty: "Blendco", want: "A full refund of $240 within 14 days", tried: "I called them twice in March 2026.",
+    deadline: "no", next_step: "none", // FIRM-A2: both declined
     confirm: "looks good",
   }, "OH", "refund");
-  assert.deepEqual(asked.map((n) => n.step), ["story", "counterparty", "want", "tried", "confirm"]);
+  assert.deepEqual(asked.map((n) => n.step), ["story", "counterparty", "want", "tried", "deadline", "next_step", "confirm"]);
   assert.equal(only(h).amount_usd, 240);
 });
 
@@ -409,4 +412,16 @@ test("FIRM-A1 (2): submit requires a stored counterparty, not just text typed at
   assert.equal(r.status, 400);
   assert.equal(r.body.error, "intake_incomplete");
   assert.equal(h.store.jobs.length, 0);
+});
+
+test("FIRM-A2: a resume poll a day later offers the same deadline the turn handler offered (counted from the story)", async () => {
+  const h = harness();
+  const { asked } = await replay(h, NICK);
+  const offered = asked.find((n) => n.step === "deadline")!.prompt;
+  const row = only(h);
+  const later = Date.parse(row.turns.find((t) => t.step === "story")!.at) + 3 * 86_400_000;
+  const kept = { ...row, turns: row.turns.filter((t) => !["deadline", "next_step", "confirm"].includes(t.step)) };
+  assert.equal(nextStepFor(kept, later).prompt, offered);
+  assert.equal(row.turns.find((t) => t.step === "deadline")!.deadline, "2026-11-15");
+  assert.equal(row.turns.find((t) => t.step === "next_step")!.next_step, "small claims court");
 });
