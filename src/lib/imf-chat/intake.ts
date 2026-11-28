@@ -209,6 +209,7 @@ const ROLE_RULES: [string, RegExp][] = [
   ["landlord", /\b(landlord|landlady|property manager|property management|leasing office)\b/i],
   ["employer", /\b(boss|employer)\b/i],
   ["insurer", /\b(insurer|insurance company)\b/i],
+  ["contractor", /\b(contractor|builder|roofer|plumber|electrician)\b/i],
 ];
 
 /** Deterministic pass over the free-text story. Never guesses: unknown stays absent. */
@@ -224,7 +225,7 @@ export function rulesExtract(story: string, ctx: ExtractCtx = {}): Facts {
   f.category = ctx.category ?? CATEGORY_RULES.find(([, re]) => re.test(t))?.[0] ?? null;
   const role = ROLE_RULES.find(([, re]) => re.test(t));
   if (role) f.counterparty_role = role[0];
-  const named = t.match(/\b(?:landlord|company|property manager|employer|boss)(?:\s+is|,)\s+([A-Z][\w&.'-]*(?:\s+[A-Z][\w&.'-]*){0,4})/);
+  const named = t.match(/\b(?:landlord|company|property manager|employer|boss|contractor)(?:\s+is|,)\s+([A-Z][\w&.'-]*(?:\s+[A-Z][\w&.'-]*){0,4})/);
   if (named) f.counterparty = named[1].replace(/[.,]$/, "");
   const amounts = findAmounts(t, { bare: false });
   const distinct = [...new Set(amounts.map((a) => a.value))];
