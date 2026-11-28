@@ -125,7 +125,7 @@ export default function RootLayout({
             "email": "info@imfrustrated.org",
             "areaServed": "US",
             "priceRange": "Free",
-            "serviceType": "Legal Guidance and Referrals"
+            "serviceType": "Legal Information"
           }) }}
         />
         <script

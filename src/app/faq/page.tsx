@@ -33,7 +33,7 @@ const FAQS: { question: string; answer: string }[] = [
   {
     question: "What if no letter fits?",
     answer:
-      "If you can't find a letter that fits, you can tell us what happened using the form on our home page, and we'll try to email you a draft self-help letter you can edit and send yourself. If we can't help with your situation, we'll tell you. This is legal information, not legal advice.",
+      "If you can't find a letter that fits, you can tell us what happened using the form on our home page, and we'll try to email you a draft self-help letter you can edit and send yourself. If we can't help with your situation, we may tell you so, but we can't promise a reply. This is legal information, not legal advice.",
   },
   {
     question: "What's the catch?",
@@ -43,7 +43,7 @@ const FAQS: { question: string; answer: string }[] = [
   {
     question: "Will you represent me in court?",
     answer:
-      "No. I'm Frustrated dot Org is not a law firm and we don't take cases or appear in court on your behalf. If your situation needs representation, we'll tell you that, and we'll help you understand what to look for when you interview lawyers. We can sometimes point you toward attorneys we trust, but we don't take referral fees or get any kickback if you hire someone.",
+      "No. I'm Frustrated dot Org is not a law firm and we don't take cases or appear in court on your behalf. If your situation needs representation, our guides say so, and they explain what to look for when you interview lawyers. We don't refer you to attorneys, and we take no referral fees or kickbacks if you hire someone.",
   },
   {
     question: "Is this legal advice?",
@@ -53,7 +53,7 @@ const FAQS: { question: string; answer: string }[] = [
   {
     question: "What kinds of problems do you help with?",
     answer:
-      "Anything that has you frustrated with a system or a person and you don't know what to do next. Common ones: landlord-tenant disputes, small business questions, contract confusion, denial letters from insurance or government agencies, family law situations that haven't escalated yet, estate planning questions, employment issues, and consumer disputes. If we can't help with your specific issue, we'll tell you and try to point you in the right direction.",
+      "Anything that has you frustrated with a system or a person and you don't know what to do next. Common ones: landlord-tenant disputes, small business questions, contract confusion, denial letters from insurance or government agencies, family law situations that haven't escalated yet, estate planning questions, employment issues, and consumer disputes. If we can't help with your specific issue, we may tell you so, but we can't promise a reply.",
   },
   {
     question: "Can you help me write a will or plan my estate?",
