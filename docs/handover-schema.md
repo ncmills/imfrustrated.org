@@ -1,6 +1,6 @@
 # Handover: schema for `imfrustrated_intake`
 
-**Result: ABSENT.** No migration or other SQL in this repo creates `imfrustrated_intake`.
+**Result: ABSENT from migrations** (before this branch added a reconstructed one).
 
 Search: `grep -rn imfrustrated_intake` over the repo (excluding node_modules, .git, .next). Matches outside
 the route: only a comment in `supabase/migrations/0001_imfrustrated_page_counts.sql:2` (says the table lives
@@ -10,7 +10,7 @@ The 10 files in `supabase/migrations/` contain no CREATE for it.
 
 The table was therefore created by hand in the live project. Added
 `supabase/migrations/0000_imfrustrated_intake.sql`, headed `RECONSTRUCTED FROM CODE, compare to live before applying`.
-**It has not been applied.** Types and defaults are guesses.
+**It has not been applied.** Its RLS/revoke run only if the script itself created the table, so it will not alter the live table's policies or grants. Types and defaults are guesses.
 
 ## Column map (code -> migration)
 

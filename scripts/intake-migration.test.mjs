@@ -19,11 +19,23 @@ test("a migration creates imfrustrated_intake", () => {
 test("every column the route inserts is declared in that CREATE", () => {
   const ins = route.match(/from\("imfrustrated_intake"\)\.insert\(\{([\s\S]*?)\}\)/);
   assert.ok(ins, "insert call not found in route");
-  const cols = [...ins[1].matchAll(/^\s*(\w+)\s*[:,]/gm)].map((m) => m[1]);
+  const cols = [...ins[1].matchAll(/^\s*(\w+)\s*(?:[:,]|$)/gm)].map((m) => m[1]);
   assert.ok(cols.length >= 6, `expected >=6 columns, got ${cols}`);
   const create = sql.match(/create table (?:if not exists )?(?:public\.)?imfrustrated_intake\s*\(([\s\S]*?)\n\);/i);
   assert.ok(create, "CREATE TABLE imfrustrated_intake not found");
   for (const c of cols) assert.match(create[1], new RegExp(`^\\s*${c}\\b`, "m"), `column ${c} missing`);
+});
+
+test("column regex catches a trailing shorthand property", () => {
+  const body = "\n  email: a,\n  ip,\n  is_test\n";
+  const cols = [...body.matchAll(/^\s*(\w+)\s*(?:[:,]|$)/gm)].map((m) => m[1]);
+  assert.deepEqual(cols, ["email", "ip", "is_test"]);
+});
+
+test("RLS/revoke only run when the table was just created", () => {
+  const i = sql.search(/enable row level security/i);
+  assert.ok(i > 0);
+  assert.match(sql.slice(Math.max(0, i - 200), i), /imf\.intake_created'?, ?true\) = 'true'/);
 });
 
 test("the migration is labelled reconstructed", () => {
