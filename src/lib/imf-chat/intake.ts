@@ -57,6 +57,18 @@ const MAX_USD = 10_000_000;
 
 type Hit = { value: number; index: number; end: number };
 
+const MONEY_NOUN = "(?:security\\s+)?(?:deposit|refund|rent|wages?|pay(?:check|ment)?|fees?|charges?|bill|balance|invoice)";
+/** A money noun right after the figure: "1,200 deposit", "1200 security deposit". */
+const MONEY_AFTER = new RegExp(`^\\s*(?:(?:in|of|for)\\s+)?(?:(?:my|the|a|their)\\s+)?${MONEY_NOUN}\\b`, "i");
+/** Money words right before it: "deposit of 1200", "deposit was 1,200", "owes me 1200", "paid 1200". */
+const MONEY_BEFORE = new RegExp(
+  `(?:\\b${MONEY_NOUN}\\s*(?:of|was|is|:|=|totall?ing|amount(?:ing)? to)?|\\bowe[sd]?(?:\\s+(?:me|us))?|\\bpaid(?:\\s+(?:them|him|her))?|\\bcharged(?:\\s+(?:me|us))?|\\bcost(?:\\s+me)?|\\brefund(?:ed)?(?:\\s+(?:me|us))?)\\s*$`,
+  "i",
+);
+
+/** A count or time unit right after the figure: "paid 3 months", "owes me 2 weeks" is not money. */
+const NOT_MONEY_AFTER = /^\s*(?:(?:more|extra|full|whole|calendar|business)\s+)?(?:months?|days?|weeks?|years?|yrs?|hours?|hrs?|times?|people|persons?|units?|apartments?|rooms?|nights?|%|percent|installments?|payments?|checks?|calls?|emails?|letters?|visits?)\b/i;
+
 const MONTH_RE =
   "(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\\.?";
 
@@ -92,10 +104,22 @@ export function findAmounts(text: string, opts: { bare?: boolean } = {}): Hit[] 
   const numRe = /(\$\s*)?(\d{1,3}(?:,\d{3})+|\d+)(\.\d{1,2})?(?:\s*(k|grand|thousand)\b|(k)(?![a-z]))?(\s*(?:dollars?|bucks|usd)\b)?/gi;
   for (const m of t.matchAll(numRe)) {
     const i = m.index ?? 0;
-    if (i > 0 && /[\w./-]/.test(t[i - 1])) continue; // inside a word, unit number or date
-    const dollar = !!m[1], mult = (m[4] ?? m[5])?.toLowerCase(), unit = !!m[6];
+    // IFDO-CHAT: "US$1,200" / "USD1200" carry a currency prefix, not a word the number sits inside.
+    const usd = /\bUSD?$/i.test(t.slice(Math.max(0, i - 3), i));
+    if (i > 0 && /[\w./-]/.test(t[i - 1]) && !usd) continue; // inside a word, unit number or date
+    const dollar = !!m[1] || usd, mult = (m[4] ?? m[5])?.toLowerCase(), unit = !!m[6];
     const grouped = m[2].includes(",");
-    if (!bare && !dollar && !mult && !unit) continue;
+    // IFDO-CHAT: in a story, a bare figure counts only when money words anchor it ("my 1,200 deposit",
+    // "deposit of 1200", "owes me 1200"); "unit 1200" or "30 days" stay out. Without this the story's
+    // amount was dropped and the chat asked for it again.
+    const end = i + m[0].length;
+    const after = t.slice(end, end + 30);
+    const anchored = !NOT_MONEY_AFTER.test(after) &&
+      (MONEY_AFTER.test(after) || MONEY_BEFORE.test(t.slice(Math.max(0, i - 40), i)));
+    // An anchored bare figure must look like money: not an apartment, unit or room number, and 20 or more.
+    const placeNo = /\b(?:apt|apartment|unit|suite|ste|room|rm|no|number|#)\.?\s*#?\s*$/i.test(t.slice(Math.max(0, i - 14), i));
+    const anchoredOk = anchored && !placeNo && Number(m[2].replace(/,/g, "")) >= 20;
+    if (!bare && !dollar && !mult && !unit && !anchoredOk) continue;
     if (!dollar && !mult && !unit && !grouped && !m[3] && /^(19|20)\d{2}$/.test(m[2])) continue; // a year
     let v = Number(m[2].replace(/,/g, "") + (m[3] ?? ""));
     if (mult) v *= 1000;
