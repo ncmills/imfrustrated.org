@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Header, Reveal, Interactions, SiteFooter } from "@/components/ClientSections";
-import IntakeForm from "@/components/IntakeForm";
 import { chatPublic } from "@/lib/imf-chat/flags";
 import {
   getAllLetters,
@@ -92,8 +91,8 @@ const steps = [
   },
   {
     n: "3",
-    title: "Still stuck? Ask",
-    body: "Tell us what happened and we’ll try to email you a draft self-help letter to send yourself.",
+    title: "Still stuck? Use the letter chat",
+    body: "Answer a few questions and the letter chat drafts a self-help letter for your state, for you to send yourself.",
   },
 ];
 
@@ -279,8 +278,8 @@ export default function Home() {
               Everything IFDO gives you
             </h2>
             <p className="text-sage-2 mt-4 leading-relaxed">
-              Five free ways to handle a legal headache yourself &mdash; send a
-              letter, use a self-help tool, or request a draft letter by email.
+              Four free ways to handle a legal headache yourself &mdash; send a
+              letter or use a self-help tool.
             </p>
           </Reveal>
 
@@ -300,8 +299,8 @@ export default function Home() {
                   </h3>
                   <p className="text-sage-2 mt-3 leading-relaxed">
                     {letterCount} ready-to-send letters that quietly cite real statute &mdash; security
-                    deposits, billing errors, HOA fines, delayed flights, and more. Every
-                    citation checked against the official source. Fill in the blanks and send. No lawyer required.
+                    deposits, billing errors, HOA fines, delayed flights, and more. Citations
+                    are checked against official sources. Fill in the blanks and send. No lawyer required.
                   </p>
                   <Link href="/letters" className="inline-flex items-center gap-2 mt-5 font-semibold text-[0.95rem] text-clay hover:gap-3 transition-all duration-300">
                     Browse all {letterCount} letters
@@ -376,28 +375,6 @@ export default function Home() {
             ))}
           </div>
 
-          {/* Offering 05 — draft letter by email */}
-          <Reveal delay={2}>
-            <a href="#contact" className="group block mt-5 rounded-[24px] bg-sage text-bg p-8 md:p-9 hover:bg-evergreen transition-colors duration-300">
-              <div className="flex flex-col md:flex-row md:items-center gap-5 md:gap-8">
-                <div className="w-12 h-12 rounded-[14px] bg-clay text-white grid place-items-center font-disp font-bold text-base shrink-0">05</div>
-                <div className="flex-1">
-                  <p className="text-clay-soft text-[0.72rem] font-semibold uppercase tracking-[0.2em] mb-1.5">Free · draft letter by email</p>
-                  <h3 className="font-disp font-semibold text-bg text-2xl tracking-[-0.02em]">Get a Draft Letter by Email</h3>
-                  <p className="text-[#cdd6cd] mt-2.5 leading-relaxed max-w-2xl">
-                    Not sure which letter fits? Tell us what happened and we&rsquo;ll try to
-                    email you a draft self-help letter to send yourself (legal information,
-                    not legal advice).
-                  </p>
-                </div>
-                <span className="inline-flex items-center gap-2 font-semibold text-[0.95rem] text-clay-soft shrink-0">
-                  Ask now
-                  <Arrow className="group-hover:translate-x-1 transition-transform duration-300" />
-                </span>
-              </div>
-            </a>
-          </Reveal>
-
           <Reveal className="text-center mt-9">
             <Link href="/free-tools" className="text-sm text-sage-2 hover:text-clay transition-colors duration-300">
               More about each tool, plus guides &amp; further reading →
@@ -457,26 +434,6 @@ export default function Home() {
           </Reveal>
         </section>
 
-        {/* ─── Contact ─── */}
-        <section id="contact" className="relative max-w-6xl mx-auto px-6 md:px-8 pb-24">
-          <Reveal>
-            <div className="bg-sage rounded-[32px] px-6 sm:px-10 md:px-14 py-14 md:py-16">
-              <div className="text-center max-w-xl mx-auto mb-10">
-                <h2 className="font-disp font-semibold text-bg text-3xl md:text-[2.6rem] tracking-[-0.03em] leading-tight">
-                  Still stuck? <em className="font-accent text-clay-soft" style={{ fontStyle: "italic" }}>Get a draft letter.</em>
-                </h2>
-                <p className="text-[#cdd6cd] mt-4 leading-relaxed">
-                  Tell us what happened and we&rsquo;ll try to email you a draft self-help letter
-                  you can send yourself. This is legal information, not legal advice; no one acts
-                  as your lawyer and no attorney-client relationship is formed.
-                </p>
-              </div>
-              <div className="max-w-2xl mx-auto">
-                <IntakeForm />
-              </div>
-            </div>
-          </Reveal>
-        </section>
       </main>
 
       <SiteFooter chatPublic={chatOn} />

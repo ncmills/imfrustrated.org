@@ -118,7 +118,7 @@ export default function FreeToolsPage() {
     "Learns your writing voice from a short sample",
     "Rewrites a stiff form letter so it sounds like you",
     "Good for complaints, disputes, and hard emails",
-    "Free to use — optional upgrade for heavy use",
+    "Free, 20 edits a month",
   ];
 
   // Curated, on-audience deep links into our sister tools' blogs. The index
@@ -176,7 +176,7 @@ export default function FreeToolsPage() {
             <p className="text-sage-2 text-lg md:text-xl leading-[1.6] max-w-2xl mx-auto mt-7">
               I&rsquo;m Frustrated dot Org publishes free legal information and self-help tools. Some legal
               tasks don&rsquo;t need a lawyer — they just need a good tool. I Don&rsquo;t Have a Will and
-              AISSDI are separate free tools, not owned by I&rsquo;m Frustrated dot Org.
+              AISSDI are free tools from Imfrustrated.org, Inc.
             </p>
           </Reveal>
         </section>
@@ -244,7 +244,7 @@ export default function FreeToolsPage() {
                   Most legal problems don&rsquo;t need a lawyer. They need a clear, properly written letter —
                   one that quotes the statute, sets the deadline, and tells the other side what happens if
                   they ignore it. We&rsquo;ve written a library of them. Security deposits, billing-error
-                  disputes, debt validation, medical records, credit-report errors. Every citation verified.
+                  disputes, debt validation, medical records, credit-report errors. Citations are checked against official sources.
                   Free to copy, customize, send.
                 </p>
                 <ul className="space-y-2.5 mt-6">
@@ -308,9 +308,9 @@ export default function FreeToolsPage() {
                 <p className="text-sage-2/80 text-xs mt-7 leading-relaxed">
                   AISSDI provides research and statistics, not legal advice, and using it does not create an
                   attorney-client relationship. If you&rsquo;ve been denied and want help with a first
-                  step, email{" "}
-                  <span className="text-sage">info@imfrustrated.org</span> and we&rsquo;ll try to email you a
-                  draft self-help letter to send yourself (legal information, not legal advice).
+                  step, use our{" "}
+                  <span className="text-sage">letter chat</span> to draft a self-help letter to send
+                  yourself (legal information, not legal advice).
                 </p>
               </a>
             </Reveal>
@@ -330,7 +330,7 @@ export default function FreeToolsPage() {
                   Our letter library gives you the words. DoppelWriter makes them sound like <em>you</em>.
                   Paste a draft — a complaint, a billing dispute, a hard email you&rsquo;ve been putting off —
                   and it learns your voice and rewrites it in your own words, so a form letter reads like a
-                  real person wrote it. Free to use; an optional upgrade unlocks heavier use.
+                  real person wrote it. Free, 20 edits a month.
                 </p>
                 <ul className="space-y-2.5 mt-6">
                   {dwFeatures.map((line) => (
@@ -448,9 +448,6 @@ export default function FreeToolsPage() {
         <section className="relative max-w-3xl mx-auto px-6 md:px-8 pb-24 text-center">
           <Reveal>
             <TwoChoiceBox chatPublic={chatPublic(process.env)} />
-            <p className="text-sage-2 text-base leading-relaxed mb-6">
-              Not sure which tool fits? Tell us what happened and we&rsquo;ll try to email you a draft self-help letter to send yourself (legal information, not legal advice).
-            </p>
             <a href="mailto:info@imfrustrated.org" className="btn-soft mag">info@imfrustrated.org</a>
             <div className="mt-12 flex justify-center gap-6 text-sm flex-wrap text-sage-2">
               <Link href="/how-it-works" className="hover:text-clay transition-colors duration-300">How it works</Link>

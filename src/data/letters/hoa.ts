@@ -69,7 +69,7 @@ Procedural defects (pick any that apply, strike the rest):
   [FL specific: the fining committee was not composed of 3 members independent of the board, officers, employees, or their relatives, as required by § 720.305(2).]
 
   [Selective enforcement / waiver by acquiescence]
-  I have observed the same or worse violations at the following properties without enforcement: [Address 1, Address 2, Address 3 — with photos and dates]. Under [state] law, HOAs must enforce CC&Rs in good faith, with procedures fair and uniformly applied. (California: Civ. Code § 5975; Cohen v. Kite Hill Cmty. Ass'n, 142 Cal. App. 3d 642 (1983). Texas: Stewart v. Welsh, 142 Tex. 314 (1944). Virginia: Sonoma Dev., Inc. v. Miller, 258 Va. 163 (1999).)
+  I have observed the same or worse violations at the following properties without enforcement: [Address 1, Address 2, Address 3 — with photos and dates]. Under [state] law, HOAs must enforce CC&Rs in good faith, with procedures fair and uniformly applied. (California: Civ. Code § 5975. Texas: Tex. Prop. Code ch. 209. Virginia: Va. Code § 55.1-1819.)
 
 Demand:
 
@@ -397,7 +397,7 @@ In several of these instances, the HOA has been on actual notice of the unenforc
 
 Legal authority:
 
-[State law — waiver by acquiescence / uniform enforcement.] Every state surveyed recognizes that an HOA may lose the right to enforce a covenant where the board has knowingly permitted similar or worse violations over time. (California: Civ. Code § 5975 + Cohen v. Kite Hill Cmty. Ass'n, 142 Cal. App. 3d 642 (1983); Liebler v. Point Loma Tennis Club, 40 Cal. App. 4th 1600 (1995); Laguna Royale Owners Ass'n v. Darger, 119 Cal. App. 3d 670 (1981). Texas: Stewart v. Welsh, 142 Tex. 314 (1944). Virginia: Sonoma Dev., Inc. v. Miller, 258 Va. 163 (1999). Florida: Chattel Shipping & Inv. v. Brickell Place Condo. Ass'n, 481 So. 2d 29 (Fla. 3d DCA 1985). New Jersey: Highland Lakes Country Club & Cmty. Ass'n v. Franzino, 186 N.J. 99 (2006). Illinois: Spanish Court Two Condo. Ass'n v. Carlson, 2014 IL 115342.)
+[State law — waiver by acquiescence / uniform enforcement.] Every state surveyed recognizes that an HOA may lose the right to enforce a covenant where the board has knowingly permitted similar or worse violations over time. (California: Civ. Code § 5975. Texas: Tex. Prop. Code ch. 209. Virginia: Va. Code § 55.1-1819. Florida: Fla. Stat. § 720.305. New Jersey: N.J.S.A. 45:22A-21 et seq. Illinois: 765 ILCS 160/1.)
 
 The common test across states: enforcement must be "in good faith, not arbitrary or capricious, and by procedures which are fair and uniformly applied." Where the pattern of unenforced violations is "so extensive and material" that a reasonable person would conclude the covenant has been abandoned, the HOA has waived the right to enforce.
 
@@ -440,28 +440,28 @@ Enclosures: [dated, EXIF-metadata photos of comparator properties; map of commun
       "HOAs derive enforcement authority from contract law (the recorded CC&Rs run with the land) and state statute. That authority is conditioned on uniform, even-handed, good-faith enforcement. When an HOA enforces selectively, homeowners have two distinct defenses. The first is waiver by acquiescence — a procedural and equitable defense. If the HOA has knowingly permitted similar or worse violations by others over time without enforcement, courts hold the HOA has waived, abandoned, or acquiesced in the covenant and can no longer enforce it against this homeowner. The defense sounds in waiver, estoppel, and laches. The burden is on the homeowner; \"three or four\" unenforced prior violations is generally too thin — the unenforced pattern must be substantial enough that a reasonable person would conclude the particular covenant or rule has been abandoned.",
       "The second defense is discriminatory enforcement under the federal Fair Housing Act — a substantive defense plus an affirmative federal claim. 42 U.S.C. § 3604(b) makes it unlawful to discriminate against any person in the terms, conditions, or privileges of sale or rental of a dwelling, or in the provision of services or facilities in connection therewith, because of race, color, religion, sex, familial status, or national origin. § 3604(f) adds disability. HOA rule enforcement falls within \"terms, conditions, or privileges\" and \"services or facilities.\" Theories available: disparate treatment (HOA cited a Black homeowner for a parking violation but ignored identical violations by white neighbors); disparate impact (facially neutral rule that disproportionately burdens a protected class, such as \"no children playing in common areas\" burdening familial status); and failure to accommodate (refusing reasonable accommodation for a disability, such as a service animal in a \"no pets\" community).",
       "The HUD complaint mechanics are consumer-friendly: filing is free, no lawyer required, within one year of the discriminatory act or its termination (42 U.S.C. § 3610(a)(1)(A)(i)). HUD has 100 days to investigate and determine reasonable cause. The complaint URL is hud.gov/reporthousingdiscrimination. Separately, a federal court suit is available within two years under 42 U.S.C. § 3613(a)(1)(A). Prevailing plaintiff may recover damages, injunctive relief, and attorney's fees (§ 3613(c)). The two paths run in parallel and reinforce each other.",
-      "The state-law cases anchoring waiver by acquiescence are substantial. California's Cohen v. Kite Hill Cmty. Ass'n (1983) and Liebler v. Point Loma Tennis Club (1995) establish that enforcement must be in good faith and not arbitrary or capricious. Texas's Stewart v. Welsh (1944) is the leading state-supreme-court case recognizing waiver by acquiescence. Virginia's Sonoma Dev., Inc. v. Miller (1999) explicitly recognized that covenant enforcement may be lost by waiver, abandonment, or acquiescence. Florida's Chattel Shipping & Inv. v. Brickell Place Condo. Ass'n (1985) and Plaza Del Prado Condo. Ass'n v. Richman (1976) established selective enforcement as an established affirmative defense in Florida HOA/condo law. Illinois's Spanish Court Two Condo. Ass'n v. Carlson (2014) and Boucher v. 111 East Chestnut Condo. Ass'n (2018) recognized selective enforcement as a defense and clarified that the business-judgment rule does not shield bad-faith enforcement.",
+      "Waiver by acquiescence and selective enforcement are recognized defenses in the states this library covers, and each state's statute governs how an association must enforce: California Civ. Code § 5975, Texas Prop. Code ch. 209, Virginia Va. Code § 55.1-1819, Florida Fla. Stat. § 720.305, New Jersey N.J.S.A. 45:22A-21 et seq., and Illinois 765 ILCS 160/1. The practical point is the same everywhere: an association that has let similar violations slide for years will struggle to enforce against you alone, and enforcement must be in good faith.",
     ],
     stateNotes: [
       {
         state: "California",
-        note: "Cohen v. Kite Hill Cmty. Ass'n, 142 Cal. App. 3d 642 (1983); Liebler v. Point Loma Tennis Club, 40 Cal. App. 4th 1600 (1995); Laguna Royale Owners Ass'n v. Darger, 119 Cal. App. 3d 670 (1981). Cal. Civ. Code § 5975: CC&Rs enforceable as equitable servitudes \"unless unreasonable\"; prevailing-party attorney's fees mandatory. Selective enforcement standard: \"in good faith, not arbitrary or capricious, and by procedures which are fair and uniformly applied.\"",
+        note: "Cal. Civ. Code § 5975: CC&Rs enforceable as equitable servitudes \"unless unreasonable\"; prevailing-party attorney's fees mandatory.",
       },
       {
         state: "Florida",
-        note: "Chattel Shipping & Inv. v. Brickell Place Condo. Ass'n, 481 So. 2d 29 (Fla. 3d DCA 1985); Plaza Del Prado Condo. Ass'n v. Richman, 345 So. 2d 851. Fla. Stat. § 720.305 (amended by HB 1203, eff. 2024-2025) tightened enforcement uniformity and retaliation protections. Mandatory pre-suit mediation under § 720.311.",
+        note: "Fla. Stat. § 720.305 (amended by HB 1203, eff. 2024-2025) tightened enforcement uniformity and retaliation protections. Mandatory pre-suit mediation under § 720.311.",
       },
       {
         state: "Texas",
-        note: "Stewart v. Welsh, 142 Tex. 314, 178 S.W.2d 506 (1944); Tien Tao Ass'n v. Kingsbridge Park Cmty. Ass'n, 953 S.W.2d 525 (Tex. App. 1997). Tex. Prop. Code Ch. 209 (Residential Property Owners Protection Act); § 209.006 requires written notice; § 209.007 requires hearing on request. § 5.006 attorney's fees for prevailing party in restrictive covenant suit.",
+        note: "Tex. Prop. Code Ch. 209 (Residential Property Owners Protection Act); § 209.006 requires written notice; § 209.007 requires hearing on request. § 5.006 attorney's fees for prevailing party in restrictive covenant suit.",
       },
       {
         state: "New Jersey",
-        note: "Highland Lakes Country Club & Cmty. Ass'n v. Franzino, 186 N.J. 99 (2006). Planned Real Estate Development Full Disclosure Act (PREDFDA) N.J.S.A. 45:22A-21 et seq.; condo associations under N.J.S.A. 46:8B-1. Mandatory ADR through the association. NJ Law Against Discrimination available for protected-class claims.",
+        note: "Planned Real Estate Development Full Disclosure Act (PREDFDA) N.J.S.A. 45:22A-21 et seq.; condo associations under N.J.S.A. 46:8B-1. Mandatory ADR through the association. NJ Law Against Discrimination available for protected-class claims.",
       },
       {
         state: "Illinois",
-        note: "Spanish Court Two Condo. Ass'n v. Carlson, 2014 IL 115342; Boucher v. 111 East Chestnut Condo. Ass'n, 2018 IL App (1st) 162233. Common Interest Community Association Act, 765 ILCS 160/1; Condominium Property Act, 765 ILCS 605. Illinois Human Rights Act parallel claim for protected-class enforcement.",
+        note: "Common Interest Community Association Act, 765 ILCS 160/1; Condominium Property Act, 765 ILCS 605. Illinois Human Rights Act parallel claim for protected-class enforcement.",
       },
       {
         state: "Arizona",
@@ -469,7 +469,7 @@ Enclosures: [dated, EXIF-metadata photos of comparator properties; map of commun
       },
       {
         state: "Virginia",
-        note: "Sonoma Dev., Inc. v. Miller, 258 Va. 163 (1999) — Virginia Supreme Court: covenant enforcement may be lost by \"waiver, abandonment or acquiescence.\" Property Owners' Association Act, Va. Code § 55.1-1819 (rules & enforcement); § 55.1-1828 (charges/hearings). Statutory attorney's fees to prevailing party.",
+        note: "Property Owners' Association Act, Va. Code § 55.1-1819 (rules & enforcement); § 55.1-1828 (charges/hearings). Statutory attorney's fees to prevailing party.",
       },
       {
         state: "Nevada",
@@ -505,7 +505,7 @@ Enclosures: [dated, EXIF-metadata photos of comparator properties; map of commun
       {
         question: "What if my CC&Rs say the HOA's discretion is \"absolute\"?",
         answer:
-          "Even broad discretion clauses are limited by the implied covenant of good faith and the requirement of reasonable, non-arbitrary enforcement. Cohen v. Kite Hill (CA 1983) and Laguna Royale v. Darger (CA 1981) both rejected unfettered HOA discretion.",
+          "Even broad discretion clauses are limited by the implied covenant of good faith and the requirement of reasonable, non-arbitrary enforcement.",
       },
       {
         question: "Will I get my attorney's fees back if I win?",
@@ -648,7 +648,7 @@ Enclosures: [copy of assessment notice; CC&R section the assessment purports to 
       },
     ],
     ifThisDoesntWork:
-      "If the HOA refuses to rescind or recalculate the assessment, your remedies stack. File a civil action in the appropriate state court for declaratory and injunctive relief invalidating the assessment, recovery of amounts paid under protest, and (where the statute or governing documents provide) attorney's fees. In California, sue under Civ. Code § 5975 — prevailing-party attorney's fees are mandatory. In Florida, file in circuit court after pre-suit mediation under § 720.311. In Virginia, file a complaint with the CIC Ombudsman at DPOR ($25 filing fee), or in circuit court. In Nevada, NRS 38 ADR is a jurisdictional prerequisite to suit. For board members who voted to impose an ultra vires assessment, a breach-of-fiduciary-duty action may also be available — particularly in California where Lamden v. La Jolla Shores Clubdominium Homeowners Ass'n (1999) and progeny apply the business-judgment rule, but the rule does not protect bad-faith or knowingly unauthorized acts. Pay under protest while the dispute proceeds to avoid late fees and lien escalation.",
+      "If the HOA refuses to rescind or recalculate the assessment, your remedies stack. File a civil action in the appropriate state court for declaratory and injunctive relief invalidating the assessment, recovery of amounts paid under protest, and (where the statute or governing documents provide) attorney's fees. In California, sue under Civ. Code § 5975 — prevailing-party attorney's fees are mandatory. In Florida, file in circuit court after pre-suit mediation under § 720.311. In Virginia, file a complaint with the CIC Ombudsman at DPOR ($25 filing fee), or in circuit court. In Nevada, NRS 38 ADR is a jurisdictional prerequisite to suit. For board members who voted to impose an ultra vires assessment, a breach-of-fiduciary-duty action may also be available — particularly where the board acted in bad faith or knowingly outside its authority. Pay under protest while the dispute proceeds to avoid late fees and lien escalation.",
     relatedSlugs: [
       "hoa-fine-dispute",
       "hoa-records-inspection",

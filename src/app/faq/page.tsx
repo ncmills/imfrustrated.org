@@ -33,7 +33,7 @@ const FAQS: { question: string; answer: string }[] = [
   {
     question: "What if no letter fits?",
     answer:
-      "If you can't find a letter that fits, you can tell us what happened using the form on our home page, and we'll try to email you a draft self-help letter you can edit and send yourself. If we can't help with your situation, we may tell you so, but we can't promise a reply. This is legal information, not legal advice.",
+      "If you can't find a letter that fits, you can use the letter chat. It asks a few questions and drafts a self-help letter you can edit and send yourself. If we can't help with your situation, it will tell you so. This is legal information, not legal advice.",
   },
   {
     question: "What's the catch?",
@@ -48,7 +48,7 @@ const FAQS: { question: string; answer: string }[] = [
   {
     question: "Is this legal advice?",
     answer:
-      "No. Everything on this site, including any draft letter we email you, is general legal information and a self-help tool, not legal advice. Using this site does not create an attorney-client relationship. For advice about your situation, contact a licensed attorney or your local legal aid office.",
+      "No. Everything on this site, including any draft letter the letter chat writes, is general legal information and a self-help tool, not legal advice. Using this site does not create an attorney-client relationship. For advice about your situation, contact a licensed attorney or your local legal aid office.",
   },
   {
     question: "What kinds of problems do you help with?",
@@ -58,17 +58,17 @@ const FAQS: { question: string; answer: string }[] = [
   {
     question: "Can you help me write a will or plan my estate?",
     answer:
-      "If your situation is simple — a basic will leaving things to obvious people, no contested family dynamics, no special-needs beneficiaries, no complicated business interests — idonthaveawill.com is a free self-help tool (separate from I'm Frustrated dot Org, not owned by us) that lets you draft a state-specific will in about ten minutes, entirely in your browser. No account, no fees, no data stored. If your situation is more complicated than that, talk to an estate planning attorney.",
+      "If your situation is simple — a basic will leaving things to obvious people, no contested family dynamics, no special-needs beneficiaries, no complicated business interests — idonthaveawill.com is a free self-help tool from Imfrustrated.org, Inc. that lets you draft a state-specific will in about ten minutes, entirely in your browser. No account, no fees, no data stored. If your situation is more complicated than that, talk to an estate planning attorney.",
   },
   {
     question: "I was denied Social Security disability — can you help?",
     answer:
-      "Don't take the denial as the final word — a large share of disability cases that ultimately win are won on appeal. AISSDI (aissdi.com) is a set of free tools, separate from I'm Frustrated dot Org and not owned by us, that turn public SSA data into plain answers: estimate the approval odds for a claim like yours, look up the approval rate of the administrative law judge assigned to your hearing, and — if you've already been denied — weigh your appeal options at aissdi.com/appeal-decision, which lays out the Appeals Council's actual remand rates and the top reasons cases get sent back. No account, built for claimants representing themselves and for the attorneys who help them. Appeal deadlines are short, so if one is close, talk to a lawyer or a legal aid office.",
+      "Don't take the denial as the final word — a large share of disability cases that ultimately win are won on appeal. AISSDI (aissdi.com) is a set of free tools from Imfrustrated.org, Inc. that turn public SSA data into plain answers: estimate the approval odds for a claim like yours, look up the approval rate of the administrative law judge assigned to your hearing, and — if you've already been denied — weigh your appeal options at aissdi.com/appeal-decision, which lays out the Appeals Council's actual remand rates and the top reasons cases get sent back. No account, built for claimants representing themselves and for the attorneys who help them. Appeal deadlines are short, so if one is close, talk to a lawyer or a legal aid office.",
   },
   {
     question: "How fast will I hear back?",
     answer:
-      "Messages go to our inbox, and we don't promise an immediate response. If your situation is time-sensitive (a court date, an eviction notice, a contract deadline), don't wait on us: contact a licensed attorney or your local legal aid office now.",
+      "If you email us, we don't promise an immediate response. If your situation is time-sensitive (a court date, an eviction notice, a contract deadline), don't wait on us: contact a licensed attorney or your local legal aid office now.",
   },
   {
     question: "Can I change the letters?",
@@ -141,9 +141,6 @@ export default function FaqPage() {
                 info@imfrustrated.org
               </a>
               {" "}and ask.
-            </p>
-            <p className="font-accent italic text-clay text-2xl md:text-[1.7rem] mt-7">
-              Messages go to our inbox.
             </p>
           </Reveal>
         </section>

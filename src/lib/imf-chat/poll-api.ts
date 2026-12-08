@@ -89,7 +89,13 @@ async function pollBody(c: CaseRow, j: JobInfo | null, store: ChatStore, now: nu
     const dayCap = queuedJob && (await store.dayPaused()) === "day_cap";
     // At most one liveness read, only for a queued job that is not day-paused.
     const offline = queuedJob && !dayCap && workerOffline(await store.workerBeatAt(), age, now);
-    const inLine = queuedJob && !dayCap && !offline && age > WAITING_MS;
+    // A claimed (running) job that is still unfinished after 30 min is not "researching": say it is waiting.
+    const stuckClaimed = !!j && j.status === "claimed" && now - Date.parse(j.created_at) > OFFLINE_MS;
+    if ((queuedJob || stuckClaimed) && !dayCap && (age > OFFLINE_MS || stuckClaimed)) {
+      // Alert: a case waiting >30 min shows in Vercel runtime logs (no token, no case text).
+      console.error("[imf-chat] case_waiting_over_30min", queuedJob ? "job=queued" : "job=claimed");
+    }
+    const inLine = (queuedJob && !dayCap && !offline && age > WAITING_MS) || (stuckClaimed && !dayCap);
     return {
       status: 200,
       body: {

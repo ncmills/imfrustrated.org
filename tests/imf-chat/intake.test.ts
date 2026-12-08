@@ -252,3 +252,25 @@ test("fault B: story extraction of address, asked, forwarding, deductions, want 
   assert.equal(thin.asked, undefined);
   assert.equal(thin.want, undefined);
 });
+
+// Review fix 2026-12-08: a confirming reply proceeds to submit; the story's move-out date is not re-asked; no duplicate date in the recap.
+test("confirm step: 'that is all correct' and similar replies go straight to submit", () => {
+  for (const reply of ["that is all correct", "looks right", "correct", "yes", "all good", "It's all correct", "everything is correct", "That is all right"]) {
+    const r = replay("deposit", (s) => (s === "confirm" ? reply : syntheticDeposit(s)), { state: "AZ" });
+    assert.ok(r.done, reply);
+    assert.ok(!r.asked.some((s) => s.step === "confirm_more"), reply);
+  }
+  const fix = replay("deposit", (s) => (s === "confirm" ? "the amount is wrong, it was 2,500" : s === "confirm_more" ? "no" : syntheticDeposit(s)), { state: "AZ" });
+  assert.ok(fix.asked.some((s) => s.step === "confirm_more"));
+});
+
+test("recap lists a date once, and an unlabelled date from the story is the move-out date", () => {
+  const f: Facts = { state: "AZ", category: "deposit", counterparty: "Acme", amount_usd: 2400,
+    key_dates: [{ what: "date", date: "September 30", raw: "r", year: null }, { what: "moved out", date: "September 30, 2026", raw: "r", year: 2026 }] };
+  const line = confirmLine(f);
+  assert.equal((line.match(/September 30/g) ?? []).length, 1, line);
+  const g: Facts = { state: "AZ", category: "deposit", counterparty: "Acme", address: "1 Main St 85001",
+    key_dates: [{ what: "date", date: "September 30, 2026", raw: "r", year: 2026 }] };
+  const n = planNext(g, { counterparty: "Acme", address: "1 Main St 85001" }, "deposit");
+  assert.notEqual(typeof n === "string" ? n : n.step, "moveout");
+});

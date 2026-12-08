@@ -65,7 +65,7 @@ export default function HowItWorksPage() {
         "@type": "HowToStep",
         position: 1,
         name: "Find Your Letter or Tool",
-        text: "Browse the free letters and tools and pick the one that fits your situation, or request a draft self-help letter by email.",
+        text: "Browse the free letters and tools and pick the one that fits your situation, or use the letter chat to draft one for your situation.",
       },
       {
         "@type": "HowToStep",
@@ -220,14 +220,10 @@ export default function HowItWorksPage() {
             <div className="bg-sage rounded-[32px] px-6 sm:px-10 md:px-14 py-14 md:py-16 text-center">
               <div className="max-w-xl mx-auto">
                 <TwoChoiceBox chatPublic={chatPublic(process.env)} tone="dark" />
-                <p className="font-accent italic text-xl text-clay-soft">chapter one starts with an email</p>
+                <p className="font-accent italic text-xl text-clay-soft">chapter one starts with a few questions</p>
                 <h2 className="font-disp font-semibold text-bg text-3xl md:text-[2.6rem] tracking-[-0.03em] leading-tight mt-1.5">
                   Not sure which letter fits?
                 </h2>
-                <p className="text-[#cdd6cd] text-lg leading-relaxed mt-4 mb-8">
-                  Tell us what happened and we&rsquo;ll try to email you a draft self-help letter to send
-                  yourself (legal information, not legal advice).
-                </p>
                 <a href="mailto:info@imfrustrated.org" className="btn-clay mag">
                   info@imfrustrated.org
                   <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 ar" aria-hidden="true">

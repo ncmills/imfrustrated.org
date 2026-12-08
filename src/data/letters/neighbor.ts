@@ -129,7 +129,7 @@ Enclosures: [copy of noise log; any photos / dated videos that are legal in your
       },
       {
         state: "Texas (statewide common law)",
-        note: "Common-law private nuisance: \"a condition that substantially interferes with the use and enjoyment of land by causing unreasonable discomfort or annoyance to persons of ordinary sensibilities.\" Crosstex N. Tex. Pipeline v. Gardiner (Tex. 2016) requires (1) property interest, (2) substantial + unreasonable interference, (3) intent / negligence / abnormally dangerous activity.",
+        note: "Common-law private nuisance: \"a condition that substantially interferes with the use and enjoyment of land by causing unreasonable discomfort or annoyance to persons of ordinary sensibilities.\" A claim generally needs (1) a property interest, (2) substantial and unreasonable interference, and (3) intent, negligence or an abnormally dangerous activity.",
       },
     ],
     ifThisDoesntWork:
@@ -554,7 +554,7 @@ Under [state] law, your alteration appears to violate the controlling surface-wa
   • Reasonable Use Rule (modern majority — FL, IL, MA, NJ, NC, WA, OR, MN, IN, WI, AK, HI, UT, ND, SC, and others). A landowner may alter drainage only so long as the alteration is reasonable — weighing gravity and foreseeability of harm, utility, suitability for the locality, and steps taken to mitigate. Your alteration is unreasonable because [explain — disproportionate harm vs. benefit, foreseeability after my prior verbal notice, failure to mitigate].
   • Civil Law / Natural Flow Rule (LA, OR, GA, IA, TN, WV, ID, MI, NM, VT, CO, parts of PA — often \"modified\"). The downhill owner must accept water that naturally flows; the uphill owner may not alter that natural flow to burden the downhill owner. Your alteration changes the natural flow pattern by [describe], increasing the volume and velocity onto my property.
   • Modified Civil Law / Codified Statute. Texas Water Code § 11.086 — \"No person may divert or impound the natural flow of surface waters … in a manner that damages the property of another.\" Subsection (b) creates an express private right of action for damages and equitable relief.
-  • Modified Common Enemy / Due Care Rule (WA, DC, parts of MA, PA). Currens v. Sleek, 138 Wn.2d 858 (1999) — landowners may alter drainage but cannot block a watercourse, artificially collect and discharge water in greater quantity or different manner than natural flow, or act in bad faith / cause unnecessary damage.
+  • Modified Common Enemy / Due Care Rule (WA, DC, parts of MA, PA). Landowners may alter drainage but cannot block a watercourse, artificially collect and discharge water in greater quantity or different manner than natural flow, or act in bad faith / cause unnecessary damage.
 
 I am requesting that you, within [30] days of the date of this letter:
 
@@ -585,15 +585,15 @@ Enclosures: [dated photos / videos of flood events; contractor remediation estim
       "Don't alter your own grading to push the water back. Self-help retaliation exposes you to the same liability under the same doctrine, gives the neighbor a counterclaim that wipes out your damages, and can compound the original problem by changing flow patterns further down the drainage chain.",
     ],
     legalContext: [
-      "American surface-water law is governed at the state level by one of three competing common-law doctrines, plus overlay from local stormwater ordinances. The doctrine in your state determines whether the neighbor whose regrading, downspout redirect, or impermeable surface is flooding you is liable for the harm — or merely lucky to live in a permissive jurisdiction. The first is the Common Enemy Rule (oldest, most permissive): surface water is treated as a common enemy of all landowners; each may fight it off however they choose, even at neighbors' expense. Pure form survives in very few places; modified forms (with a due care or no-artificial-collection exception) survive in Washington (modified by Currens v. Sleek, 1999), DC, parts of Pennsylvania, and historically much of the East.",
+      "American surface-water law is governed at the state level by one of three competing common-law doctrines, plus overlay from local stormwater ordinances. The doctrine in your state determines whether the neighbor whose regrading, downspout redirect, or impermeable surface is flooding you is liable for the harm — or merely lucky to live in a permissive jurisdiction. The first is the Common Enemy Rule (oldest, most permissive): surface water is treated as a common enemy of all landowners; each may fight it off however they choose, even at neighbors' expense. Pure form survives in very few places; modified forms (with a due care or no-artificial-collection exception) survive in Washington, DC, parts of Pennsylvania, and historically much of the East.",
       "The second doctrine is the Civil Law / Natural Flow Rule: the downhill (servient) owner must accept the surface water that naturally flows onto their land, but the uphill (dominant) owner may not alter that natural flow to increase the burden. Still applied in roughly fourteen states including Louisiana, Oregon, Georgia, Iowa, Tennessee, West Virginia, Idaho, Michigan, New Mexico, Vermont, and Colorado, often in a modified form that tolerates reasonable acceleration of natural drainage. Texas applies a codified version through Water Code § 11.086, which both states the natural-flow rule and creates an express private right of action for damages and equitable relief — making Texas one of the cleanest states to sue in.",
-      "The third doctrine — and the modern majority — is the Reasonable Use Rule: a landowner may alter drainage so long as the alteration is reasonable; liability attaches only when the alteration is unreasonable and causes substantial harm. Reasonableness is a fact question weighing (i) gravity and foreseeability of harm, (ii) utility of the conduct, (iii) suitability for the locality, and (iv) whether the actor took reasonable steps to mitigate. This is the rule of the Restatement (Second) of Torts §§ 822, 833 and has been spreading rapidly: it is now the rule in Florida (Westland Skating Center v. Gus Machado Buick, 1989), Illinois (Templeton v. Huss, 1974), Massachusetts (Tucker v. Badoian, 1978, prospective only), New Jersey (Armstrong v. Francis Corp., 1956), North Carolina (Pendergrast v. Aiken, 1977), and many others.",
+      "The third doctrine — and the modern majority — is the Reasonable Use Rule: a landowner may alter drainage so long as the alteration is reasonable; liability attaches only when the alteration is unreasonable and causes substantial harm. Reasonableness is a fact question weighing (i) gravity and foreseeability of harm, (ii) utility of the conduct, (iii) suitability for the locality, and (iv) whether the actor took reasonable steps to mitigate. This is the rule of the Restatement (Second) of Torts §§ 822, 833 and has been spreading rapidly: it is now the rule in Florida, Illinois, Massachusetts (prospectively), New Jersey, North Carolina, and many others.",
       "Independent of common-law liability, most counties and many municipalities have stormwater ordinances that regulate downspout direction, impervious-surface coverage, lot-to-lot runoff, and grading permits. Violations are reportable to code enforcement, and a code violation is separate from but strong evidence of unreasonable use under common law. The Florida Supreme Court's Westland Skating Center decision (1989) explicitly held that compliance with code is evidence of reasonableness but not dispositive — the same logic runs the other way. The letter does its work in two ways: it converts an ambiguous interpersonal dispute into a documented written claim that satisfies the foreseeability prong of reasonable-use liability, and it creates the dated record that injunction and damages both require.",
     ],
     stateNotes: [
       {
         state: "California",
-        note: "Modified civil law (reasonableness inserted). Keys v. Romley, 64 Cal. 2d 396 (1966). Uphill owner liable where conduct is arbitrary/unreasonable. Remedies: damages, abatement, diminution-in-value.",
+        note: "Modified civil law (reasonableness inserted). Uphill owner liable where conduct is arbitrary/unreasonable. Remedies: damages, abatement, diminution-in-value.",
       },
       {
         state: "Texas",
@@ -601,27 +601,27 @@ Enclosures: [dated photos / videos of flood events; contractor remediation estim
       },
       {
         state: "New York",
-        note: "Modified common enemy / \"reasonable improvement.\" Kossoff v. Rathgeb-Walsh, Inc., 3 N.Y.2d 583 (1958). Both owners may improve in good faith for rational use — but liable if water is channeled by pipes or ditches onto neighbor. NYC has separate downspout rules in NYC Admin. Code § 27-2027.",
+        note: "Modified common enemy / \"reasonable improvement.\" Both owners may improve in good faith for rational use — but liable if water is channeled by pipes or ditches onto neighbor. NYC has separate downspout rules in NYC Admin. Code § 27-2027.",
       },
       {
         state: "Florida",
-        note: "Reasonable use rule. Westland Skating Center, Inc. v. Gus Machado Buick, Inc., 542 So. 2d 959 (Fla. 1989). Court rejected both pure common enemy and pure civil law; adopted a reasonableness balancing test applicable to both upper and lower owners.",
+        note: "Reasonable use rule. Florida uses a reasonableness balancing test applicable to both upper and lower owners (no statute; common law).",
       },
       {
         state: "Illinois",
-        note: "Modified civil law moving toward reasonable use for developed land. Templeton v. Huss, 57 Ill. 2d 134 (1974). Illinois Drainage Code, 70 ILCS 605. Developer liable where subdivision unreasonably increases volume/velocity.",
+        note: "Modified civil law moving toward reasonable use for developed land. Illinois Drainage Code, 70 ILCS 605. Developer liable where subdivision unreasonably increases volume/velocity.",
       },
       {
         state: "Massachusetts",
-        note: "Reasonable use (since 1978). Tucker v. Badoian, 376 Mass. 907 (1978). SJC abandoned common enemy — but the change is prospective only; pre-1978 grading and structures are grandfathered.",
+        note: "Reasonable use (since 1978). Massachusetts abandoned the common enemy rule for reasonable use, prospectively only; pre-1978 grading and structures are grandfathered.",
       },
       {
         state: "Washington",
-        note: "Modified common enemy + due-care. Currens v. Sleek, 138 Wn.2d 858 (1999). Three carved exceptions: no blocking watercourse; no artificial collection/discharge in greater quantity or different manner than natural flow; no bad-faith or unnecessary damage.",
+        note: "Modified common enemy + due-care. Three carved exceptions: no blocking watercourse; no artificial collection/discharge in greater quantity or different manner than natural flow; no bad-faith or unnecessary damage.",
       },
       {
         state: "Oregon",
-        note: "Civil law (no statute; common law only). Garbarino v. Van Cleave, 214 Or. 554 (1958). Upper owner cannot divert, change point of discharge, or accumulate then release. Easement required to drain onto another's land — though Oregon courts have applied a reasonableness gloss for accelerating natural drainage.",
+        note: "Civil law (no statute; common law only). Upper owner cannot divert, change point of discharge, or accumulate then release. Easement required to drain onto another's land — though Oregon courts have applied a reasonableness gloss for accelerating natural drainage.",
       },
     ],
     ifThisDoesntWork:
@@ -653,7 +653,7 @@ Enclosures: [dated photos / videos of flood events; contractor remediation estim
       {
         question: "What if the flooding started after a developer subdivided the upstream lot?",
         answer:
-          "Developer liability is well-established. Both Templeton v. Huss (IL, 1974) and Armstrong v. Francis Corp. (NJ, 1956) hold developers liable when subdivision increases volume or velocity unreasonably onto a downhill owner — economic costs of development cannot be externalized onto neighbors. Most reasonable-use states reach the same result.",
+          "Developers can be liable when a subdivision unreasonably increases the volume or velocity of runoff onto a downhill owner — the costs of development cannot be pushed onto neighbors. Most reasonable-use states reach the same result, and local stormwater ordinances often say so directly.",
       },
       {
         question: "Does my homeowners insurance cover this?",
@@ -701,7 +701,7 @@ I am the tenant / owner at the above address. I am writing to give formal writte
 Logged smoke events:
   • [Date] [Approximate time] [Duration] — [e.g., "tobacco smoke from shared bathroom wall, lasted ~2 hours"]
   • [Date] [Approximate time] [Duration] — [e.g., "cannabis smoke from balcony below, persisted in my unit ~30 min after the source stopped"]
-  • [Date] [Approximate time] [Duration] — [continue as needed; aim for 7+ events over 2+ weeks; courts require non-speculative evidence per Schuman v. Greenbelt Homes (Md. 2013)]
+  • [Date] [Approximate time] [Duration] — [continue as needed; aim for 7+ events over 2+ weeks; a claim needs specific, documented dates and impact, not general complaints]
 
 Impact on me / my household:
   • [Child / elderly family member / household member with asthma, COPD, cardiac condition, pregnancy, cancer treatment present]
@@ -712,7 +712,7 @@ Impact on me / my household:
 The conduct described above breaches multiple legal duties:
 
   [If addressed to landlord]
-  1. The implied warranty of habitability under [state] law. The New York Civil Court held in Poyck v. Bryant, 13 Misc. 3d 699 (N.Y. Civ. Ct. 2006), that secondhand smoke is "just as insidious and invasive" as noxious odors or excessive noise and can breach NY Real Property Law § 235-b and support constructive eviction. The California Court of Appeal reached a similar result in Birke v. Oakwood Worldwide, 169 Cal. App. 4th 1540 (2009).
+  1. The implied warranty of habitability under [state] law. In New York, Real Property Law § 235-b is the warranty-of-habitability statute; persistent secondhand smoke that makes a unit unfit to live in can breach it.
   2. The lease's covenant of quiet enjoyment (express in most leases; implied at law in every state).
   3. [If the lease or building is designated non-smoking under Cal. Civ. Code § 1947.5 or a similar disclosure law] The lease's no-smoking provision, which is binding on every tenant in the building.
   4. [If federally-assisted public housing] The HUD Smoke-Free Public Housing Rule, 24 C.F.R. § 965.653, which prohibits smoking inside all units, common areas, and within 25 feet of public-housing buildings.
@@ -741,7 +741,7 @@ If I do not receive a written response within [14] days, or if smoke infiltratio
 
   • Rent abatement reflecting the diminished habitability;
   • A formal complaint to [311 / local code enforcement / health department / NYC HPD];
-  • A civil action under the warranty of habitability (Poyck v. Bryant) or private nuisance (Birke v. Oakwood Worldwide);
+  • A civil action under the warranty of habitability (e.g., N.Y. Real Prop. Law § 235-b) or private nuisance;
   • Lease termination on constructive eviction grounds, with all moving costs and rent differential recoverable;
   • [If applicable] An ADA / Fair Housing Act reasonable accommodation claim if the household member with respiratory or other condition qualifies as disabled.
 
@@ -756,15 +756,15 @@ Enclosures: [smoke log; photos of shared wall / balcony / penetrations; medical 
     howToUse: [
       "Send to the landlord first. The landlord-track is faster, cheaper, and triggers existing lease enforcement mechanisms. Save the neighbor-direct version for when the landlord is unresponsive after 14–30 days, or when you're an owner in a condo.",
       "Send by certified mail with return receipt requested. The certified-mail receipt is what proves the date the landlord received written notice — which starts the warranty-of-habitability clock and is the documented basis for any later rent abatement or constructive-eviction claim.",
-      "Document smoke events in real time. Aim for at least 7 events over 2+ weeks before sending. The Maryland Court of Special Appeals' decision in Schuman v. Greenbelt Homes (2013) killed a plaintiff's case for lack of non-speculative evidence — vague claims won't survive even sympathetic judges.",
+      "Document smoke events in real time. Aim for at least 7 events over 2+ weeks before sending. Vague claims are hard to prove, so specific dated entries matter.",
       "Get a doctor's note if a household member is symptomatic. You don't need to prove causation now — you just want a contemporaneous medical record. Children, elderly, immunocompromised, asthma / COPD / cardiac patients, pregnant household members all strengthen the case substantially.",
       "Don't retaliate against the neighbor. Banging on walls, harassment, or social-media posts can become anti-harassment counterclaims and destroy your credibility. Stay factual; document; let the landlord and the law do the enforcement work.",
     ],
     legalContext: [
-      "Secondhand smoke complaints run on two parallel legal tracks. Track one is the tenant-to-landlord track: complain about smoke from another tenant. Three overlapping theories support a written demand. The first is the implied warranty of habitability, recognized in every state except Arkansas. The leading New York case, Poyck v. Bryant, 13 Misc. 3d 699 (N.Y. Civ. Ct. 2006), held secondhand smoke is \"just as insidious and invasive\" as noxious odors or excessive noise and can breach NY Real Property Law § 235-b and support constructive eviction. The second is private nuisance and the implied covenant of quiet enjoyment — Birke v. Oakwood Worldwide, 169 Cal. App. 4th 1540 (2d Dist. 2009), reinstated a 5-year-old asthmatic's public-nuisance claim against an apartment owner that permitted smoking in outdoor common areas. The third is lease enforcement: where the lease, HOA bylaws, or a Cal. Civ. Code § 1947.5 disclosure designates the unit or building as non-smoking, smoking is a curable lease default the landlord must act on.",
+      "Secondhand smoke complaints run on two parallel legal tracks. Track one is the tenant-to-landlord track: complain about smoke from another tenant. Three overlapping theories support a written demand. The first is the implied warranty of habitability, recognized in every state except Arkansas. In New York, persistent secondhand smoke can breach NY Real Property Law § 235-b. The second is private nuisance and the implied covenant of quiet enjoyment, which can apply when smoke repeatedly interferes with your use of your home. The third is lease enforcement: where the lease, HOA bylaws, or a Cal. Civ. Code § 1947.5 disclosure designates the unit or building as non-smoking, smoking is a curable lease default the landlord must act on.",
       "Track two is the owner-or-tenant-to-neighbor track: complain to the smoking neighbor directly. Two theories: private nuisance (Cal. Civ. Code § 3479 and equivalent state statutes), and local smoke-free ordinance violation where the city prohibits smoking inside multi-unit dwellings. The ordinance map is shifting fast. Berkeley (Mun. Code § 12.70.035, amended Dec 17, 2020 to include cannabis), Santa Monica (SMMC Ch. 4.44), and Oakland (Mun. Code Ch. 8.30 as amended Dec 3, 2024) have full in-unit bans. San Francisco's Health Code Art. 19F bans smoking in common areas. NYC's Local Law 147 (effective Aug 28, 2018) requires Class A multiple dwellings (3+ units) to adopt and disclose a written smoking policy covering units, balconies, rooftops, and common areas.",
       "The federal HUD Smoke-Free Public Housing Rule (24 C.F.R. § 965.653, promulgated by HUD in 2016 and effective with an 18-month compliance window through July 31, 2018) prohibits smoking inside all living units, indoor common areas, and within 25 feet of all public-housing buildings. The rule applies to roughly 940,000 units operated by ~3,100 Public Housing Agencies nationwide. It does not apply to Section 8 voucher tenants in privately-owned units — but for tenants in PHA-operated public housing, the rule is direct federal law that gives the complaint immediate weight.",
-      "One important counter-case shapes how the letter must be written: Schuman v. Greenbelt Homes, Inc., 212 Md. App. 451 (2013), held that smoking is not a nuisance per se — the plaintiff must show actual, non-speculative harm. The letter must therefore tie smoke events to documented impact (sleep loss, missed work, medical documentation, specific dates and durations), not theoretical risk. Vague \"I smell smoke sometimes\" letters fail; specific dated logs with documented health impact succeed. This is the single most important drafting principle for these letters.",
+      "One practical point shapes how the letter must be written: smoking is not automatically a nuisance, so you must show actual, non-speculative harm. The letter must therefore tie smoke events to documented impact (sleep loss, missed work, medical documentation, specific dates and durations), not theoretical risk. Vague \"I smell smoke sometimes\" letters fail; specific dated logs with documented health impact succeed. This is the single most important drafting principle for these letters.",
     ],
     stateNotes: [
       {
@@ -789,7 +789,7 @@ Enclosures: [smoke log; photos of shared wall / balcony / penetrations; medical 
       },
       {
         state: "New York (NYC)",
-        note: "NYC Smoke-Free Air Act + Local Law 147 (eff. Aug 28, 2018). Smoking permitted in units unless building policy bans. Class A multiple dwellings (3+ units) must adopt and disclose a written smoking policy. Banned in indoor common areas of all residential buildings. NYS warranty-of-habitability claim (Poyck v. Bryant) available for infiltration. Call 311 or use on.nyc.gov/smokingcomplaint.",
+        note: "NYC Smoke-Free Air Act + Local Law 147 (eff. Aug 28, 2018). Smoking permitted in units unless building policy bans. Class A multiple dwellings (3+ units) must adopt and disclose a written smoking policy. Banned in indoor common areas of all residential buildings. NYS warranty-of-habitability claim (Real Prop. Law § 235-b) may be available for infiltration. Call 311 or use on.nyc.gov/smokingcomplaint.",
       },
       {
         state: "Federal — HUD-assisted public housing",
@@ -801,7 +801,7 @@ Enclosures: [smoke log; photos of shared wall / balcony / penetrations; medical 
       },
     ],
     ifThisDoesntWork:
-      "If the landlord fails to act within the letter's deadline, escalation runs through two tracks. Track one is rent abatement and (in extreme cases) constructive eviction — file a complaint in housing court (or appropriate civil court for your jurisdiction) seeking rent abatement for the period of uninhabitability, recovery of substitute-housing costs, lease termination, and damages. Poyck v. Bryant explicitly allowed rent abatement in this scenario; Oregon juries have awarded 50% rent reductions. Track two is local code enforcement or 311 — in NYC, the Department of Health and Mental Hygiene investigates Smoke-Free Air Act and Local Law 147 violations; in California cities with smoke-free MUH ordinances (Berkeley, Santa Monica, Oakland), code enforcement issues citations directly to the smoking tenant. For owners in condos, the HOA's enforcement obligations under the governing documents are an additional track. If a household member with asthma or other respiratory condition qualifies as disabled under the ADA / FHA, a reasonable-accommodation claim against the landlord or HOA is also available.",
+      "If the landlord fails to act within the letter's deadline, escalation runs through two tracks. Track one is rent abatement and (in extreme cases) constructive eviction — file a complaint in housing court (or appropriate civil court for your jurisdiction) seeking rent abatement for the period of uninhabitability, recovery of substitute-housing costs, lease termination, and damages. Rent abatement may be available where smoke makes the unit unfit to live in. Track two is local code enforcement or 311 — in NYC, the Department of Health and Mental Hygiene investigates Smoke-Free Air Act and Local Law 147 violations; in California cities with smoke-free MUH ordinances (Berkeley, Santa Monica, Oakland), code enforcement issues citations directly to the smoking tenant. For owners in condos, the HOA's enforcement obligations under the governing documents are an additional track. If a household member with asthma or other respiratory condition qualifies as disabled under the ADA / FHA, a reasonable-accommodation claim against the landlord or HOA is also available.",
     relatedSlugs: [
       "noise-complaint",
       "neighbor-dog-complaint",
@@ -819,7 +819,7 @@ Enclosures: [smoke log; photos of shared wall / balcony / penetrations; medical 
       {
         question: "Can I break my lease if smoke makes my apartment uninhabitable?",
         answer:
-          "Potentially — under the constructive-eviction doctrine. Poyck v. Bryant (NY 2006) held secondhand smoke can support constructive eviction if it materially deprives the tenant of beneficial use. You must give the landlord written notice and a reasonable chance to cure first.",
+          "Potentially — under the constructive-eviction doctrine. Secondhand smoke can support constructive eviction if it materially deprives the tenant of beneficial use of the home. You must give the landlord written notice and a reasonable chance to cure first.",
       },
       {
         question: "Does the federal HUD smoke-free rule apply to my Section 8 voucher apartment?",

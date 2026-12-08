@@ -171,7 +171,7 @@ export default function RootLayout({
                 "name": "How do I get in touch?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Email us at info@imfrustrated.org. Messages go to our inbox."
+                  "text": "Email us at info@imfrustrated.org."
                 }
               }
             ]
@@ -195,9 +195,9 @@ export default function RootLayout({
                   "@type": "Offer",
                   "itemOffered": {
                     "@type": "Service",
-                    "name": "Free Draft Self-Help Letter by Email",
-                    "url": "https://imfrustrated.org/how-it-works",
-                    "description": "Tell us what happened and we'll try to email you a draft self-help letter to send yourself (legal information, not legal advice)."
+                    "name": "Free Letter Chat",
+                    "url": "https://imfrustrated.org/letter-chat",
+                    "description": "Answer a few questions and the letter chat drafts a self-help letter for your state, to send yourself (legal information, not legal advice)."
                   }
                 },
                 {

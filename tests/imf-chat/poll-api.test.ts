@@ -160,3 +160,18 @@ test("workerOffline: constant ~3 min, boundary, unparseable = unknown", () => {
   assert.equal(workerOffline("garbage", 31 * 60_000, now), true);
   assert.equal(workerOffline("garbage", 1, now), false);
 });
+
+// Review fix 2026-12-08: a claimed (running) job unfinished after 30 min says it is waiting, not "Researching".
+test("claimed job: researching progress early; waiting-in-line line after 30 min", async () => {
+  const t0 = Date.UTC(2026, 10, 1, 12);
+  const s = fakeStore(() => t0);
+  const { id } = await s.insertCase({ token_hash: hashToken(TOKEN) });
+  await s.updateCase(id, { status: "queued" });
+  await s.insertJob({ case_id: id, kind: "letter", is_test: false });
+  s.jobs[0].status = "claimed";
+  const early = await handleCasePoll(TOKEN, s, t0 + 10 * 60_000);
+  assert.match(String(early.body.progress), /Researching/);
+  assert.ok(!("line" in early.body));
+  const late = await handleCasePoll(TOKEN, s, t0 + 31 * 60_000);
+  assert.match(String(late.body.line), /Waiting in line/);
+});

@@ -20,8 +20,6 @@ const HOME_SECTIONS = [
   ["two-choice block (front door)", /Front door: exactly two ways to start/],
   ["sample-letter preview", /aria-label="Sample dispute letter preview"/],
   ["three sister-site cards", /const tools:[\s\S]*idonthaveawill\.com[\s\S]*aissdi\.com[\s\S]*doppelwriter\.com[\s\S]*tools\.map\(/],
-  ["email draft-letter form", /import IntakeForm[\s\S]*<IntakeForm \/>/],
-  ["contact section", /<section id="contact"/],
   ["letter library + category chips", /letterCategories\.map\(/],
   ["parking cities", /featuredParkingCities\.map\(/],
   ["how it works", /<section id="how"/],
@@ -35,35 +33,36 @@ test("home page: two-choice block is first, then every section main had", () => 
   const front = body.indexOf("Front door: exactly two ways to start");
   assert.ok(front >= 0, "front door block missing");
   assert.ok(!body.slice(0, front).includes("<section"), "a <section> renders above the front door");
-  for (const needle of ['aria-label="Sample dispute letter preview"', "tools.map(", "<IntakeForm />", '<section id="contact"', "<section id=\"how\"", "<section id=\"testimonials\""]) {
+  for (const needle of ['aria-label="Sample dispute letter preview"', "tools.map(", "<section id=\"how\"", "<section id=\"testimonials\""]) {
     assert.ok(body.indexOf(needle) > front, `${needle} must render below the two choices`);
   }
 });
 
 test("positive control: the section scan fails when a section is deleted", () => {
-  const src = read("src/app/page.tsx").replace("<IntakeForm />", "");
-  assert.ok(!/<IntakeForm \/>/.test(src));
+  const src = read("src/app/page.tsx").replace('<section id="how"', "");
+  assert.ok(!/<section id="how"/.test(src));
 });
 
-test('header keeps "Get a draft letter" (-> /#contact) and gains a gated "Write my letter" (-> /letter-chat)', () => {
+test('header has the gated "Write my letter" (-> /letter-chat) and no email-draft entry point', () => {
   const src = read("src/components/ClientSections.tsx");
   const header = src.slice(src.indexOf("export function Header"), src.indexOf("export function FadeInSection"));
   assert.match(header, /"\/letter-chat"/);
   assert.match(header, /Write my letter/);
-  assert.match(header, /Get a draft letter/, "existing header action must stay");
-  assert.match(header, /href="\/#contact"/);
+  assert.doesNotMatch(header, /Get a draft letter/);
+  assert.doesNotMatch(header, /#contact/);
 });
 
-test('footer keeps "The Letter Library" and "Get a draft letter" and gains a gated chat entry', () => {
+test('footer keeps "The Letter Library" and the gated chat entry; no email-draft entry', () => {
   const src = read("src/components/ClientSections.tsx");
   const footer = src.slice(src.indexOf("export function SiteFooter"));
   assert.match(footer, /label: "The Letter Library"/);
-  assert.match(footer, /href: "\/#contact", label: "Get a draft letter"/);
   assert.match(footer, /Write my letter \(chatbot\)/);
+  assert.doesNotMatch(footer, /Get a draft letter/);
 });
 
-test("the email draft-letter form stays reachable: the existing #contact entries are untouched", () => {
-  assert.match(read("src/components/ClientSections.tsx"), /href: "\/#contact"/);
+test("home page has no email-draft card, form or contact section (removed 2026-12-08)", () => {
+  const src = read("src/app/page.tsx");
+  assert.doesNotMatch(src, /IntakeForm|id="contact"|Get a Draft Letter by Email|messages go to our inbox/i);
 });
 
 // Gate (SN adversarial finding, IFDO-STEP-3): /letter-chat 404s until the chat is public, so no
