@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   }),
 };
 
-const FAQS: { question: string; answer: string }[] = [
+const FAQS: { question: string; answer: string; link?: { href: string; label: string } }[] = [
   {
     question: "What does I'm Frustrated dot Org actually do?",
     answer:
@@ -53,7 +53,13 @@ const FAQS: { question: string; answer: string }[] = [
   {
     question: "What kinds of problems do you help with?",
     answer:
-      "Anything that has you frustrated with a system or a person and you don't know what to do next. Common ones: landlord-tenant disputes, small business questions, contract confusion, denial letters from insurance or government agencies, family law situations that haven't escalated yet, estate planning questions, employment issues, and consumer disputes. If we can't help with your specific issue, we may tell you so, but we can't promise a reply.",
+      "Everyday disputes where a firm, statute-cited letter can get a result before anyone needs a lawyer: landlord and security-deposit problems, unpaid final wages, airline refunds, billing errors and subscriptions you can't cancel, HOA fines, neighbor and hotel disputes, parking tickets, and simple estate planning. If your situation is on the list of what we're not for, a letter isn't the right tool, and we say so.",
+  },
+  {
+    question: "What is I'm Frustrated not for?",
+    answer:
+      "Emergencies (call 911), criminal charges, immigration, custody or divorce, a lawsuit that has already been filed or any court date or deadline, injury claims, and anything where you need a lawyer to appear or negotiate for you. We are a self-help tool, not a law firm, and nothing here is legal advice. The full list is on the home page.",
+    link: { href: "/#not-for", label: "See what it is not for" },
   },
   {
     question: "Can you help me write a will or plan my estate?",
@@ -165,6 +171,13 @@ export default function FaqPage() {
                   <p className="text-sage-2 text-base md:text-lg leading-[1.7] mt-4 md:pl-[3.1rem]">
                     {faq.answer}
                   </p>
+                  {faq.link && (
+                    <p className="md:pl-[3.1rem] mt-3">
+                      <Link href={faq.link.href} className="font-semibold text-clay hover:text-sage transition-colors duration-300">
+                        {faq.link.label} &rarr;
+                      </Link>
+                    </p>
+                  )}
                 </article>
               </Reveal>
             ))}
