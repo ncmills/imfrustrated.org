@@ -8,7 +8,7 @@ import { chatPublic } from "@/lib/imf-chat/flags";
 export const metadata: Metadata = {
   title: "Free Tools | I'm Frustrated dot Org",
   description:
-    "Free legal tools built by I'm Frustrated dot Org for the people we serve. Currently featuring I Don't Have a Will — a free, private, state-specific will generator that runs entirely in your browser.",
+    "Free legal tools built by I'm Frustrated dot Org for the people we serve. Currently featuring I Don't Have a Will — a free, private, state-specific will generator. Your names, addresses and amounts never leave your device.",
   alternates: { canonical: "https://imfrustrated.org/free-tools" },
   openGraph: buildOpenGraph({
     path: "/free-tools",
@@ -53,7 +53,7 @@ export default function FreeToolsPage() {
         operatingSystem: "Web",
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         description:
-          "A free self-help tool to draft a simple will in about 10 minutes. Covers all 50 US states and DC. Runs entirely in your browser — no account, no fees, no data stored on a server.",
+          "A free self-help tool to draft a simple will in about 10 minutes. Covers all 50 US states and DC. Your names, addresses and amounts never leave your device. No account, no fees.",
         provider: {
           "@type": "NGO",
           name: "I'm Frustrated dot Org",
@@ -93,7 +93,7 @@ export default function FreeToolsPage() {
   const willFeatures = [
     "Free forever — no account, no upsell, no premium tier",
     "Covers all 50 US states and DC, with state-specific signing, witness, and notary requirements",
-    "Privacy-first — your data never leaves your browser",
+    "Privacy-first — your names, addresses and amounts never leave your device",
     "Plain-English questionnaire designed to take about 10 minutes",
     "Download as Word or PDF when you’re done",
   ];
@@ -203,10 +203,9 @@ export default function FreeToolsPage() {
                 <p className="text-clay text-[0.72rem] font-semibold uppercase tracking-[0.2em] mb-2">Free will generator</p>
                 <h3 className="font-disp font-semibold text-sage text-2xl tracking-[-0.02em]">I Don&rsquo;t Have a Will</h3>
                 <p className="text-sage-2 mt-2.5 leading-relaxed">
-                  A free self-help tool to draft a simple will in about ten minutes. The whole thing runs
-                  in your browser — your name, your beneficiaries, your assets — none of it is sent to a
-                  server or stored anywhere. When you&rsquo;re done, download the document and follow the
-                  state-specific signing instructions. That&rsquo;s it.
+                  A free self-help tool to draft a simple will in about ten minutes. Your names, addresses
+                  and amounts never leave your device. When you&rsquo;re done, download the document and
+                  follow the state-specific signing instructions. That&rsquo;s it.
                 </p>
                 <ul className="space-y-2.5 mt-6">
                   {willFeatures.map((line) => (

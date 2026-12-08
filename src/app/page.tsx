@@ -91,7 +91,7 @@ const tools: {
     badge: "Free will generator",
     name: "I Don’t Have A Will",
     href: "https://idonthaveawill.com",
-    desc: "Draft a simple, state-specific will in about ten minutes. Free, no account — and it never leaves your browser.",
+    desc: "Draft a simple, state-specific will in about ten minutes. Free, no account — and your names, addresses and amounts never leave your device.",
   },
   {
     n: "03",

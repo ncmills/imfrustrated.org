@@ -64,7 +64,7 @@ const FAQS: { question: string; answer: string; link?: { href: string; label: st
   {
     question: "Can you help me write a will or plan my estate?",
     answer:
-      "If your situation is simple — a basic will leaving things to obvious people, no contested family dynamics, no special-needs beneficiaries, no complicated business interests — idonthaveawill.com is a free self-help tool from Imfrustrated.org, Inc. that lets you draft a state-specific will in about ten minutes, entirely in your browser. No account, no fees, no data stored. If your situation is more complicated than that, talk to an estate planning attorney.",
+      "If your situation is simple — a basic will leaving things to obvious people, no contested family dynamics, no special-needs beneficiaries, no complicated business interests — idonthaveawill.com is a free self-help tool from Imfrustrated.org, Inc. that lets you draft a state-specific will in about ten minutes. Your names, addresses and amounts never leave your device. No account, no fees. If your situation is more complicated than that, talk to an estate planning attorney.",
   },
   {
     question: "I was denied Social Security disability — can you help?",
