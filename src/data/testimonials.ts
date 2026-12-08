@@ -6,6 +6,6 @@
 export const testimonials: { name: string; text: string }[] = [
   { name: "Riley S. & Isabella H.", text: "Thank you so much for your quick and effective help with our landlord-tenant dispute! We are no longer ‘frustrated.’" },
   { name: "Chloe H.", text: "… They are easy to communicate with and quickly come up with solutions. I would not have been able to navigate my landlord situation without them!" },
-  { name: "Johnluke L.", text: "I came to the site with a simple but critical family-law issue and needed a solution ASAP. It stepped up, … and guided me toward resolution quicker than I thought possible!" },
+  { name: "Johnluke L.", text: "I came to the site with a simple but critical family-law issue and needed a solution ASAP. It was there when I needed it, … and helped me reach resolution quicker than I thought possible!" },
   { name: "Stella B.", text: "… a colleague recommended I reach out. Their guidance has been invaluable — genuine concern for others’ wellbeing. … I’m confident they’ll do their absolute best to help." },
 ];
