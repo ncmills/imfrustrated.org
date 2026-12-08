@@ -215,7 +215,7 @@ export default function RootLayout({
                     "@type": "WebApplication",
                     "name": "I Don't Have a Will",
                     "url": "https://idonthaveawill.com",
-                    "description": "Free self-help will generator covering all 50 US states + DC. Runs entirely in the browser."
+                    "description": "Free self-help will generator covering all 50 US states + DC. Your names, addresses and amounts never leave your device."
                   }
                 },
                 {
