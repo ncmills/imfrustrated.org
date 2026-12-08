@@ -4,8 +4,10 @@ import { chatPublic } from "@/lib/imf-chat/flags";
 import {
   getAllLetters,
   getAvailableCategories,
+  getLetter,
   getLettersByCategory,
 } from "@/data/letters";
+import type { LetterCategory } from "@/data/letters/types";
 import { getAllParkingCities } from "@/data/parking";
 import { testimonials } from "@/data/testimonials";
 
@@ -21,6 +23,35 @@ const disputes: { label: string; slug: string }[] = [
   { label: "Neighbor", slug: "neighbor" },
   { label: "Hotel", slug: "hotel" },
 ];
+
+/* "Use it when…" situations (RF1208). Each links to a REAL page: a letter that exists in
+ * src/data/letters, or the parking library. scripts/home-use-cases.test.mjs checks every
+ * entry against the data files, and the filter below drops an entry whose letter is gone
+ * rather than render a dead link. No counts or quotes in here. */
+const SITUATIONS: { label: string; cat: LetterCategory; slug: string }[] = [
+  { label: "Your landlord is keeping your deposit", cat: "landlord", slug: "security-deposit-demand" },
+  { label: "Your final paycheck never came", cat: "employer", slug: "final-paycheck-demand" },
+  { label: "An airline cancelled your flight and won’t refund you", cat: "airline", slug: "flight-cancellation-refund" },
+  { label: "A charge on your card is wrong", cat: "credit-card", slug: "billing-error-dispute" },
+  { label: "A free trial turned into recurring charges", cat: "consumer", slug: "free-trial-negative-option-cancellation" },
+  { label: "A debt collector keeps contacting you", cat: "consumer", slug: "debt-collector-cease-communication" },
+  { label: "Your HOA fined you unfairly", cat: "hoa", slug: "hoa-fine-dispute" },
+  { label: "A hotel overcharged you", cat: "hotel", slug: "hotel-overcharge-dispute" },
+];
+const situations = SITUATIONS.filter((s) => getLetter(s.cat, s.slug));
+
+/* What IFDO is NOT for (RF1208). Mirrors the "deferred letter types" in CLAUDE.md. */
+const notFor: { title: string; body: string }[] = [
+  { title: "Emergencies", body: "If you or someone else is in danger, call 911." },
+  { title: "Criminal charges", body: "An arrest, a charge or police questioning needs a criminal defense lawyer." },
+  { title: "Immigration", body: "Visas, status, asylum and deportation cases." },
+  { title: "Custody or divorce", body: "Family court, child support and protective orders." },
+  { title: "Active lawsuits and court deadlines", body: "If you have been served, or a court date or filing deadline is coming, talk to a licensed attorney now." },
+  { title: "Injury claims", body: "Accidents, medical harm and workplace injuries." },
+  { title: "Anything that needs a lawyer to appear for you", body: "A letter cannot stand in court or negotiate on your behalf." },
+];
+const alsoOutside =
+  "Also outside what the letters cover: medical leave and discrimination claims, harassment complaints to HR, tax and Medicare disputes, health-plan appeals, school-rights disputes, and housing-discrimination claims.";
 
 /* Live letter categories + counts, DERIVED from src/data/letters — never hand-typed.
  * These were hardcoded until 2026-08-07 and had already drifted: the page advertised
@@ -131,8 +162,34 @@ export default function Home() {
           </Reveal>
           <Reveal delay={3}>
             <p className="text-sage-2 text-base sm:text-lg leading-[1.55] mt-3 sm:mt-5">
-              {chatOn ? "Both are free. Either way, you send the letter yourself." : "It is free, and you send the letter yourself."}
+              Use it when a landlord, employer, airline, card company, HOA or business owes you
+              something and a firm, statute-cited letter could settle it before anyone needs a
+              lawyer. {chatOn ? "Both ways are free, with no account." : "It is free, with no account."} You
+              send the letter yourself.
             </p>
+          </Reveal>
+
+          <Reveal delay={3}>
+            <div className="mt-6 sm:mt-8">
+              <p className="text-clay text-[0.7rem] font-bold uppercase tracking-[0.18em]">Use it when&hellip;</p>
+              <ul className="mt-3 grid sm:grid-cols-2 gap-x-6 gap-y-2.5">
+                {situations.map((s) => (
+                  <li key={s.slug}>
+                    <Link href={`/letters/${s.cat}/${s.slug}`} className="text-sage font-medium underline decoration-clay/60 underline-offset-4 hover:text-clay transition-colors duration-300">
+                      {s.label}
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link href="/letters/parking" className="text-sage font-medium underline decoration-clay/60 underline-offset-4 hover:text-clay transition-colors duration-300">
+                    You got a parking ticket
+                  </Link>
+                </li>
+              </ul>
+              <p className="text-sage-2 text-[0.9rem] mt-3">
+                Not sure it fits? <a href="#not-for" className="underline decoration-clay/70 underline-offset-4">See what it is not for</a>.
+              </p>
+            </div>
           </Reveal>
 
           <Reveal delay={3}>
@@ -410,6 +467,35 @@ export default function Home() {
                 </Link>
               </div>
             </div>
+          </Reveal>
+        </section>
+
+        {/* ─── What IFDO is not for (RF1208) ─── */}
+        <section id="not-for" className="relative max-w-6xl mx-auto px-6 md:px-8 py-16 md:py-20 scroll-mt-24">
+          <Reveal className="text-center max-w-2xl mx-auto mb-10">
+            <p className="font-accent italic text-xl text-clay">know the limits</p>
+            <h2 className="font-disp font-semibold text-sage text-3xl md:text-[2.75rem] tracking-[-0.03em] mt-1.5">
+              What IFDO is not for
+            </h2>
+            <p className="text-sage-2 mt-4 leading-relaxed">
+              I&rsquo;m Frustrated is a self-help tool, not a law firm, and nothing here is legal advice.
+              For the situations below, talk to a licensed attorney or{" "}
+              <a href="https://www.lawhelp.org" rel="noopener" className="underline decoration-clay/70 underline-offset-4">LawHelp.org</a>.
+            </p>
+          </Reveal>
+          <Reveal>
+            <ul className="grid sm:grid-cols-2 gap-4">
+              {notFor.map((n) => (
+                <li key={n.title} className="bg-card border border-rule rounded-2xl p-6">
+                  <h3 className="font-disp font-semibold text-sage text-lg tracking-[-0.02em]">{n.title}</h3>
+                  <p className="text-sage-2 mt-1.5 leading-relaxed">{n.body}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="text-sage-2 text-[0.95rem] leading-relaxed mt-6 max-w-3xl mx-auto text-center">{alsoOutside}</p>
+            <p className="text-center mt-4">
+              <Link href="/faq" className="text-sm font-semibold text-clay hover:text-sage transition-colors duration-300">Read the FAQ &rarr;</Link>
+            </p>
           </Reveal>
         </section>
 
