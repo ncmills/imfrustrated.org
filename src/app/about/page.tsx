@@ -104,7 +104,7 @@ export default function AboutPage() {
           </Reveal>
           <Reveal delay={4}>
             <p className="text-sage-2 text-lg leading-[1.7] max-w-2xl">
-              I&rsquo;m Frustrated dot Org exists for one reason: too many people give up on a fair claim, or make an irreversible legal decision, because they didn&rsquo;t know where to start. Lawyers are expensive. Initial consultations vary. Most people facing a legal problem feel like they have two options — pay a stranger by the hour to hear the same story they&rsquo;re afraid to tell, or do nothing and hope it works out. Both are bad.
+              I&rsquo;m Frustrated dot Org exists for one reason: too many people give up on a fair claim, or make an irreversible legal decision, because they didn&rsquo;t know where to start. Lawyers are expensive. Most people facing a legal problem feel like they have two options — pay a stranger by the hour to hear the same story they&rsquo;re afraid to tell, or do nothing and hope it works out. Both are bad.
             </p>
             <p className="font-accent italic text-clay text-2xl md:text-[1.7rem] mt-7">
               We built the third option: free, self-help.
@@ -198,12 +198,9 @@ export default function AboutPage() {
                 Frustrated?
               </h2>
               <p className="font-accent italic text-clay-soft text-2xl md:text-[1.7rem] mb-5">
-                Reach out. Messages go to our inbox.
+                Reach out.
               </p>
               <TwoChoiceBox chatPublic={chatPublic(process.env)} tone="dark" />
-              <p className="text-[#cdd6cd] text-lg leading-relaxed max-w-xl mx-auto mb-8">
-                Tell us what happened and we&rsquo;ll try to email you a draft self-help letter to send yourself (legal information, not legal advice).
-              </p>
               <a href="mailto:info@imfrustrated.org" className="btn-clay">
                 info@imfrustrated.org
               </a>

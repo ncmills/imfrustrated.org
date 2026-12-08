@@ -132,12 +132,12 @@ export function Header({ chatPublic = false }: { chatPublic?: boolean } = {}) {
           : "bg-transparent"
       }`}
     >
-      <div className="px-4 sm:px-10 lg:px-20 flex items-center justify-between gap-2 h-16 md:h-20">
+      <div className="px-4 sm:px-6 lg:px-20 flex items-center justify-between gap-2 h-16 md:h-20">
         <Link href="/" className="shrink-0" aria-label="I'm Frustrated dot Org — home">
           <Logo compact />
         </Link>
 
-        <nav className="hidden md:flex items-center gap-7 text-[0.92rem] font-medium text-sage-2">
+        <nav className="hidden md:flex items-center gap-4 lg:gap-7 text-[0.85rem] lg:text-[0.92rem] whitespace-nowrap font-medium text-sage-2">
           <Link href="/free-tools" onClick={() => trackCtaClicked("nav_free_tools")} className="hover:text-sage transition-colors duration-300">
             Free tools
           </Link>
@@ -163,21 +163,12 @@ export function Header({ chatPublic = false }: { chatPublic?: boolean } = {}) {
             <Link
               href="/letter-chat"
               onClick={() => trackCtaClicked("header_write_my_letter")}
-              className="mag inline-flex items-center gap-2 px-2.5 py-2 text-[0.7rem] min-[375px]:px-3.5 min-[375px]:text-[0.8rem] sm:px-5 sm:py-2.5 sm:text-[0.88rem] border border-sage/40 text-sage font-semibold rounded-full hover:bg-bg-2 transition-colors duration-300 shrink-0"
+              className="mag inline-flex items-center gap-2 px-2.5 py-2 text-[0.7rem] min-[375px]:px-3.5 min-[375px]:text-[0.8rem] sm:px-5 sm:py-2.5 sm:text-[0.88rem] border border-sage/40 text-sage font-semibold rounded-full hover:bg-bg-2 transition-colors duration-300 shrink-0 whitespace-nowrap"
             >
               <span className="sm:hidden">Letter chat</span>
               <span className="hidden sm:inline">Write my letter</span>
             </Link>
           )}
-          <Link
-            href="/#contact"
-            onClick={() => trackCtaClicked("header_ask_attorney")}
-            className={`mag items-center gap-2 px-2.5 py-2 text-[0.7rem] min-[375px]:px-3.5 min-[375px]:text-[0.8rem] sm:px-5 sm:py-2.5 sm:text-[0.88rem] bg-sage text-bg font-semibold rounded-full hover:bg-evergreen transition-colors duration-300 shrink-0 ${
-              chatPublic ? "hidden sm:inline-flex" : "inline-flex"
-            }`}
-          >
-            Get a draft letter
-          </Link>
           <button
             type="button"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -198,11 +189,6 @@ export function Header({ chatPublic = false }: { chatPublic?: boolean } = {}) {
 
       {menuOpen && (
         <nav id="mobile-menu" aria-label="Menu" className="md:hidden bg-bg border-b border-rule shadow-[0_8px_24px_rgba(38,48,43,0.08)] px-4 py-2 flex flex-col text-[1rem] font-medium text-sage">
-          {chatPublic && (
-            <Link href="/#contact" onClick={() => { trackCtaClicked("header_ask_attorney"); setMenuOpen(false); }} className="py-3 border-b border-rule">
-              Get a draft letter
-            </Link>
-          )}
           <Link href="/free-tools" onClick={() => { trackCtaClicked("nav_free_tools"); setMenuOpen(false); }} className="py-3 border-b border-rule">
             Free tools
           </Link>
@@ -429,7 +415,6 @@ export function SiteFooter({ chatPublic = false }: { chatPublic?: boolean } = {}
                   { href: "/letters", label: "The Letter Library" },
                   { href: "/letters/parking", label: "Parking ticket defenses" },
                   { href: "/free-tools", label: "Free tools" },
-                  { href: "/#contact", label: "Get a draft letter" },
                 ].map((l) => (
                   <li key={l.href}>
                     <Link
@@ -481,7 +466,7 @@ export function SiteFooter({ chatPublic = false }: { chatPublic?: boolean } = {}
 
         <div className="mt-10 pt-7 border-t border-bg/12 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-bg/60 text-xs">
-            &copy; {new Date().getFullYear()} I&rsquo;m Frustrated<span className="text-clay-soft ml-0.5">.org</span>
+            &copy; {new Date().getFullYear()} Imfrustrated.org, Inc.
           </p>
           <div className="flex items-center gap-6 text-xs">
             <Link href="/privacy" className="inline-flex min-h-[44px] items-center text-bg/60 hover:text-clay-soft transition-colors duration-300">Privacy</Link>

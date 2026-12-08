@@ -346,6 +346,8 @@ export function mergeFacts(base: Facts, add: Facts): Facts {
 
 const words = (s: string) => String(s ?? "").trim().split(/\s+/).filter(Boolean).length;
 const dateWith = (f: Facts, what: string) => (f.key_dates ?? []).find((k) => k.what === what);
+/** The move-out date: one labelled "moved out", else the story's only unlabelled date (never ask for what the story gave). */
+const moveoutDate = (f: Facts) => dateWith(f, "moved out") ?? ((f.key_dates ?? []).filter((k) => k.what === "date").length === 1 ? dateWith(f, "date") : undefined);
 const askedDated = (f: Facts) => !!f.asked && (!!dateWith(f, "asked") || parseDates(f.asked).length > 0);
 const textStep = (id: "deductions" | "want" | "tried", prompt: string, more: string): StepDef => ({
   id, prompt: () => prompt, more: () => more,
@@ -384,12 +386,12 @@ export const DEPOSIT_STEPS: StepDef[] = [
   {
     id: "moveout",
     prompt: (f) => {
-      const d = dateWith(f, "moved out");
+      const d = moveoutDate(f);
       return d && d.year == null ? `You moved out in ${niceDate(d.date)}. What year was that?` : "When did you move out? A month and year is fine.";
     },
     more: () => "What month and year did you move out?",
-    known: (f) => dateWith(f, "moved out")?.year != null,
-    thin: (_a, f) => dateWith(f, "moved out")?.year == null,
+    known: (f) => moveoutDate(f)?.year != null,
+    thin: (_a, f) => moveoutDate(f)?.year == null,
   },
   AMOUNT,
   {
@@ -532,7 +534,7 @@ export function stepsFor(category: string | null | undefined, opts: PlanOpts = {
 }
 
 // The WHOLE reply must be an all-clear: "No, the deposit was $2,400" starts with "no" but is a correction.
-const ALL_CLEAR = "(?:yes|yep|yeah|y|ok|okay|correct|right|good|fine|all good|looks (?:good|right|fine)|that'?s (?:right|correct|all|it)|no|nope|none|nothing|no changes?|nothing to (?:fix|change)|thanks|thank you)";
+const ALL_CLEAR = "(?:yes|yep|yeah|y|ok|okay|correct|right|good|fine|all good|all correct|all right|(?:that|it|this)(?: is| was|'?s)? (?:all )?(?:correct|right|good|fine|accurate)|(?:that'?s|everything(?: is)?|everything'?s) (?:all )?(?:correct|right|good|fine|accurate)|looks (?:all )?(?:correct|accurate)|sounds (?:good|right|correct)|looks (?:good|right|fine)|that'?s (?:right|correct|all|it)|no|nope|none|nothing|no changes?|nothing to (?:fix|change)|thanks|thank you)";
 const NOTHING_TO_FIX = new RegExp(`^${ALL_CLEAR}(?:[\\s,.!-]+${ALL_CLEAR})*[\\s.!]*$`, "i");
 
 /** Next question: skip known answers, at most one `<step>_more` per step, then confirm, then submit. */
@@ -644,7 +646,11 @@ export function confirmLine(f: Facts): string {
   else if (f.counterparty_role) parts.push(`your ${f.counterparty_role}`);
   if (f.state && STATE_NAMES[f.state]) parts.push(STATE_NAMES[f.state]);
   if (f.amount_usd != null) parts.push(f.category === "deposit" ? `a ${money(f.amount_usd)} deposit` : `${money(f.amount_usd)} at stake`);
-  for (const d of f.key_dates ?? []) {
+  const dates = f.key_dates ?? [];
+  const sameDay = (a: string, b: string) => a.toLowerCase().replace(/[^a-z0-9]/g, "").includes(b.toLowerCase().replace(/[^a-z0-9]/g, "")) || b.toLowerCase().replace(/[^a-z0-9]/g, "").includes(a.toLowerCase().replace(/[^a-z0-9]/g, ""));
+  for (const d of dates) {
+    // The same day is never listed twice (an unlabelled copy of a labelled date is dropped).
+    if (d.what === "date" && dates.some((o) => o !== d && o.what !== "date" && sameDay(o.date, d.date))) continue;
     const shown = niceDate(d.date) + (d.year != null && !d.date.includes(String(d.year)) ? `${/\d$/.test(d.date) ? "," : ""} ${d.year}` : "");
     const on = /\d/.test(d.date.replace(/\b(19|20)\d{2}\b/, "")) ? "on" : "in";
     parts.push(d.what === "date" ? shown : `${d.what} ${on} ${shown}`);
