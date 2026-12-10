@@ -141,7 +141,7 @@ export default async function ParkingCityPage({
       <div className="amb" aria-hidden="true"><i></i><i></i><i></i></div>
       <Header chatPublic={chatPublic(process.env)} />
       <Interactions />
-      <main className="relative">
+      <main className="relative [overflow-wrap:anywhere]">
         {/* Hero */}
         <section className="relative max-w-3xl mx-auto px-6 md:px-8 pt-32 md:pt-40 pb-10">
           <Reveal>
