@@ -108,11 +108,28 @@ test("tier B: resources line, case continues, job created", async () => {
   }
 });
 
-test("safety chips: danger -> crisis, deadline -> urgent, lawyer -> lawyer; 0 jobs", async () => {
+test("RF1208P: the lawyer chip no longer stops the case; the flag is stored and the letter still queues", async () => {
+  const h = harness();
+  const t = await h.create();
+  await h.turn(t, "state", "TX");
+  const r = await h.turn(t, "safety", { danger: false, deadline: false, lawyer: true });
+  assert.equal(r.status, 200);
+  assert.notEqual(r.body.status, "lawyer");
+  assert.equal(h.store.jobs.length, 0);
+  const row = [...h.store.cases.values()][0] as { turns: Array<{ step: string; lawyer?: boolean }>; status: string };
+  assert.notEqual(row.status, "lawyer");
+  assert.equal(row.turns.find((x) => x.step === "safety")?.lawyer, true);
+  // a visitor with a lawyer who answers nothing special still carries no flag
+  const h2 = harness(); const t2 = await h2.create(); await h2.turn(t2, "state", "TX");
+  await h2.turn(t2, "safety", { danger: false, deadline: false, lawyer: false });
+  const row2 = [...h2.store.cases.values()][0] as { turns: Array<{ step: string; lawyer?: boolean }> };
+  assert.equal(row2.turns.find((x) => x.step === "safety")?.lawyer, undefined);
+});
+
+test("safety chips: danger -> crisis, deadline -> urgent; 0 jobs", async () => {
   const cases: Array<[Record<string, boolean>, string]> = [
     [{ danger: true, deadline: false, lawyer: false }, "crisis"],
     [{ danger: false, deadline: true, lawyer: false }, "urgent"],
-    [{ danger: false, deadline: false, lawyer: true }, "lawyer"],
   ];
   for (const [v, want] of cases) {
     const h = harness();

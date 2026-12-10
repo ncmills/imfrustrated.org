@@ -259,8 +259,9 @@ export async function handleCasePost(
       return { status: 200, body: { ok: true, status: "crisis", card: CRISIS_CARD } };
     }
     if (v.deadline) return stop(store, c.id, "urgent", "deadline_chip");
-    if (v.lawyer) return stop(store, c.id, "lawyer", "lawyer_chip");
-    turns.push({ step: "safety", at });
+    // RF1208P (Nick 12-09): having a lawyer or a pending case is NOT by itself out of purview. The visitor
+    // still gets the letter; the flag rides on the safety turn so the worker adds a "share it with your lawyer" line.
+    turns.push(v.lawyer ? { step: "safety", at, lawyer: true } : { step: "safety", at });
     next = NEXT.category;
   } else if (step === "category") {
     if (typeof raw !== "string" || !CATEGORIES.has(raw)) return err(400, "bad_category");
