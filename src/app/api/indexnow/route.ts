@@ -48,9 +48,7 @@ export async function POST(request: Request) {
     const result = await submitToIndexNow(urls);
     return NextResponse.json(result, { status: result.ok ? 200 : 502 });
   } catch (err) {
-    return NextResponse.json(
-      { error: "submit failed", message: String(err) },
-      { status: 502 }
-    );
+    console.error("[indexnow] submit failed:", err);
+    return NextResponse.json({ error: "submit failed" }, { status: 502 });
   }
 }
