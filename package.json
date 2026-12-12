@@ -12,7 +12,8 @@
     "test:imf-chat": "rm -rf node_modules/.cache/imf-chat-tests && tsc -p tests/imf-chat --outDir node_modules/.cache/imf-chat-tests && node --test node_modules/.cache/imf-chat-tests/tests/imf-chat/*.test.js",
     "test:log-pii": "rm -rf node_modules/.cache/log-pii-tests && tsc -p tests/log-pii --outDir node_modules/.cache/log-pii-tests && node --test node_modules/.cache/log-pii-tests/tests/log-pii/*.test.js",
     "test:intake-loud": "rm -rf node_modules/.cache/intake-loud-tests && tsc -p tests/intake-loud --outDir node_modules/.cache/intake-loud-tests && node --test node_modules/.cache/intake-loud-tests/tests/intake-loud/*.test.js",
-    "test:wording": "node --test scripts/*.test.mjs"
+    "test:wording": "node --test scripts/*.test.mjs",
+    "test:lib": "rm -rf node_modules/.cache/lib-tests && tsc -p tests/lib --outDir node_modules/.cache/lib-tests && node --test node_modules/.cache/lib-tests/src/lib/__tests__/*.test.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.103.0",
