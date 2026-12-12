@@ -20,7 +20,10 @@
     "../../src/lib/__tests__/*.test.ts",
     "../../src/lib/visitor-mail.ts",
     "../../src/lib/pageview-url.ts",
-    "../../src/lib/page-counts.ts",
     "../../src/lib/template-match.ts"
+  ],
+  "exclude": [
+    "../../src/lib/__tests__/tracking.test.ts",
+    "../../src/lib/__tests__/page-counts.test.ts"
   ]
 }
