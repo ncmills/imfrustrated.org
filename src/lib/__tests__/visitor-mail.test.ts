@@ -136,3 +136,43 @@ test("with a key, posts once to Resend with the right payload", async () => {
     text: "Body",
   });
 });
+
+test("recipient is trimmed and lowercased before the guard, and that normalized address is what is sent", async () => {
+  process.env.TEST_INBOX_ALLOW = "qa@example.com";
+  process.env.RESEND_API_KEY = "re_test_key";
+  const seen: Array<{ body: string }> = [];
+  const fake = (async (_url: string, init: RequestInit) => {
+    seen.push({ body: String(init.body) });
+    return new Response("{}", { status: 200 });
+  }) as unknown as typeof fetch;
+  const res = await sendVisitorMail(
+    { to: "  QA@Example.COM ", subject: "s", text: "t", isTest: true },
+    fake,
+  );
+  assert.deepEqual(res, { sent: true });
+  assert.equal(seen.length, 1);
+  assert.deepEqual(JSON.parse(seen[0].body).to, ["qa@example.com"]);
+});
+
+test("send guard cannot be bypassed by case or whitespace on Nick's address", async () => {
+  process.env.TEST_INBOX_ALLOW = "nicholauscmills@gmail.com";
+  process.env.RESEND_API_KEY = "re_test_key";
+  let calls = 0;
+  const fake = (async () => {
+    calls++;
+    return new Response("{}", { status: 200 });
+  }) as unknown as typeof fetch;
+  await assert.rejects(
+    sendVisitorMail(
+      { to: "  NicholasCMills@Gmail.com ", subject: "s", text: "t", isTest: true },
+      fake,
+    ),
+  );
+  await assert.rejects(
+    sendVisitorMail(
+      { to: " NICHOLAUSCMILLS@GMAIL.COM\t", subject: "s", text: "t", isTest: true },
+      fake,
+    ),
+  );
+  assert.equal(calls, 0);
+});

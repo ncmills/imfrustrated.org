@@ -64,7 +64,7 @@ export async function sendVisitorMail(
         Authorization: `Bearer ${key}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ from: FROM, to: [to], subject, text }),
+      body: JSON.stringify({ from: FROM, to: [recipient], subject, text }),
     });
     if (!res.ok) return { sent: false, reason: `resend http ${res.status}` };
     return { sent: true };
