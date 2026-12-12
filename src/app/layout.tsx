@@ -185,6 +185,7 @@ export default function RootLayout({
             "name": "I'm Frustrated dot Org",
             "legalName": "Imfrustrated.org, Inc.",
             "url": "https://imfrustrated.org",
+            "logo": "https://imfrustrated.org/logo.svg",
             "email": "info@imfrustrated.org",
             "sameAs": ["https://idonthaveawill.com", "https://aissdi.com", "https://doppelwriter.com"],
             "hasOfferCatalog": {
