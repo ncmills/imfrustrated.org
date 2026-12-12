@@ -164,7 +164,7 @@ test("send guard cannot be bypassed by case or whitespace on Nick's address", as
   }) as unknown as typeof fetch;
   await assert.rejects(
     sendVisitorMail(
-      { to: "  NicholasCMills@Gmail.com ", subject: "s", text: "t", isTest: true },
+      { to: "  NicholausCMills@Gmail.com ", subject: "s", text: "t", isTest: true },
       fake,
     ),
   );
