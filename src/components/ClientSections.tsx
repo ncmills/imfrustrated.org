@@ -210,6 +210,11 @@ export function Header({ chatPublic = false }: { chatPublic?: boolean } = {}) {
   );
 }
 
+/** Link that records a cta_clicked (fixed target id only); same markup as a plain Link. */
+export function TrackedCtaLink({ target, ...props }: { target: string } & React.ComponentProps<typeof Link>) {
+  return <Link {...props} onClick={() => trackCtaClicked(target)} />;
+}
+
 export function FadeInSection({
   children,
   className,

@@ -1,9 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import posthog from "posthog-js";
 import { Wordmark } from "./ClientSections";
-import { trackIntakeStarted, trackIntakeError } from "@/lib/tracking";
+import { trackIntakeStarted, trackIntakeError, trackIntakeSubmitted } from "@/lib/tracking";
 import { readIntakeResponse } from "@/lib/intake-outcome";
 
 const US_STATES = [
@@ -63,9 +62,7 @@ export default function IntakeForm() {
       // it dropped them before persistence and notification, so they must not
       // count as a conversion here either.
       if (!outcome.test) {
-        try {
-          posthog.capture("intake_submitted");
-        } catch {}
+        trackIntakeSubmitted();
       }
       setStatus("success");
     } catch (err) {

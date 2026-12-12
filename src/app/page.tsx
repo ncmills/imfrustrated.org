@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Header, Reveal, Interactions, SiteFooter } from "@/components/ClientSections";
+import { Header, TrackedCtaLink, Reveal, Interactions, SiteFooter } from "@/components/ClientSections";
 import { chatPublic } from "@/lib/imf-chat/flags";
 import {
   getAllLetters,
@@ -206,10 +206,10 @@ export default function Home() {
                     letter for your situation and state. Save the private link to come back to it.
                   </p>
                   <div className="mt-auto pt-5">
-                    <Link href="/letter-chat" className="btn-clay mag">
+                    <TrackedCtaLink target="home_start_chat" href="/letter-chat" className="btn-clay mag">
                       Start the chat
                       <Arrow />
-                    </Link>
+                    </TrackedCtaLink>
                   </div>
                 </div>
               )}
@@ -232,7 +232,7 @@ export default function Home() {
                   <Link href="/letters" className="chip">All &rsaquo;</Link>
                 </div>
                 <div className="mt-auto pt-5">
-                  <Link href="/letters" className="btn-ghost mag">Browse letters</Link>
+                  <TrackedCtaLink target="home_browse_letters" href="/letters" className="btn-ghost mag">Browse letters</TrackedCtaLink>
                 </div>
               </div>
             </div>

@@ -8,6 +8,7 @@ export const EVENT_NAMES = {
   letterOpened: "letter_opened",
   letterCopied: "letter_copied",
   intakeStarted: "intake_started",
+  intakeSubmitted: "intake_submitted",
   intakeError: "intake_error",
   ctaClicked: "cta_clicked",
 } as const;
@@ -30,6 +31,9 @@ export function trackLetterCopied(category: string, outcome: LetterCopyOutcome) 
 }
 export function trackIntakeStarted() {
   capture(EVENT_NAMES.intakeStarted, { form: "intake" });
+}
+export function trackIntakeSubmitted() {
+  capture(EVENT_NAMES.intakeSubmitted, {});
 }
 export function trackIntakeError(kind: IntakeErrorKind) {
   capture(EVENT_NAMES.intakeError, { form: "intake", kind });
