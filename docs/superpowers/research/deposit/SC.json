@@ -1,0 +1,16 @@
+{
+  "state": "SC",
+  "status": "OK",
+  "cite": "S.C. Code Ann. § 27-40-410",
+  "official_url": "https://www.scstatehouse.gov/code/t27c040.php",
+  "deadline_days": 30,
+  "deadline_trigger": "whichever is later: the end of the tenancy and delivery of possession, or the tenant's demand",
+  "deadline_quote": "within thirty days after termination of the tenancy and delivery of possession and demand by the tenant, whichever is later",
+  "itemization_required": true,
+  "forwarding_address_needed": null,
+  "penalty_cite": "S.C. Code Ann. § 27-40-410(b)",
+  "penalty_url": "https://www.scstatehouse.gov/code/t27c040.php",
+  "penalty_summary": "A landlord who fails to return the deposit or send the required notice may owe three times the amount wrongfully withheld plus reasonable attorney's fees.",
+  "penalty_quote": "the tenant may recover the property and money in an amount equal to three times the amount wrongfully withheld",
+  "notes": "Deadline and penalty quotes are partial fragments returned by a fetch summary; the full sentences exceed the quote limit and were not read verbatim. Whether the tenant must give a written forwarding address is not confirmed from the official text (an earlier summary said so, not verified), so it is null. Subsection (c) covers multi-unit landlords and has no deadline or penalty. Exact-match check on the program side is the final verification."
+}

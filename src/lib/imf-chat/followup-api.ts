@@ -41,15 +41,16 @@ export async function handleFollowupPost(req: ApiIn, store: ChatStore, env: Env,
   }
   const followups = c.followups ?? [];
   if (followups.length >= FOLLOWUPS_PER_CASE) return limited("followup_limit", 86400);  // lifetime per-case cap, no window: advisory only
-  if (followups.some((f) => f.a === null)) return err(409, "followup_pending");
+  if (followups.some((f) => f.a === null && f.review !== "close")) return err(409, "followup_pending");
   if (!isBetaTestReq(req, body, env) && !(await store.rlHit(key, "turn", 3600, LIMITS.turnsPerHour))) {
     return limited("rate_limited", retryAfterSecs(3600, now));
   }
 
   const r = redact(q.trim());
-  await store.updateCase(c.id, { followups: [...followups, { q: r.text, a: null }] });
-  await store.insertJob({ case_id: c.id, kind: "followup", is_test: isTestReq(req, env) || c.is_test });
-  log("followup_queued", c.id);
+  // IFDO-REDESIGN (Nick 12-14): no mini worker answers follow-ups any more. The question is kept and
+  // closed at once, so the visitor sees the fixed LawHelp line instead of waiting forever.
+  await store.updateCase(c.id, { followups: [...followups, { q: r.text, a: null, review: "close" }] });
+  log("followup_closed", c.id);
   return {
     status: 202,
     body: {

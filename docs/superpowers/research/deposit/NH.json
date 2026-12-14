@@ -1,0 +1,16 @@
+{
+ "state": "NH",
+ "status": "OK",
+ "cite": "N.H. Rev. Stat. Ann. § 540-A:7",
+ "official_url": "https://gc.nh.gov/rsa/html/LV/540-A/540-A-7.htm",
+ "deadline_days": 30,
+ "deadline_trigger": "from the termination of the tenancy",
+ "deadline_quote": "within 30 days from the termination of the tenancy",
+ "itemization_required": true,
+ "forwarding_address_needed": false,
+ "penalty_cite": "N.H. Rev. Stat. Ann. § 540-A:8, I(b)",
+ "penalty_url": "https://gc.nh.gov/rsa/html/lv/540-A/540-A-8.htm",
+ "penalty_summary": "A landlord who fails to comply with the deposit return rules is liable to the tenant for damages equal to twice the deposit, less payments made and amounts the landlord is owed.",
+ "penalty_quote": "shall be liable to the tenant in damages in an amount equal to twice the sum of the amount of the security deposit",
+ "notes": "RSA 540-A:7 I requires the landlord to return the deposit with interest and to provide a written, itemized list of damages. The 30-day period runs from termination of the tenancy. The fetched paragraph I text did not mention a forwarding-address condition, so forwarding_address_needed is set to false, but the full paragraph was not read verbatim and this should be confirmed. The penalty in 540-A:8 I(b) applies to noncompliance with 540-A:6 IV or 540-A:7 and deducts payments made and amounts owed for damages, unpaid rent, or taxes. The 540-A:7 deadline quotes are from the fetch tool's extracted text, not a raw download; run the word-for-word check against the page."
+}

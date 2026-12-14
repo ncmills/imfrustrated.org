@@ -1,0 +1,16 @@
+{
+  "state": "VA",
+  "status": "UNVERIFIED",
+  "cite": "Va. Code Ann. § 55.1-1226",
+  "official_url": "https://law.lis.virginia.gov/vacode/title55.1/chapter12/article2/section55.1-1226/",
+  "deadline_days": 45,
+  "deadline_trigger": "after the tenancy terminates or the tenant vacates, whichever is later",
+  "deadline_quote": null,
+  "itemization_required": true,
+  "forwarding_address_needed": null,
+  "penalty_cite": "Va. Code Ann. § 55.1-1226(E)",
+  "penalty_url": "https://law.lis.virginia.gov/vacode/title55.1/chapter12/article2/section55.1-1226/",
+  "penalty_summary": "If the landlord willfully fails to comply, the court orders the deposit returned plus actual damages and reasonable attorney fees.",
+  "penalty_quote": null,
+  "notes": "Deadline, itemization and penalty come from an official-page fetch summary (law.lis.virginia.gov), not verbatim text, so both quotes are null. Subsection letters are from that summary. If the tenant owes rent, the deposit may be credited against it instead. Forwarding-address field left null because the summary did not address it."
+}

@@ -1,0 +1,16 @@
+{
+  "state": "UT",
+  "status": "UNVERIFIED",
+  "cite": "Utah Code Ann. § 57-17-3",
+  "official_url": "https://le.utah.gov/xcode/Title57/Chapter17/C57-17-S3_2025050720250507.html",
+  "deadline_days": 30,
+  "deadline_trigger": "after the renter vacates and returns possession",
+  "deadline_quote": null,
+  "itemization_required": true,
+  "forwarding_address_needed": false,
+  "penalty_cite": "Utah Code Ann. § 57-17-3",
+  "penalty_url": "https://le.utah.gov/xcode/Title57/Chapter17/C57-17-S3_2025050720250507.html",
+  "penalty_summary": "The statute text stated no penalty in the summary read; the model tenant notice form in subsection (3)(b) refers to a $100 penalty and possible court costs and attorney fees for bad-faith conduct.",
+  "penalty_quote": null,
+  "notes": "Deadline (30 days), itemization and trigger come from an official-page fetch summary (le.utah.gov), not verbatim text. Fetch returned no exact quote, so deadline_quote is null. Forwarding-address value is from the summary's reference to a last-known-address delivery rule and is unverified. Official text also offers a 5-business-day cure after tenant notice, which is not in the card fields. The $100 figure comes from the form, not the statute body, so it should not be treated as a statutory penalty without checking."
+}

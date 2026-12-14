@@ -1,0 +1,16 @@
+{
+ "state": "MD",
+ "status": "OK",
+ "cite": "Md. Code, Real Prop. § 8-203",
+ "official_url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/grp/8-203.html",
+ "deadline_days": 45,
+ "deadline_trigger": "after the end of the tenancy",
+ "deadline_quote": "Within 45 days after the end of the tenancy, the landlord shall return the security deposit to the tenant",
+ "itemization_required": true,
+ "forwarding_address_needed": false,
+ "penalty_cite": "Md. Code, Real Prop. § 8-203(g)(2); § 8-203(e)(4)",
+ "penalty_url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/grp/8-203.html",
+ "penalty_summary": "A landlord who fails to comply forfeits the right to withhold any part of the deposit for damages, and a bad-faith failure to return within 45 days can expose the landlord to up to threefold the amount withheld plus attorney's fees.",
+ "penalty_quote": "the landlord forfeits the right to withhold any part of the security deposit for damages",
+ "notes": "Itemized list of claimed damages and costs must be mailed first-class within 45 days after tenancy ends (subsection (g)(1), which is conditional on subsection (j)). Treble-damages penalty for bad-faith non-return is in (e)(4); that sentence was read via WebFetch rendering only and is not captured as an exact quote, so penalty_quote is the verified forfeiture sentence in (g)(2). Forwarding address: only (h)(2)(ii) requires a new address, for an evicted or abandoned tenant's demand notice; (f)(1)(ii) relates to a planned move notice for attending inspection. Source method: official mgaleg.maryland.gov page read via WebFetch (direct download blocked by session egress proxy)."
+}

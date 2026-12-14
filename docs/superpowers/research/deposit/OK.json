@@ -1,0 +1,16 @@
+{
+  "state": "OK",
+  "status": "UNVERIFIED",
+  "cite": "41 O.S. § 115",
+  "official_url": "https://accessible.oksenate.gov/sites/default/files/2019-12/os41.pdf",
+  "deadline_days": 45,
+  "deadline_trigger": "after the termination of tenancy, delivery of possession and written demand by the tenant",
+  "deadline_quote": "within forty-five (45) days after the termination of tenancy, delivery of possession and written demand by the tenant",
+  "itemization_required": true,
+  "forwarding_address_needed": null,
+  "penalty_cite": "41 O.S. § 115",
+  "penalty_url": "https://accessible.oksenate.gov/sites/default/files/2019-12/os41.pdf",
+  "penalty_summary": "Penalty not confirmed from official text.",
+  "penalty_quote": null,
+  "notes": "UNVERIFIED because the only official text reached is the Oklahoma Senate 2019 compilation of Title 41, which may predate later amendments, and the penalty subsection was not read verbatim. The deadline text is from the fetch summary of that compilation. An oscn.net URL was also fetched, but it was not one returned by search and its section could not be confirmed, so it was discarded and is not used here. Itemized statement must be mailed by return receipt requested or handed to the tenant, per the summary; to be confirmed against current text. Re-check against the current official Oklahoma statutes before using."
+}

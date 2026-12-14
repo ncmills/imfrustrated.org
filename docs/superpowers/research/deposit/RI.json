@@ -1,0 +1,16 @@
+{
+  "state": "RI",
+  "status": "OK",
+  "cite": "R.I. Gen. Laws § 34-18-19",
+  "official_url": "https://webserver.rilegislature.gov/Statutes/TITLE34/34-18/34-18-19.HTM",
+  "deadline_days": 20,
+  "deadline_trigger": "after the later of termination of the tenancy, delivery of possession, or the tenant's providing the landlord with a forwarding address for the purpose of receiving the security deposit",
+  "deadline_quote": "within twenty (20) days after the later of either termination of the tenancy, delivery of possession",
+  "itemization_required": true,
+  "forwarding_address_needed": true,
+  "penalty_cite": "R.I. Gen. Laws § 34-18-19(c)",
+  "penalty_url": "https://webserver.rilegislature.gov/Statutes/TITLE34/34-18/34-18-19.HTM",
+  "penalty_summary": "A landlord who fails to comply may owe twice the amount wrongfully withheld plus reasonable attorney fees.",
+  "penalty_quote": "damages in an amount equal to twice the amount wrongfully withheld, and reasonable attorney fees",
+  "notes": "Forwarding address is not a separate landlord duty; it is one of the three events that start the 20-day clock. Itemization: the landlord must deliver the deposit with a written notice 'all as itemized by the landlord in a written notice delivered to the tenant'. The statute provides double damages, not treble. Quotes were taken from the official page via a fetch summary; the page text may split sentences across lines, so the program's exact-match check is the final verification."
+}

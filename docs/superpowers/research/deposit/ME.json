@@ -1,0 +1,16 @@
+{
+ "state": "ME",
+ "status": "OK",
+ "cite": "14 M.R.S. § 6033",
+ "official_url": "https://legislature.maine.gov/legis/statutes/14/title14sec6033.html",
+ "deadline_days": 30,
+ "deadline_trigger": "after termination or surrender of the premises (written rental agreement: time stated in agreement, not to exceed 30 days; tenancy at will: 21 days after termination or surrender, whichever is later)",
+ "deadline_quote": "within the time, not to exceed 30 days, stated in the agreement",
+ "itemization_required": true,
+ "forwarding_address_needed": false,
+ "penalty_cite": "14 M.R.S. § 6033(3)",
+ "penalty_url": "https://legislature.maine.gov/legis/statutes/14/title14sec6033.html",
+ "penalty_summary": "A landlord who misses the deadline for the return or the written itemized statement forfeits the right to withhold any part of the deposit.",
+ "penalty_quote": "shall forfeit his right to withhold any portion of the security deposit",
+ "notes": "Deadline depends on lease type: written agreement uses the period stated in the agreement (capped at 30 days); tenancy at will uses 21 days. deadline_days set to 30 for the written-agreement cap. Written statement of reasons required when any part is kept. Mailing to the tenant's last known address is deemed compliance. No forwarding-address requirement found. Source method: official legislature.maine.gov page read via WebFetch (direct download blocked by session egress proxy); quotes are short exact fragments, and the itemization point is paraphrased, not quoted."
+}

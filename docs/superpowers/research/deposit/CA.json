@@ -1,0 +1,16 @@
+{
+  "state": "CA",
+  "status": "UNVERIFIED",
+  "cite": "Cal. Civ. Code § 1950.5",
+  "official_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1950.5&lawCode=CIV",
+  "deadline_days": null,
+  "deadline_trigger": null,
+  "deadline_quote": null,
+  "itemization_required": null,
+  "forwarding_address_needed": null,
+  "penalty_cite": null,
+  "penalty_url": null,
+  "penalty_summary": null,
+  "penalty_quote": null,
+  "notes": "Section number found via search. The official leginfo page returned a client error on both fetch attempts and was not readable this session, so no text was taken from secondary sources. Re-run when the official page is reachable."
+}

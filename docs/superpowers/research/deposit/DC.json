@@ -1,0 +1,16 @@
+{
+  "state": "DC",
+  "status": "UNVERIFIED",
+  "cite": "D.C. Code § 42-3502.17",
+  "official_url": "https://code.dccouncil.gov/us/dc/council/code/sections/42-3502.17",
+  "deadline_days": 45,
+  "deadline_trigger": "after termination of the tenancy",
+  "deadline_quote": null,
+  "itemization_required": null,
+  "forwarding_address_needed": false,
+  "penalty_cite": "D.C. Code § 42-3502.18",
+  "penalty_url": null,
+  "penalty_summary": null,
+  "penalty_quote": null,
+  "notes": "Values come from a summarizing WebFetch of the official page, not verbatim text, so status stays UNVERIFIED. Per that summary, § 42-3502.17(e)(2)(A) requires written notice of alleged unpaid amounts within 45 days after termination; the text ties the 45 days to that notice rather than expressly to returning the deposit, so confirm the return-of-deposit wording. (e)(1) says the housing provider shall request a forwarding address; the page does not say the tenant must provide one (set false on that reading). Penalty is said to be in § 42-3502.18, which was not read; no penalty text filled."
+}

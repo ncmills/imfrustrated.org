@@ -1,0 +1,16 @@
+{
+  "state": "SD",
+  "status": "UNVERIFIED",
+  "cite": "SDCL 43-32-24",
+  "official_url": "https://sdlegislature.gov/api/Statutes/43-32-24.html",
+  "deadline_days": null,
+  "deadline_trigger": null,
+  "deadline_quote": null,
+  "itemization_required": null,
+  "forwarding_address_needed": null,
+  "penalty_cite": "SDCL 43-32-24",
+  "penalty_url": "https://sdlegislature.gov/api/Statutes/43-32-24.html",
+  "penalty_summary": "Penalty not confirmed from official text.",
+  "penalty_quote": null,
+  "notes": "UNVERIFIED: the official South Dakota Legislature statute page could not be read. The sdlegislature.gov statute page returned only a message that JavaScript is required, and the direct statute URL was not on the allowed list in this session. No deadline, itemization, forwarding-address or penalty text was read, so every field is left null. Needs an official text retrieval (e.g. a browser session with JavaScript enabled on sdlegislature.gov) before the card can be filled."
+}

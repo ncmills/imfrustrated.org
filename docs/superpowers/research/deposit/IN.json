@@ -1,0 +1,16 @@
+{
+  "state": "IN",
+  "status": "UNVERIFIED",
+  "cite": "Ind. Code § 32-31-3-12 (section number from search results, text not verified)",
+  "official_url": "https://iga.in.gov/ic/2026/Title_32/Article_31.pdf",
+  "deadline_days": null,
+  "deadline_trigger": null,
+  "deadline_quote": null,
+  "itemization_required": null,
+  "forwarding_address_needed": null,
+  "penalty_cite": null,
+  "penalty_url": null,
+  "penalty_summary": null,
+  "penalty_quote": null,
+  "notes": "Could not reach official Indiana Code text. The iga.in.gov pages returned only a JavaScript-required stub (the Article 31 PDF and the Title 32 HTML both failed to render statute text). No deadline, itemization or penalty text was read, so none is filled in. Needs a manual read of IC 32-31-3-12 through 32-31-3-14 from iga.in.gov or a browser with JavaScript enabled. Do not use the Justia or FindLaw copies as the source."
+}

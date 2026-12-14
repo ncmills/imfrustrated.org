@@ -1,0 +1,16 @@
+{
+  "state": "VT",
+  "status": "UNVERIFIED",
+  "cite": "9 V.S.A. § 4461",
+  "official_url": "https://legislature.vermont.gov/statutes/section/09/137/04461",
+  "deadline_days": 14,
+  "deadline_trigger": "after the landlord discovers the tenant vacated or abandoned the unit (or after the tenant vacated, if the landlord received notice of that date)",
+  "deadline_quote": null,
+  "itemization_required": true,
+  "forwarding_address_needed": null,
+  "penalty_cite": "9 V.S.A. § 4461(e)",
+  "penalty_url": "https://legislature.vermont.gov/statutes/section/09/137/04461",
+  "penalty_summary": "A landlord who fails to return the deposit or itemize deductions on time forfeits the right to withhold it and, if willful, owes double the amount wrongfully withheld plus reasonable attorney's fees and costs.",
+  "penalty_quote": null,
+  "notes": "Fields come from an official-page fetch summary (legislature.vermont.gov, 9 V.S.A. § 4461(c)-(e)), not verbatim text, so both quotes are null. Seasonal rentals not used as a primary residence have a 60-day deadline per the same summary. Forwarding-address field left null because the summary did not address it."
+}

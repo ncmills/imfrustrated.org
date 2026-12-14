@@ -1,0 +1,16 @@
+{
+ "state": "LA",
+ "status": "OK",
+ "cite": "La. R.S. 9:3251",
+ "official_url": "https://legis.la.gov/Legis/Law.aspx?d=107468",
+ "deadline_days": 30,
+ "deadline_trigger": "after the lease terminates (tenancy termination)",
+ "deadline_quote": "shall be returned to the tenant or lessee of residential or dwelling premises within one month",
+ "itemization_required": true,
+ "forwarding_address_needed": null,
+ "penalty_cite": "La. R.S. 9:3252",
+ "penalty_url": "https://legis.la.gov/Legis/Law.aspx?d=107469",
+ "penalty_summary": "A landlord whose willful failure to comply with the deposit statute leaves a tenant owed money may owe the wrongfully retained amount plus the greater of $300 or twice that amount.",
+ "penalty_quote": "The willful failure to comply with R.S. 9:3251 shall give the tenant or lessee the right to recover",
+ "notes": "Statute says 'within one month', not a fixed 30 days; deadline_days entered as 30 as an approximation, verify. Itemized statement due within one month after tenancy terminates, or within fifteen days after that one-month date (per Subsection A). Tenant must give forwarding address at termination per a secondary summary of the page, but the exact sentence was not captured, so forwarding_address_needed is null. Penalty amount ($300 or twice the wrongfully retained amount) is from the WebFetch rendering of 9:3252 and not captured as an exact quote; the quoted fragment is exact on the official page. Source method: official legis.la.gov pages read via WebFetch (direct download blocked by session egress proxy); quotes are short exact fragments."
+}

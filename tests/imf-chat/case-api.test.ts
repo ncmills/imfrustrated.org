@@ -70,13 +70,14 @@ test("bot guard: first turn under 3 s is refused", async () => {
   assert.equal((await h.turn(r.body.token as string, "state", "CA")).body.error, "too_fast");
 });
 
-test("happy path queues one letter job; no strategy field anywhere", async () => {
+test("IFDO-REDESIGN happy path: letter written at submit, no job queued; no strategy field anywhere", async () => {
   const h = harness();
   const r = await h.fullCase();
   assert.equal(r.status, 202);
-  assert.equal(h.store.jobs.length, 1);
-  assert.equal(h.store.jobs[0].kind, "letter");
-  assert.equal(only(h).status, "queued");
+  assert.equal(h.store.jobs.length, 0);
+  assert.equal(only(h).status, "pass");
+  assert.equal(only(h).held_for_nick, false);
+  assert.ok(only(h).letter && only(h).letter!.length > 100);
   assert.ok(!JSON.stringify(r.body).includes("strategy"));
 });
 
@@ -104,7 +105,7 @@ test("tier B: resources line, case continues, job created", async () => {
     assert.equal(r.body.status, "intake");
     assert.ok(r.body.resources);
     assert.equal((await h.turn(t, "submit")).status, 202);
-    assert.equal(h.store.jobs.length, 1);
+    assert.equal(h.store.jobs.length, 0);
   }
 });
 
@@ -343,7 +344,7 @@ test("F1 replay through handleCasePost: story first, then only what is missing, 
   assert.ok(asked.every((n) => n.kind === "text" && n.prompt.length > 0));
   assert.match(asked.find((n) => n.step === "confirm")!.prompt, /^So far: Desert Rentals LLC, Arizona, a \$3,000 deposit, moved out in October 2025/);
   assert.equal((await submit()).status, 202);
-  assert.equal(h.store.jobs.length, 1);
+  assert.equal(h.store.jobs.length, 0);
 });
 
 test("F3 replay: the amount is never asked and amount_usd = 3000 from the story", async () => {

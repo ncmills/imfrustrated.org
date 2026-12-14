@@ -1,0 +1,83 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { composeLetter, factsProblems, letterProblems, strayFacts, templateFor, type ComposeIn } from "../../src/lib/imf-chat/compose";
+import { DEPOSIT_CARDS } from "../../src/lib/imf-chat/law-cards/deposit";
+
+const CARD = {
+  state: "ZZ", status: "OK" as const, cite: "Test Code § 1", official_url: "https://example.gov/1",
+  deadline_days: 14, deadline_quote: "The landlord shall return the deposit within 14 days.",
+  penalty_cite: "Test Code § 2", penalty_url: "https://example.gov/2", penalty_quote: "A landlord who fails pays double.",
+  verified_at: "2026-12-14",
+};
+
+function input(over: Partial<ComposeIn> = {}): ComposeIn {
+  const answers = { story: "I moved out of 12 Palm Rd on March 3 and they kept my $1,200 deposit.", asked: "Emailed on March 20", forwarding: "5 Oak St, Mesa" };
+  return {
+    state: "ZZ", category: "deposit",
+    facts: { counterparty: "Desert Sun Rentals", amount_usd: 1200, address: "12 Palm Rd" },
+    answers, visitorText: Object.values(answers).join("\n"), lawyer: false, today: new Date(Date.UTC(2026, 11, 14)),
+    ...over,
+  };
+}
+
+test("no card for the state -> closest library template, brackets kept for the visitor", async () => {
+  const r = await composeLetter(input({ state: "QQ" }), null);
+  assert.equal(r.kind, "template");
+  assert.match(r.letter!, /\[/);
+  assert.match(r.sources[0].url, /^https:\/\/imfrustrated\.org\/letters\/landlord\/security-deposit-demand$/);
+});
+
+test("insurance / other -> no letter, the fixed line", () => {
+  assert.equal(templateFor("insurance").kind, "none");
+  assert.equal(templateFor("other").letter, null);
+});
+
+test("card present, no model -> custom letter with the quote pasted word for word and only signature brackets", async () => {
+  DEPOSIT_CARDS.ZZ = CARD;
+  try {
+    const r = await composeLetter(input(), null);
+    assert.equal(r.kind, "custom");
+    assert.equal(r.facts_by, "plain");
+    assert.ok(r.letter!.includes(`"${CARD.deadline_quote}"`));
+    assert.ok(r.letter!.includes(`"${CARD.penalty_quote}"`));
+    assert.deepEqual(letterProblems(r.letter!), []);
+    assert.match(r.letter!, /\$1,200 security deposit/);
+    assert.match(r.letter!, /December 28, 2026/);  // today + 14 days
+    assert.deepEqual(r.sources.map((s) => s.url), [CARD.official_url, CARD.penalty_url]);
+  } finally {
+    delete DEPOSIT_CARDS.ZZ;
+  }
+});
+
+test("model output with an invented number or a law cite is rejected twice -> plain facts, still a letter", async () => {
+  DEPOSIT_CARDS.ZZ = CARD;
+  let calls = 0;
+  try {
+    const r = await composeLetter(input(), async () => { calls++; return "I paid you $1,500 on April 9 and under Civil Code section 5 you owe me more than enough words here to pass length."; });
+    assert.equal(calls, 2);
+    assert.equal(r.facts_by, "plain");
+    assert.equal(r.kind, "custom");
+  } finally {
+    delete DEPOSIT_CARDS.ZZ;
+  }
+});
+
+test("clean model output is used", async () => {
+  DEPOSIT_CARDS.ZZ = CARD;
+  const good = "I rented 12 Palm Rd from you and moved out on March 3. You still have my $1,200 deposit. I emailed you on March 20 asking for it back and gave you my forwarding address, 5 Oak St, Mesa, but I have not received the deposit or any list of deductions.";
+  try {
+    const r = await composeLetter(input(), async () => good);
+    assert.equal(r.facts_by, "model");
+    assert.ok(r.letter!.includes(good));
+  } finally {
+    delete DEPOSIT_CARDS.ZZ;
+  }
+});
+
+test("checks: strays, brackets, law words", () => {
+  assert.deepEqual(strayFacts("I paid $1,200 on March 3", "deposit 1200, moved march 3"), []);
+  assert.deepEqual(strayFacts("I paid $900 in April", "deposit 1200 march 3"), ["900", "april"]);
+  assert.ok(factsProblems("Under Cal. Civ. Code § 1950.5 you must pay [amount] now please thanks ok sure fine yes go", "x").includes("bracket"));
+  assert.ok(letterProblems("Dear [Landlord Name]:").length === 1);
+  assert.deepEqual(letterProblems("Sincerely,\n[Your name]\n[Your phone or email]"), []);
+});

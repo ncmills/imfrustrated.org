@@ -1,0 +1,16 @@
+{
+ "state": "NJ",
+ "status": "UNVERIFIED",
+ "cite": "N.J.S.A. 46:8-21.1 (section number from search results only)",
+ "official_url": null,
+ "deadline_days": null,
+ "deadline_trigger": null,
+ "deadline_quote": null,
+ "itemization_required": null,
+ "forwarding_address_needed": null,
+ "penalty_cite": null,
+ "penalty_url": null,
+ "penalty_summary": null,
+ "penalty_quote": null,
+ "notes": "No official NJ Legislature statute page was reachable: lis.njleg.state.nj.us was not returned by search and was not fetchable. Only Justia, Findlaw, Rutgers and nj.gov DCA pages were found, none of which is the official code. Deadline, itemization, forwarding-address and penalty fields are left empty rather than filled from memory. Needs an official lis.njleg.state.nj.us URL (46:8-21.1 and related 46:8-21.x sections) and a manual check."
+}

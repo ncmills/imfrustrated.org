@@ -1,0 +1,16 @@
+{
+  "state": "GA",
+  "status": "UNVERIFIED",
+  "cite": "O.C.G.A. § 44-7-34",
+  "official_url": null,
+  "deadline_days": null,
+  "deadline_trigger": null,
+  "deadline_quote": null,
+  "itemization_required": null,
+  "forwarding_address_needed": null,
+  "penalty_cite": "O.C.G.A. § 44-7-34",
+  "penalty_url": null,
+  "penalty_summary": null,
+  "penalty_quote": null,
+  "notes": "Section number 44-7-34 comes from search result titles only. The legis.ga.gov document returned by search came back as binary data with no readable text, and the Georgia official code page was not reached. Nothing was filled from memory or secondary sources. Needs an official-text read before use."
+}

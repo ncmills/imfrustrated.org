@@ -1,0 +1,16 @@
+{
+  "state": "ID",
+  "status": "OK",
+  "cite": "Idaho Code § 6-321",
+  "official_url": "https://legislature.idaho.gov/statutesrules/idstat/title6/t6ch3/sect6-321/",
+  "deadline_days": 21,
+  "deadline_trigger": "if no time is fixed by agreement; alternative 30 days after surrender of the premises by the tenant",
+  "deadline_quote": "Refunds shall be made within twenty-one (21) days if no time is fixed by agreement",
+  "itemization_required": true,
+  "forwarding_address_needed": false,
+  "penalty_cite": null,
+  "penalty_url": "https://legislature.idaho.gov/statutesrules/idstat/title6/t6ch3/sect6-321/",
+  "penalty_summary": "Section 6-321 states no statutory penalty for a late or improper refund.",
+  "penalty_quote": null,
+  "notes": "Two timing rules in subsection 2: 21 days if no time is fixed by agreement, otherwise 30 days after surrender of the premises by the tenant (the second fragment was read from the official page but is not in the quote field). Itemization: the refund 'shall be accompanied by a signed statement itemizing the amounts lawfully retained by the landlord' (quoted from the official page, not yet confirmed character-for-character). The section contains no forwarding or mailing address requirement. Quotes were taken from a WebFetch summary of the official page; re-check exact wording before relying on the program match."
+}

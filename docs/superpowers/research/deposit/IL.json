@@ -1,0 +1,16 @@
+{
+  "state": "IL",
+  "status": "OK",
+  "cite": "765 ILCS 710/1",
+  "official_url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/076507100K1.htm",
+  "deadline_days": 45,
+  "deadline_trigger": "date the tenant vacated the premises (where the landlord sends no itemized statement); itemized statement due within 30 days after the later of vacating or end of right of possession",
+  "deadline_quote": "the lessor shall return the security deposit in full within 45 days of the date that the lessee vacated the premises.",
+  "itemization_required": true,
+  "forwarding_address_needed": true,
+  "penalty_cite": "765 ILCS 710/1(c)",
+  "penalty_url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/076507100K1.htm",
+  "penalty_summary": "A landlord who refuses to supply the itemized statement or supplies it in bad faith, and also misses the return deadline, owes twice the deposit plus court costs and reasonable attorney's fees.",
+  "penalty_quote": null,
+  "notes": "Subsection (a): itemized statement with paid receipts due within 30 days after the later of the date the tenant vacated or the date the tenant's right of possession ended; if no statement is sent, full return within 45 days of vacating. Delivery must be personal or postmarked mail to the tenant's last known address or another address the tenant gave; email allowed if the tenant gave a verified email address. If the tenant gives no mailing or email address, the landlord is not liable for resulting damages or penalties (so the tenant's address matters). Penalty text was read from a summary of the official page; no verbatim penalty quote obtained. Public Act 103-224 (eff. 1-1-24) noted in the source."
+}

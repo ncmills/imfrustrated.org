@@ -1,0 +1,16 @@
+{
+  "state": "OR",
+  "status": "OK",
+  "cite": "ORS 90.300",
+  "official_url": "https://www.oregonlegislature.gov/bills_laws/ors/ors090.html",
+  "deadline_days": 31,
+  "deadline_trigger": "after the tenancy terminates and the tenant delivers possession to the landlord",
+  "deadline_quote": "not later than 31 days after the tenancy terminates and the tenant delivers possession",
+  "itemization_required": true,
+  "forwarding_address_needed": false,
+  "penalty_cite": "ORS 90.300",
+  "penalty_url": "https://www.oregonlegislature.gov/bills_laws/ors/ors090.html",
+  "penalty_summary": "A landlord who in bad faith fails to return the deposit may owe the tenant twice the amount withheld.",
+  "penalty_quote": "in bad faith fails to return all or any portion of any prepaid rent or security deposit",
+  "notes": "Deadline and accounting both run 31 days from termination plus delivery of possession (ORS 90.300(12) and (13)); to claim any part of the deposit the landlord must give a written accounting stating the specific basis for the claim. Possession-delivery is defined in ORS 90.147. Page heading reads 'Security deposits; prepaid rent'. Penalty subsection cited as (16). Quotes were taken from the official page via a fetch summary; the exact-match check on the program side is the final verification."
+}

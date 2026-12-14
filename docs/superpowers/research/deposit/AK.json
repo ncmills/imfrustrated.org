@@ -1,0 +1,16 @@
+{
+  "state": "AK",
+  "status": "UNVERIFIED",
+  "cite": "AS § 34.03.070",
+  "official_url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=34.03.070&secEnd=34.03.070",
+  "deadline_days": null,
+  "deadline_trigger": null,
+  "deadline_quote": null,
+  "itemization_required": null,
+  "forwarding_address_needed": null,
+  "penalty_cite": null,
+  "penalty_url": null,
+  "penalty_summary": null,
+  "penalty_quote": null,
+  "notes": "Section number and official akleg.gov URL found via search. The statute page and the Title 34 PDF both returned client errors and were not readable this session. Re-run when reachable."
+}

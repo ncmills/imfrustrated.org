@@ -1,0 +1,16 @@
+{
+  "state": "FL",
+  "status": "UNVERIFIED",
+  "cite": "Fla. Stat. § 83.49",
+  "official_url": "https://www.flsenate.gov/Laws/Statutes/2024/83.49",
+  "deadline_days": 15,
+  "deadline_trigger": null,
+  "deadline_quote": "the landlord shall have 15 days to return the security deposit together with interest",
+  "itemization_required": null,
+  "forwarding_address_needed": null,
+  "penalty_cite": "Fla. Stat. § 83.49(3)(a)",
+  "penalty_url": "https://www.flsenate.gov/Laws/Statutes/2024/83.49",
+  "penalty_summary": "A landlord who does not give the tenant written notice of a claim within 30 days forfeits the right to claim against the deposit.",
+  "penalty_quote": "he or she forfeits the right to impose a claim upon the security deposit",
+  "notes": "Quotes are excerpts returned by a summarizing WebFetch of the 2024 statute page, not confirmed byte-for-byte, so status stays UNVERIFIED until checked against the page. Deadline per the excerpt: 15 days to return the deposit with interest; 30 days to give written notice of a claim by certified mail. Trigger (move-out or termination) not retrieved. A first fetch said the page does not mention double damages, so no double-damages penalty is filled; check § 83.49(3)(b)-(d). Tenant's new-address duty appears in the § 83.49(2)(d) disclosure text, but whether the statute makes a forwarding address a condition is not confirmed. The 2025 version of the page exists and was not checked."
+}

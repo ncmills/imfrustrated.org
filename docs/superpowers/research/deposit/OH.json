@@ -1,0 +1,16 @@
+{
+ "state": "OH",
+ "status": "UNVERIFIED",
+ "cite": "Ohio Rev. Code § 5321.16",
+ "official_url": "https://codes.ohio.gov/ohio-revised-code/section-5321.16",
+ "deadline_days": 30,
+ "deadline_trigger": "after termination of the rental agreement and delivery of possession",
+ "deadline_quote": "within thirty days after termination of the rental agreement and delivery of possession",
+ "itemization_required": true,
+ "forwarding_address_needed": true,
+ "penalty_cite": "Ohio Rev. Code § 5321.16(C)",
+ "penalty_url": "https://codes.ohio.gov/ohio-revised-code/section-5321.16",
+ "penalty_summary": "A landlord who fails to comply may owe damages equal to the amount wrongfully withheld plus reasonable attorney's fees; the statute does not provide double damages.",
+ "penalty_quote": "together with damages in an amount equal to the amount wrongfully withheld, and reasonable attorneys fees",
+ "notes": "Official codes.ohio.gov page was fetched. Quotes were returned by a summarizing fetch with a verbatim claim and are not confirmed character-for-character. The tenant loses damages and attorney's fees if no written forwarding address is given, per subsection (B). The printed page omits the apostrophe in 'attorneys fees', and the quote reflects that."
+}

@@ -1,0 +1,16 @@
+{
+ "state": "NC",
+ "status": "UNVERIFIED",
+ "cite": "N.C. Gen. Stat. § 42-52",
+ "official_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_42/GS_42-52.html",
+ "deadline_days": 30,
+ "deadline_trigger": "after termination of the tenancy and delivery of possession of the premises to the landlord",
+ "deadline_quote": null,
+ "itemization_required": true,
+ "forwarding_address_needed": false,
+ "penalty_cite": "N.C. Gen. Stat. § 42-52",
+ "penalty_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_42/GS_42-52.html",
+ "penalty_summary": null,
+ "penalty_quote": null,
+ "notes": "Official ncleg.gov page was reachable but the fetch tool summarized it. The 30-day deadline and itemized-accounting requirement were reported from the page; an interim accounting within 30 days and a final accounting within 60 days were also reported. The penalty could not be confirmed: one fetch said the page has no double-damages clause, and a later fetch said 'treble damages' does not appear, while an earlier fetch of the same page quoted treble-damages language. Penalty fields are left empty pending a manual read of the page. The forwarding-address value (false) reflects the page's handling of unknown addresses and is unverified."
+}

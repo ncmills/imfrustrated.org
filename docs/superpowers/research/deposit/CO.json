@@ -1,0 +1,16 @@
+{
+  "state": "CO",
+  "status": "OK",
+  "cite": "C.R.S. § 38-12-103",
+  "official_url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
+  "deadline_days": null,
+  "deadline_trigger": "after termination of a lease or surrender and acceptance of the premises, whichever occurs last",
+  "deadline_quote": "within one month after the termination of a lease or surrender and acceptance of the premises, whichever occurs last",
+  "itemization_required": true,
+  "forwarding_address_needed": false,
+  "penalty_cite": "C.R.S. § 38-12-103",
+  "penalty_url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
+  "penalty_summary": "A landlord who willfully and wrongfully withholds the deposit may owe treble the amount wrongfully withheld, plus attorney fees and court costs.",
+  "penalty_quote": "treble the amount",
+  "notes": "Deadline is one month, not a fixed day count, so deadline_days is null. The lease may set a longer period but not to exceed sixty days. If any part is kept, the landlord must give a written statement listing the exact reasons for the retention, and failing to do so on time forfeits the right to withhold. Penalty requires willful wrongful retention. Tenant must give at least seven days' notice before suit. Source is the OLLS 2024 compilation of Title 38; 2025 session changes were not checked."
+}

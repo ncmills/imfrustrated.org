@@ -12,6 +12,7 @@ import {
   type Answers, type ExtractPass, type Facts,
 } from "./intake";
 import type { CaseRow, ChatStore } from "./store";
+import { anthropicModel, composeLetter, type ModelCall } from "./compose";
 
 export type Env = Record<string, string | undefined>;
 export interface ApiIn { body: unknown; ip: string; header(name: string): string | null }
@@ -178,7 +179,7 @@ export function gate(req: ApiIn, body: Record<string, unknown>, env: Env): ApiOu
 }
 
 export async function handleCasePost(
-  req: ApiIn, store: ChatStore, env: Env, now = Date.now(), opts: { extract?: ExtractPass } = {},
+  req: ApiIn, store: ChatStore, env: Env, now = Date.now(), opts: { extract?: ExtractPass; model?: ModelCall | null } = {},
 ): Promise<ApiOut> {
   const body = (req.body && typeof req.body === "object" ? req.body : null) as Record<string, unknown> | null;
   if (!body) return err(400, "invalid_json");
@@ -268,7 +269,7 @@ export async function handleCasePost(
     patch.category = raw;
     next = planned({ state: c.state, category: raw }, {}, raw, now);
   } else if (step === "submit") {
-    return submit(store, c, key, test, bypass, now);
+    return submit(store, c, key, test, bypass, now, env, opts);
   } else {
     const r = redact(String(raw).trim());
     redacted = r.redacted;
@@ -322,7 +323,10 @@ async function stop(store: ChatStore, id: string, status: string, reason: string
   return { status: 200, body: { ok: true, status, card: { kind: status, text: STOP_CARDS[status] } } };
 }
 
-async function submit(store: ChatStore, c: CaseRow, key: string, test: boolean, bypass: boolean, now: number): Promise<ApiOut> {
+async function submit(
+  store: ChatStore, c: CaseRow, key: string, test: boolean, bypass: boolean, now: number,
+  env: Env, opts: { model?: ModelCall | null },
+): Promise<ApiOut> {
   // FIRM-A1 (2): a stored, name-like counterparty is required; text typed at the counterparty step is not enough.
   const named = !!c.counterparty && isNameLike(c.counterparty);
   if (!named || !c.turns.some((t) => t.step === "story")) return err(400, "intake_incomplete");
@@ -342,13 +346,27 @@ async function submit(store: ChatStore, c: CaseRow, key: string, test: boolean, 
   } else if (!(await store.rlHit(sha256("imf-chat-global"), "case_day", 86400, LIMITS.globalCasesPerDay))) {
     return limited("day_limit", retryAfterSecs(86400, now));
   }
-  if (!(await store.insertJob({ case_id: c.id, kind: "letter", is_test: test }))) {
-    // F7: a concurrent submit already queued this case's letter (unique index refused a 2nd job).
-    await store.updateCase(c.id, { status: "queued" });
-    log("already_queued", c.id);
-    return { status: 202, body: { ok: true, status: "queued", already: true } };
+  // IFDO-REDESIGN (Nick 12-14): the letter is written right here, no queue and no mini. The case is
+  // stored as a visible pass, then the client's immediate poll shows it. The "queued" reply shape is
+  // kept so the existing client needs no change.
+  const answers = answersFrom(c.turns);
+  const composed = await composeLetter(
+    {
+      state: c.state, category: c.category, facts: factsFrom(c), answers,
+      visitorText: Object.values(answers).join("\n"),
+      lawyer: c.turns.some((t) => t.step === "safety" && (t as { lawyer?: boolean }).lawyer === true),
+      today: new Date(now),
+    },
+    opts.model === undefined ? anthropicModel(env.ANTHROPIC_API_KEY) : opts.model,
+  );
+  if (composed.letter) {
+    await store.updateCase(c.id, {
+      status: "pass", verdict: composed.verdict, letter: composed.letter, cover: composed.cover,
+      sources: composed.sources, held_for_nick: false, letter_version: (c.letter_version ?? 0) + 1,
+    });
+  } else {
+    await store.updateCase(c.id, { status: "out", stop_reason: "no_letter_type", verdict: composed.verdict });
   }
-  await store.updateCase(c.id, { status: "queued" });
-  log("queued", c.id);
+  log(`composed_${composed.kind}${composed.facts_by ? "_" + composed.facts_by : ""}`, c.id);
   return { status: 202, body: { ok: true, status: "queued" } };
 }

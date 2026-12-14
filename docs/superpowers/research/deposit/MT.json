@@ -1,0 +1,16 @@
+{
+ "state": "MT",
+ "status": "OK",
+ "cite": "Mont. Code Ann. § 70-25-202",
+ "official_url": "https://mca.legmt.gov/bills/mca/title_0700/chapter_0250/part_0020/section_0020/0700-0250-0020-0020.html",
+ "deadline_days": 30,
+ "deadline_trigger": "after termination of the tenancy or after surrender",
+ "deadline_quote": "Each landlord, within 30 days subsequent to the termination of a tenancy or within 30 days subsequent to a surrender",
+ "itemization_required": true,
+ "forwarding_address_needed": null,
+ "penalty_cite": "Mont. Code Ann. § 70-25-203",
+ "penalty_url": "https://mca.legmt.gov/bills/mca/title_0700/chapter_0250/part_0020/section_0030/0700-0250-0020-0030.html",
+ "penalty_summary": "A landlord who fails to give the departing tenant the written list of damage and cleaning charges forfeits the right to withhold any part of the deposit for damages or cleaning charges.",
+ "penalty_quote": "Any landlord who fails to provide the departing tenant with a written list of damage and cleaning charges as required by",
+ "notes": "Deadline text is in 70-25-202(1)(a)(i); the written list must include any rent due and any damage and cleaning charges. The page's 70-25-202(1)(a)(ii) addresses mailing the deposit to a new address provided by the tenant, but whether a forwarding address is required was not confirmed. The penalty quote is cut off mid-sentence in the extracted text. Section 70-25-203 as read provides forfeiture only; no double-damages or fee-shifting provision was read. Other Montana sections on wrongful retention were not reviewed, so the penalty summary is incomplete until they are checked. Quotes were taken from the official page via the fetch tool's extracted text, not a raw download; run the word-for-word check against the page."
+}

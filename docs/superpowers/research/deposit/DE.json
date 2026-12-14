@@ -1,0 +1,16 @@
+{
+  "state": "DE",
+  "status": "UNVERIFIED",
+  "cite": "25 Del. C. § 5514",
+  "official_url": "https://delcode.delaware.gov/title25/c055/",
+  "deadline_days": 20,
+  "deadline_trigger": "after the rental agreement expires or terminates",
+  "deadline_quote": null,
+  "itemization_required": true,
+  "forwarding_address_needed": null,
+  "penalty_cite": "25 Del. C. § 5514(g)(1)",
+  "penalty_url": "https://delcode.delaware.gov/title25/c055/",
+  "penalty_summary": "A landlord who fails to return the deposit, or the amount owed under the itemized damages list, within 20 days may owe double the amount wrongfully withheld.",
+  "penalty_quote": null,
+  "notes": "Values come from a summarizing WebFetch of the official chapter page, not verbatim text; no exact quote was obtained, so status stays UNVERIFIED. Per that summary: § 5514(e) return deadline (20 days); § 5514(f) itemized list of damages with estimated repair costs due within 20 days, with payment of any difference; § 5514(h) notices go to the tenant's address in the agreement or a forwarding address the tenant gave in writing at or before termination, and if the tenant gives no address the landlord is relieved of the notice duty and of double-deposit liability; tenant's written claim due within 1 year. Whether the tenant must give a forwarding address is not confirmed, hence null."
+}

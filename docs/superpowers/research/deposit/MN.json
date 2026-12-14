@@ -1,0 +1,16 @@
+{
+ "state": "MN",
+ "status": "OK",
+ "cite": "Minn. Stat. § 504B.178",
+ "official_url": "https://www.revisor.mn.gov/statutes/?id=504B.178",
+ "deadline_days": 21,
+ "deadline_trigger": "after termination of the tenancy (after receipt of the tenant's mailing address or delivery instructions)",
+ "deadline_quote": "within three weeks after termination of the tenancy",
+ "itemization_required": null,
+ "forwarding_address_needed": null,
+ "penalty_cite": "Minn. Stat. § 504B.178, subds. 4 and 7",
+ "penalty_url": "https://www.revisor.mn.gov/statutes/?id=504B.178",
+ "penalty_summary": "A landlord who fails to meet the return requirements owes the portion of the deposit withheld plus interest, and may owe punitive damages up to $500 per deposit for bad-faith retention.",
+ "penalty_quote": "punitive damages not to exceed $500 for each deposit in addition to the damages provided in subdivision 4",
+ "notes": "Return the deposit with interest under subd. 2, or furnish a written statement of the reasons for withholding (subd. 3(a)). Mailing to the address or delivery instructions furnished by the tenant is sufficient (subd. 3(b)). Statute uses 'reasons' rather than 'itemized list', so itemization_required is null. Subd. 7 also presumes bad faith if the landlord fails to comply with subd. 3 or 5 and does not return the deposit within two weeks after an action is filed (per WebFetch gloss, not quoted). Source method: official revisor.mn.gov page read via WebFetch (direct download blocked by session egress proxy)."
+}

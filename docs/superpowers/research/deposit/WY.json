@@ -1,0 +1,16 @@
+{
+ "state": "WY",
+ "status": "OK",
+ "cite": "Wyo. Stat. Ann. § 1-21-1208",
+ "official_url": "https://wyoleg.gov/statutes/compress/title01.pdf",
+ "deadline_days": 30,
+ "deadline_trigger": "after termination of the rental agreement",
+ "deadline_quote": "within thirty (30) days after termination of the rental agreement",
+ "itemization_required": true,
+ "forwarding_address_needed": true,
+ "penalty_cite": "Wyo. Stat. Ann. § 1-21-1208",
+ "penalty_url": "https://wyoleg.gov/statutes/compress/title01.pdf",
+ "penalty_summary": "If the landlord unreasonably fails to comply, the renter may recover the full deposit and court costs.",
+ "penalty_quote": "the renter may recover the full deposit and court costs",
+ "notes": "Cite corrected from the brief's working guess (34-2-103); the residential deposit statute is § 1-21-1208 (Article 12, Residential Rental Property). Itemization and balance are due at the 30-day deadline, or within 15 days after the landlord receives the renter's new mailing address, whichever is later. Renter must notify the owner in writing of a forwarding address within 30 days of termination. Quotes were taken from the official Title 1 PDF via a summarizing fetch tool and should be re-checked character-for-character."
+}

@@ -1,0 +1,16 @@
+{
+ "state": "WV",
+ "status": "OK",
+ "cite": "W. Va. Code § 37-6A-2(a); definition at § 37-6A-1(7)",
+ "official_url": "https://code.wvlegislature.gov/37-6A-2/",
+ "deadline_days": null,
+ "deadline_trigger": "upon termination of the tenancy, within the 'notice period' defined in § 37-6A-1(7)",
+ "deadline_quote": "Upon termination of the tenancy and within the applicable notice period, any security deposit held by the landlord,",
+ "itemization_required": true,
+ "forwarding_address_needed": true,
+ "penalty_cite": "W. Va. Code § 37-6A-5(a)",
+ "penalty_url": "https://code.wvlegislature.gov/37-6A-5/",
+ "penalty_summary": "If the landlord's noncompliance is willful or not in good faith, the tenant may recover the unreturned deposit plus damages of one and a half times the amount wrongfully withheld.",
+ "penalty_quote": "equal to one and a half times the amount wrongfully withheld",
+ "notes": "No single day count. § 37-6A-1(7) defines 'notice period' as (A) within 60 days of the termination of the tenancy, or (B) within 45 days of the occupation of the premises by a subsequent tenant, whichever time period is shorter. Under § 37-6A-2(c) the landlord gets 15 more days to itemize damages exceeding the deposit when third-party repair costs apply and written notice is given within the notice period. Itemization requirement is in § 37-6A-2(a) ('together with a written itemization of any such damages'). Forwarding address: § 37-6A-2(g) allows delivery to the last known or provided forwarding address and requires the tenant to supply an accurate address. Quotes were obtained through a summarizing fetch tool and should be re-checked character-for-character against the page before publishing."
+}

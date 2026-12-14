@@ -1,0 +1,16 @@
+{
+ "state": "MA",
+ "status": "OK",
+ "cite": "M.G.L. c. 186, § 15B",
+ "official_url": "https://malegislature.gov/Laws/GeneralLaws/Chapter186/Section15B",
+ "deadline_days": 30,
+ "deadline_trigger": "after termination of occupancy under a tenancy-at-will (rest of paragraph (4) not captured; check written-lease trigger)",
+ "deadline_quote": "The lessor shall, within thirty days after the termination of occupancy under a tenancy-at-will",
+ "itemization_required": true,
+ "forwarding_address_needed": null,
+ "penalty_cite": "M.G.L. c. 186, § 15B(7)",
+ "penalty_url": "https://malegislature.gov/Laws/GeneralLaws/Chapter186/Section15B",
+ "penalty_summary": "A landlord who fails to comply with the return or interest requirements owes three times the amount of the security deposit, plus 5% interest, court costs and attorney's fees.",
+ "penalty_quote": "the tenant shall be awarded damages in an amount equal to three times the amount of such security deposit",
+ "notes": "Itemized list required within the same thirty days (para (4)(iii)): 'the lessor shall provide to the tenant within such thirty days an itemized list of damages'. The paragraph (4) sentence was truncated in the WebFetch rendering; the trigger for written leases should be checked against the full sentence on the official page before relying on it. Interest of 5% per year on deposits held one year or more under para (3)(b). Paragraph (2)(a) says a tenant 'should' provide a forwarding address at termination; 'should' is not a mandate, so forwarding_address_needed is null. Source method: official malegislature.gov page read via WebFetch (direct download blocked by session egress proxy); the quotes are exact fragments from that rendering."
+}

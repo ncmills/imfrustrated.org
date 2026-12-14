@@ -1,0 +1,16 @@
+{
+ "state": "NE",
+ "status": "OK",
+ "cite": "Neb. Rev. Stat. § 76-1416",
+ "official_url": "https://nebraskalegislature.gov/laws/statutes.php?statute=76-1416",
+ "deadline_days": 14,
+ "deadline_trigger": "after the date of termination of the tenancy",
+ "deadline_quote": "shall be delivered or mailed to the tenant within fourteen days after the date of termination of the tenancy.",
+ "itemization_required": true,
+ "forwarding_address_needed": false,
+ "penalty_cite": "Neb. Rev. Stat. § 76-1416(3)",
+ "penalty_url": "https://nebraskalegislature.gov/laws/statutes.php?statute=76-1416",
+ "penalty_summary": "If the landlord's failure to return the deposit is willful and not in good faith, the tenant may recover one month's periodic rent or twice the deposit, whichever is less, plus court costs and attorney's fees.",
+ "penalty_quote": "the tenant may recover an amount equal to one month's periodic rent or two times the amount of the security deposit",
+ "notes": "Deadline is 14 days, the shortest of the six states here. If the tenant gives no forwarding address or mailing instructions, the landlord mails the balance and itemization to the tenant's last-known mailing address. Itemization is required for any deposit not returned. Unclaimed balances after one year, or undeliverable checks, are reported and paid to the State Treasurer. Quotes were taken from the official page via the fetch tool's extracted text, not a raw download; run the word-for-word check against the page."
+}

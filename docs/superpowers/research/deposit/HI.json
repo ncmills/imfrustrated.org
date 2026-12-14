@@ -1,0 +1,16 @@
+{
+  "state": "HI",
+  "status": "UNVERIFIED",
+  "cite": "Haw. Rev. Stat. § 521-44",
+  "official_url": "https://data.capitol.hawaii.gov/hrscurrent/Vol12_Ch0501-0588/HRS0521/HRS_0521-0044.htm",
+  "deadline_days": 14,
+  "deadline_trigger": "after termination of the rental agreement",
+  "deadline_quote": null,
+  "itemization_required": true,
+  "forwarding_address_needed": null,
+  "penalty_cite": "Haw. Rev. Stat. § 521-44",
+  "penalty_url": "https://data.capitol.hawaii.gov/hrscurrent/Vol12_Ch0501-0588/HRS0521/HRS_0521-0044.htm",
+  "penalty_summary": "A landlord who willfully wrongfully retains the deposit may owe up to three times the wrongfully retained amount.",
+  "penalty_quote": null,
+  "notes": "The WebFetch tool would not return verbatim section text, only summaries, so status stays UNVERIFIED and no quote is filled. Per the summary: deposit minus lawful deductions due within 14 days after termination, with a written itemized justification for amounts kept; missing the deadline forfeits the right to keep the deposit; suits must be filed within one year. One summary said the trigger is termination of the rental agreement; another said termination and delivery of possession, so the trigger needs checking against the official text. Whether a forwarding address is required is not confirmed."
+}

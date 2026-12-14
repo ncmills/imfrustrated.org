@@ -1,0 +1,16 @@
+{
+ "state": "ND",
+ "status": "UNVERIFIED",
+ "cite": "N.D. Cent. Code § 47-16-07.1",
+ "official_url": "https://ndlegis.gov/api/cencode/t47c16.pdf",
+ "deadline_days": 30,
+ "deadline_trigger": "after termination of the lease and delivery of possession by the lessee",
+ "deadline_quote": "within thirty days after termination of the lease and delivery of possession by the lessee",
+ "itemization_required": true,
+ "forwarding_address_needed": null,
+ "penalty_cite": "N.D. Cent. Code § 47-16-07.1",
+ "penalty_url": "https://ndlegis.gov/api/cencode/t47c16.pdf",
+ "penalty_summary": "A landlord who withholds deposit money without reasonable justification is liable for treble damages.",
+ "penalty_quote": "A lessor is liable for treble damages for any security deposit money withheld without reasonable justification.",
+ "notes": "Quotes were returned by a summarizing fetch of the official ndlegis.gov code PDF with a verbatim claim, but were not checked character-for-character, so status stays UNVERIFIED until the program confirms them. The statute requires delivery of the itemization and balance to 'the last address furnished lessor', but it does not say who must furnish the address, so forwarding_address_needed is null."
+}

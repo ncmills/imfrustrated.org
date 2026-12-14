@@ -1,0 +1,16 @@
+{
+  "state": "KS",
+  "status": "OK",
+  "cite": "K.S.A. 58-2550",
+  "official_url": "https://www.ksrevisor.gov/statutes/chapters/ch58/058_025_0050.html",
+  "deadline_days": 30,
+  "deadline_trigger": "after termination of the tenancy, delivery of possession, and the tenant's demand",
+  "deadline_quote": "shall return the balance of the security deposit to the tenant within 14 days after the determination, but in no event to exceed 30 days after termination of the tenancy",
+  "itemization_required": true,
+  "forwarding_address_needed": false,
+  "penalty_cite": "K.S.A. 58-2550(c)",
+  "penalty_url": "https://www.ksrevisor.gov/statutes/chapters/ch58/058_025_0050.html",
+  "penalty_summary": "If the landlord fails to return the balance as required, the tenant may recover the deposit due plus damages equal to 1 1/2 times the amount wrongfully withheld.",
+  "penalty_quote": "damages in an amount equal to 1½ the amount wrongfully withheld",
+  "notes": "Subsection (b): the landlord keeps deductions for unpaid rent and tenant damage, itemized in a written notice; the balance is due within 14 days after the determination, capped at 30 days after tenancy ends, possession is delivered, and the tenant demands the money. If the tenant does not demand the balance within 30 days, the landlord mails it to the tenant's last known address. The statute uses 'last known address' rather than 'forwarding address'. Quotes were read from a summary of the official page with a 125-character limit; the deadline quote joins two fragments, so re-check exact wording before relying on the program match."
+}

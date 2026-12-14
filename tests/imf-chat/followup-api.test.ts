@@ -19,13 +19,12 @@ async function setup(patch: Record<string, unknown> = {}, env: Env = ENV) {
   return { store, ask, row: () => store.cases.get(id)! };
 }
 
-test("positive control: a plain question appends {q, a:null} and queues one followup job", async () => {
+test("IFDO-REDESIGN: a plain question is kept and closed at once (no worker), no job", async () => {
   const s = await setup();
   const r = await s.ask("How do I send this letter?");
   assert.equal(r.status, 202);
-  assert.deepEqual(s.row().followups, [{ q: "How do I send this letter?", a: null }]);
-  assert.equal(s.store.jobs.length, 1);
-  assert.equal(s.store.jobs[0].kind, "followup");
+  assert.deepEqual(s.row().followups, [{ q: "How do I send this letter?", a: null, review: "close" }]);
+  assert.equal(s.store.jobs.length, 0);
 });
 
 for (const q of [
@@ -49,7 +48,7 @@ test("tier B term queues and shows the resources line", async () => {
   const r = await s.ask("The landlord says I'm in danger of eviction, what next?");
   assert.equal(r.status, 202);
   assert.equal(r.body.resources, RESOURCES_LINE);
-  assert.equal(s.store.jobs.length, 1);
+  assert.equal(s.store.jobs.length, 0);
 });
 
 test("limit: FOLLOWUPS_PER_CASE (2) per case, one unanswered at a time", async () => {
@@ -58,16 +57,14 @@ test("limit: FOLLOWUPS_PER_CASE (2) per case, one unanswered at a time", async (
   const r1 = await s.ask("q1 about the letter");
   assert.equal(r1.status, 202);
   assert.equal(r1.body.remaining, 1);
-  assert.equal((await s.ask("q2 about the letter")).status, 409);
-  s.row().followups.at(-1)!.a = "answer";
+  // a closed question is not pending, so the second may be asked at once
   const r2 = await s.ask("q2 about the letter");
   assert.equal(r2.status, 202);
   assert.equal(r2.body.remaining, 0);
-  s.row().followups.at(-1)!.a = "answer";
   const r = await s.ask("q3 about the letter");
   assert.equal(r.status, 429);
   assert.equal(r.body.error, "followup_limit");
-  assert.equal(s.store.jobs.length, 2);
+  assert.equal(s.store.jobs.length, 0);
 });
 
 test("kill switch, beta gate, missing salt, no visible letter, held letter, redaction", async () => {

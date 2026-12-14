@@ -63,9 +63,10 @@ function common(r: Awaited<ReturnType<typeof runCase>>, knownFromStory: string[]
   const conf = r.asked.filter((n) => n.step === "confirm");
   assert.equal(conf.length, 1);
   assert.doesNotMatch(conf[0].prompt, /\bUSD\b|\b[A-Z]{2}\b(?!\d)|_|case-\d/);
-  // it reaches submit and queues one letter
+  // it reaches submit and the letter is written there (IFDO-REDESIGN): no job, a visible result
   assert.equal(r.submit.status, 202, JSON.stringify(r.submit.body));
-  assert.equal(r.jobs.length, 1);
+  assert.equal(r.jobs.length, 0);
+  assert.ok(["pass", "out"].includes(r.row.status), r.row.status);
   // every visitor text turn stores the question it answered
   for (const t of r.row.turns.filter((t) => t.text)) assert.ok(typeof t.q === "string" && (t.q as string).length > 0, t.step);
 }

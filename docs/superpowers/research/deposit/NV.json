@@ -1,0 +1,16 @@
+{
+ "state": "NV",
+ "status": "OK",
+ "cite": "Nev. Rev. Stat. § 118A.242",
+ "official_url": "https://www.leg.state.nv.us/nrs/nrs-118a.html",
+ "deadline_days": 30,
+ "deadline_trigger": "upon termination of the tenancy by either party for any reason",
+ "deadline_quote": "return any remaining portion of the security deposit to the tenant no later than 30 days after the termination of the tenancy",
+ "itemization_required": true,
+ "forwarding_address_needed": false,
+ "penalty_cite": "Nev. Rev. Stat. § 118A.242(6)-(7)",
+ "penalty_url": "https://www.leg.state.nv.us/nrs/nrs-118a.html",
+ "penalty_summary": "A landlord who fails to return the remaining deposit within 30 days is liable for the entire deposit plus an additional sum the court fixes, up to the amount of the deposit.",
+ "penalty_quote": "If the landlord fails or refuses to return the remainder of a security deposit within 30 days after the end of a tenancy,",
+ "notes": "Subsection 4 requires an itemized, written accounting of the disposition of the deposit, and the landlord may claim only amounts reasonably necessary for unpaid rent, tenant-caused damage beyond normal wear, and reasonable cleaning costs. The refund may be handed over where rent is paid or mailed to the tenant's present address or last known address; the statute does not use the term 'forwarding address'. Subsection 7 lists the court's factors for the additional sum: good faith, course of conduct, and degree of harm. The page is about 138,000 characters and only the first 100,000 were read, so subsections 6 and 7 were read through the fetch tool's summary. The penalty quote is from that summary and should be checked against the page, since the trigger wording there ('end of a tenancy') differs from the deadline wording ('termination of the tenancy')."
+}

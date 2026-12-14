@@ -1,0 +1,16 @@
+{
+ "state": "NM",
+ "status": "UNVERIFIED",
+ "cite": "NMSA 1978 § 47-8-18 (section number from search results only)",
+ "official_url": null,
+ "deadline_days": null,
+ "deadline_trigger": null,
+ "deadline_quote": null,
+ "itemization_required": null,
+ "forwarding_address_needed": null,
+ "penalty_cite": null,
+ "penalty_url": null,
+ "penalty_summary": null,
+ "penalty_quote": null,
+ "notes": "No official NM statute page was reachable. Search returned only Justia, Legalfix, Nolo, and nmlegis.gov bill texts (HB 331, 2017; HB 851, 2001), which are not the current code. The official code host (nmonesource.com) was not returned by search and was not fetchable. Fields left empty rather than filled from memory. Needs an official NMSA 47-8-18 URL and manual check."
+}

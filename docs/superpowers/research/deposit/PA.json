@@ -1,0 +1,16 @@
+{
+  "state": "PA",
+  "status": "OK",
+  "cite": "68 P.S. § 250.512",
+  "official_url": "https://www.legis.state.pa.us/wu01/li/li/us/pdf/1951/0/0020..pdf",
+  "deadline_days": 30,
+  "deadline_trigger": "within thirty days of termination of a lease or upon surrender and acceptance of the leasehold premises",
+  "deadline_quote": "within thirty days of termination of a lease or upon surrender and acceptance of the leasehold premises",
+  "itemization_required": true,
+  "forwarding_address_needed": true,
+  "penalty_cite": "68 P.S. § 250.512(c)",
+  "penalty_url": "https://www.legis.state.pa.us/wu01/li/li/us/pdf/1951/0/0020..pdf",
+  "penalty_summary": "A landlord who fails to return or account for the escrow deposit as required may owe double the amount withheld.",
+  "penalty_quote": "the landlord shall be liable in assumpsit to double the amount by which the sum deposited in escrow",
+  "notes": "Section 512 of the 1951 Landlord and Tenant Act is titled 'Recovery of Improperly Held Escrow Funds' and is the Pennsylvania security-deposit provision. Itemized written list of damages required (subsection (a)). Subsection (e) makes the tenant's failure to give a new address in writing at termination a condition on the landlord's liability, so forwarding_address_needed is set true; confirm against the exact text. Subsection (b) forfeits the landlord's right to withhold. The PDF is the Act as compiled by the legislature; its amendment currency is not confirmed. Quotes come from a fetch summary of the PDF, so the program's exact-match check is the final verification."
+}

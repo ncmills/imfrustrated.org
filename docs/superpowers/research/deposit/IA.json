@@ -1,0 +1,16 @@
+{
+  "state": "IA",
+  "status": "OK",
+  "cite": "Iowa Code § 562A.12",
+  "official_url": "https://www.legis.iowa.gov/docs/code/2026/562A.12.pdf",
+  "deadline_days": 30,
+  "deadline_trigger": "termination of the tenancy and receipt of the tenant's mailing address",
+  "deadline_quote": "within thirty days from the date of termination of the tenancy and receipt of the tenant's mailing address",
+  "itemization_required": true,
+  "forwarding_address_needed": true,
+  "penalty_cite": "Iowa Code § 562A.12(7)",
+  "penalty_url": "https://www.legis.iowa.gov/docs/code/2026/562A.12.pdf",
+  "penalty_summary": "A landlord who withholds a deposit in bad faith can owe punitive damages up to twice the monthly rent, plus actual damages.",
+  "penalty_quote": "punitive damages not to exceed twice the monthly rental payment",
+  "notes": "Subsection 3(a): landlord must furnish a written statement showing the specific reason for withholding ('shall specify the nature of the damages' for unit repairs). Subsection 4: a landlord who misses the 30-day statement forfeits the right to withhold any portion of the deposit. Subsection 4: if the tenant gives no mailing address or instructions within one year after termination, the deposit reverts to the landlord. Penalty is measured against twice the monthly rent, not twice the deposit. Quotes were read from a summary of the official PDF, which limited quotes to 125 characters; re-check exact wording before relying on the program match."
+}

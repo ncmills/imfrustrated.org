@@ -1,0 +1,16 @@
+{
+ "state": "NY",
+ "status": "UNVERIFIED",
+ "cite": "N.Y. Gen. Oblig. Law § 7-108(1)(e)",
+ "official_url": "https://www.nysenate.gov/legislation/laws/GOB/7-108",
+ "deadline_days": 14,
+ "deadline_trigger": "after the tenant vacates",
+ "deadline_quote": null,
+ "itemization_required": true,
+ "forwarding_address_needed": false,
+ "penalty_cite": "N.Y. Gen. Oblig. Law § 7-108(1)(e), (1)(g)",
+ "penalty_url": "https://www.nysenate.gov/legislation/laws/GOB/7-108",
+ "penalty_summary": "A landlord who fails to return the deposit or itemized statement within the deadline forfeits the right to keep any part of it, and a willful violation can bring punitive damages of up to twice the deposit.",
+ "penalty_quote": null,
+ "notes": "Official nysenate.gov page was fetched through a summarizing tool, which does not give character-exact text, so no exact quote is recorded. The 14-day deadline and forfeiture rule were reported from that page, and the 'twice the amount of the deposit' punitive-damages language was reported from subdivision (1)(g). The two fetches disagreed on the subdivision label (1-a vs 1), so the cite needs a manual check. Forwarding-address value (false) is based on the page not mentioning one; treat as unverified."
+}

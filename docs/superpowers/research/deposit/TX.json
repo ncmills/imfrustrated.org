@@ -1,0 +1,16 @@
+{
+  "state": "TX",
+  "status": "UNVERIFIED",
+  "cite": "Tex. Prop. Code § 92.103",
+  "official_url": "https://statutes.capitol.texas.gov/docviewer/?docName=PR.92.htm",
+  "deadline_days": null,
+  "deadline_trigger": null,
+  "deadline_quote": null,
+  "itemization_required": null,
+  "forwarding_address_needed": null,
+  "penalty_cite": "Tex. Prop. Code § 92.109",
+  "penalty_url": "https://statutes.capitol.texas.gov/docviewer/?docName=PR.92.htm",
+  "penalty_summary": null,
+  "penalty_quote": null,
+  "notes": "Section numbers (92.103 refund, 92.109 penalty) located via search results only. The official Texas statutes URL was surfaced by search, but when fetched the page returned only a title and metadata, with no statute text, so no deadline or penalty text could be read from the official source. Fields left null rather than filled from memory. Needs the statute text from the official viewer or the Texas Constitution and Statutes Property Code Chapter 92 page before use."
+}

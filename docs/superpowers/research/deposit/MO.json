@@ -1,0 +1,16 @@
+{
+ "state": "MO",
+ "status": "OK",
+ "cite": "Mo. Rev. Stat. § 535.300",
+ "official_url": "https://revisor.mo.gov/main/OneSection.aspx?section=535.300",
+ "deadline_days": 30,
+ "deadline_trigger": "after the date of termination of the tenancy",
+ "deadline_quote": "Within thirty days after the date of termination of the tenancy, the landlord shall:",
+ "itemization_required": true,
+ "forwarding_address_needed": null,
+ "penalty_cite": "Mo. Rev. Stat. § 535.300",
+ "penalty_url": "https://revisor.mo.gov/main/OneSection.aspx?section=535.300",
+ "penalty_summary": "A landlord who wrongfully withholds all or part of the deposit owes the tenant twice the amount wrongfully withheld.",
+ "penalty_quote": "the tenant shall recover as damages twice the amount wrongfully withheld",
+ "notes": "Landlord must either return the deposit or give a written itemized list of withheld damages with the remaining balance; mailing to last known address suffices. Landlord may not hold more than two months' rent as deposit. Carpet cleaning deduction requires a receipt within 30 days of tenancy end. Statute does not use the phrase 'bad faith'. Doubling penalty does not apply to commercial tenants (per annotation). Forwarding-address requirement not confirmed in the text read. Quotes were taken from the official page via the fetch tool's extracted text, not a raw download; the word-for-word check should be run against the page."
+}

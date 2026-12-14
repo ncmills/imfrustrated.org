@@ -1,0 +1,16 @@
+{
+ "state": "WI",
+ "status": "OK",
+ "cite": "Wis. Stat. § 704.28(4)",
+ "official_url": "https://docs.legis.wisconsin.gov/statutes/statutes/704/28",
+ "deadline_days": 21,
+ "deadline_trigger": "within 21 days after the termination date of the rental agreement (if tenant vacates on that date), or other triggers in § 704.28(4)(b)-(c) if the tenant vacates or is evicted early or late",
+ "deadline_quote": "A landlord shall deliver or mail to a tenant the full amount of any security deposit paid by the tenant,",
+ "itemization_required": null,
+ "forwarding_address_needed": null,
+ "penalty_cite": null,
+ "penalty_url": null,
+ "penalty_summary": "Not verified from official statute text; the statute page does not contain a penalty provision.",
+ "penalty_quote": null,
+ "notes": "The deadline sentence continues: 'less any amounts that may be withheld under subs. (1) and (2), within 21 days after any of the following:'. Triggers: (a) tenant vacates on the termination date, the termination date; (b) early vacate or eviction, the termination date or the date a new tenant's tenancy begins if the landlord re-rents first; (c) vacate or eviction after termination, the date the landlord learns the tenant left or was removed under s. 799.45(2). Itemized withholding statement is NOT required by § 704.28 per the page annotation; the annotation points to Wis. Admin. Code ATCP 134.06(4), which was not verified here. Penalty for noncompliance not located on the statute page (annotation refers to Wis. Stat. § 100.26(3)); needs separate check. Quotes were obtained through a summarizing fetch tool and should be re-checked character-for-character."
+}

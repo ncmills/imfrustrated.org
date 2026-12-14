@@ -1,0 +1,16 @@
+{
+  "state": "WA",
+  "status": "UNVERIFIED",
+  "cite": "RCW 59.18.280",
+  "official_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.280",
+  "deadline_days": 30,
+  "deadline_trigger": "after the rental agreement ends and the tenant moves out (or within 30 days after learning of an abandonment)",
+  "deadline_quote": null,
+  "itemization_required": true,
+  "forwarding_address_needed": false,
+  "penalty_cite": "RCW 59.18.280",
+  "penalty_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.280",
+  "penalty_summary": "A landlord who misses the 30-day deadline owes the full deposit and generally loses the right to raise claims or defenses, and a court may award up to twice the deposit for intentional refusal.",
+  "penalty_quote": null,
+  "notes": "Fields come from an official-page fetch summary (app.leg.wa.gov), not verbatim text, so both quotes are null. The summary says delivery to the tenant's last known address is required, with documentation for damage charges and prohibited deductions for ordinary wear. Forwarding-address value (false) is from the summary's statement that the page has no such requirement, and is unverified. Prevailing party may recover costs and attorney fees."
+}

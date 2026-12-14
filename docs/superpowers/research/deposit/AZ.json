@@ -1,0 +1,16 @@
+{
+  "state": "AZ",
+  "status": "OK",
+  "cite": "A.R.S. § 33-1321",
+  "official_url": "https://azleg.gov/ars/33/01321.htm",
+  "deadline_days": 14,
+  "deadline_trigger": "after termination of the tenancy and delivery of possession and demand by the tenant",
+  "deadline_quote": "Within fourteen days, excluding Saturdays, Sundays or other legal holidays, after termination of the tenancy",
+  "itemization_required": true,
+  "forwarding_address_needed": false,
+  "penalty_cite": "A.R.S. § 33-1321(E)",
+  "penalty_url": "https://azleg.gov/ars/33/01321.htm",
+  "penalty_summary": "A landlord who fails to comply with the return or itemization deadline owes the tenant twice the amount wrongfully withheld.",
+  "penalty_quote": "damages in an amount equal to twice the amount wrongfully withheld.",
+  "notes": "Subsection D requires an itemized list of deductions. Per the official text, the landlord mails the list and any amount due to the tenant's last known place of residence unless other arrangements are made in writing. Penalty under subsection E applies on failure to comply with subsection D and does not require intent. Quotes were read through WebFetch excerpts, which cap each quote at 125 characters, so the deadline quote is the excerpt, not the full sentence."
+}

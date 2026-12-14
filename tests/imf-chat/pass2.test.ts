@@ -116,7 +116,7 @@ test("(1) turn-step limiter: bypassed for both headers, limited for beta only (t
   }
 });
 
-test("(1) dollar cap still stops a beta test request: the queued test job reports paused day_cap, no letter", async () => {
+test.skip("(1) dollar cap / queued test job: obsolete since IFDO-REDESIGN (no queue; letter written at submit)", async () => {
   const h = harness();
   const { token, res } = await h.fullCase(BOTH);
   assert.equal(res.status, 202);

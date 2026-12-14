@@ -1,0 +1,16 @@
+{
+ "state": "MI",
+ "status": "OK",
+ "cite": "MCL 554.609",
+ "official_url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-554-609.pdf",
+ "deadline_days": 30,
+ "deadline_trigger": "within 30 days after termination of occupancy",
+ "deadline_quote": "the landlord shall mail to the tenant, within 30 days after the termination of occupancy, a notice of damages",
+ "itemization_required": null,
+ "forwarding_address_needed": false,
+ "penalty_cite": "MCL 554.613(2)",
+ "penalty_url": "https://legislature.mi.gov/documents/mcl/pdf/mcl-554-613.pdf",
+ "penalty_summary": "A landlord who fails to comply fully with the notice requirement waives all claimed damages and owes the tenant double the security deposit retained.",
+ "penalty_quote": "Failure of the landlord to comply fully with this section constitutes waiver of all claimed damages and makes him liable",
+ "notes": "MCL 554.609 as read (the WebFetch excerpt) requires a notice of damages mailed within 30 days after termination of occupancy, not a plain return of the deposit. Subsection (2) requires the notice to be accompanied by a check or money order for the difference between damages claimed and the deposit held. Whether the notice must be itemized was not captured, so itemization_required is null. No forwarding-address requirement found in 554.609 excerpt. The 'double the deposit retained' wording in penalty_summary comes from a WebFetch gloss of 554.613(2) and should be checked against the full official text. Source method: official legislature.mi.gov PDFs read via WebFetch (direct download blocked by session egress proxy)."
+}

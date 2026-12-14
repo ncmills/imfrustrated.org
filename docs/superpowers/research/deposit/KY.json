@@ -1,0 +1,16 @@
+{
+  "state": "KY",
+  "status": "UNVERIFIED",
+  "cite": "KRS 383.580",
+  "official_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=35733",
+  "deadline_days": null,
+  "deadline_trigger": null,
+  "deadline_quote": null,
+  "itemization_required": null,
+  "forwarding_address_needed": null,
+  "penalty_cite": null,
+  "penalty_url": null,
+  "penalty_summary": null,
+  "penalty_quote": null,
+  "notes": "The official KRS 383.580 page was reached, but a reading of it did not produce a clear return deadline. Subsection (7) requires the landlord to send notice of the refund amount to the tenant's last known or reasonably determinable address, and the landlord may keep the deposit if no response comes within 60 days of that notice. Subsection (6) has a 30-day period for applying a deposit to unpaid rent. Subsection (2) requires an itemized list of existing damage before a deposit is taken. Because no verbatim quote was obtained and the 60-day rule is a response window, not a plain return deadline, no deadline or penalty is filled in. Needs a manual read of the full section, including the penalty provision, before the card is finalized."
+}

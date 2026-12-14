@@ -1,0 +1,16 @@
+{
+  "state": "AL",
+  "status": "UNVERIFIED",
+  "cite": "Ala. Code § 35-9A-201",
+  "official_url": "http://alisondb.legislature.state.al.us/alison/CodeOfAlabama/1975/35-9A-201.htm",
+  "deadline_days": null,
+  "deadline_trigger": null,
+  "deadline_quote": null,
+  "itemization_required": null,
+  "forwarding_address_needed": null,
+  "penalty_cite": null,
+  "penalty_url": null,
+  "penalty_summary": null,
+  "penalty_quote": null,
+  "notes": "Section number and official alisondb URL found via search. The fetch was refused with a robots.txt unreachable error on both attempts, so the text was not read. Re-run when the official page is reachable. Secondary sites were not used as a source."
+}
