@@ -17,6 +17,18 @@ export type DepositCard = {
 };
 
 export const DEPOSIT_CARDS: Record<string, DepositCard> = {
+  "AK": {
+    "state": "AK",
+    "status": "OK",
+    "cite": "AS 34.03.070",
+    "official_url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=34.03.070&secEnd=34.03.070",
+    "deadline_days": null,
+    "penalty_cite": "AS 34.03.070",
+    "penalty_url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=34.03.070&secEnd=34.03.070",
+    "verified_at": "2026-12-14",
+    "deadline_quote": "If the landlord or tenant gives notice that complies with AS 34.03.290, the landlord shall mail the written notice and refund required by (b) of this section within 14 days after the tenancy is terminated and possession is delivered by the tenant, except the landlord shall have 30 days after the tenancy is terminated to mail the refund if costs are deducted for damages that the landlord has suffered because of the tenant's noncompliance with AS 34.03.120. If the tenant does not give notice that complies with AS 34.03.290, the landlord shall mail the written notice and refund required by (b) of this section within 30 days after the tenancy is terminated, possession is delivered by the tenant, or the landlord becomes aware that the dwelling unit is abandoned.",
+    "penalty_quote": "If the landlord wilfully fails to comply with (b) of this section, the tenant may recover an amount not to exceed twice the actual amount withheld."
+  },
   "AZ": {
     "state": "AZ",
     "status": "OK",
@@ -41,6 +53,30 @@ export const DEPOSIT_CARDS: Record<string, DepositCard> = {
     "deadline_quote": "(1) A landlord shall, within one month after the termination of a lease or surrender and acceptance of the premises, whichever occurs last, return to the tenant the full security deposit deposited with the landlord by the tenant, unless the lease agreement specifies a longer period of time, but not to exceed sixty days.",
     "penalty_quote": "The willful retention of a security deposit in violation of this section shall render a landlord liable for treble the amount of that portion of the security deposit wrongfully withheld from the tenant, together with reasonable attorney fees and court costs; except that the tenant has the obligation to give notice to the landlord of his intention to file legal proceedings a minimum of seven days prior to filing said action."
   },
+  "CT": {
+    "state": "CT",
+    "status": "OK",
+    "cite": "Conn. Gen. Stat. § 47a-21",
+    "official_url": "https://cga.ct.gov/current/PUB/chap_831.htm",
+    "deadline_days": null,
+    "penalty_cite": "Conn. Gen. Stat. § 47a-21",
+    "penalty_url": "https://cga.ct.gov/current/PUB/chap_831.htm",
+    "verified_at": "2026-12-14",
+    "deadline_quote": "Upon termination of a tenancy, any tenant may notify the landlord in writing of such tenant's forwarding address. Not later than twenty-one days after termination of a tenancy or fifteen days after receiving written notification of such tenant's forwarding address, whichever is later, each landlord other than a rent receiver shall deliver to the tenant or former tenant at such forwarding address either (A) the full amount of the security deposit paid by such tenant plus accrued interest, or (B) the balance of such security deposit and accrued interest after deduction for any damages suffered by such landlord by reason of such tenant's failure to comply with such tenant's obligations, together with a written statement itemizing the nature and amount of such damages.",
+    "penalty_quote": "Any landlord who violates any provision of this subsection shall be liable for twice the amount of any security deposit paid by such tenant, except that, if the only violation is the failure to deliver the accrued interest, such landlord shall be liable for ten dollars or twice the amount of the accrued interest, whichever is greater."
+  },
+  "DE": {
+    "state": "DE",
+    "status": "OK",
+    "cite": "25 Del. C. § 5514",
+    "official_url": "https://delcode.delaware.gov/title25/c055/",
+    "deadline_days": null,
+    "penalty_cite": "25 Del. C. § 5514",
+    "penalty_url": "https://delcode.delaware.gov/title25/c055/",
+    "verified_at": "2026-12-14",
+    "deadline_quote": "If the landlord is not entitled to all or any portion of the security deposit, the landlord shall remit the security deposit within 20 days of the expiration or termination of the rental agreement. ... Within 20 days after the termination or expiration of any rental agreement, the landlord shall provide the tenant with an itemized list of damages to the premises and the estimated costs of repair for each and shall tender payment for the difference between the security deposit and such costs of repair of damage to the premises.",
+    "penalty_quote": "Failure to remit the security deposit or the difference between the security deposit and the amount set forth in the list of damages within 20 days from the expiration or termination of the rental agreement shall entitle the tenant to double the amount wrongfully withheld."
+  },
   "FL": {
     "state": "FL",
     "status": "OK",
@@ -52,6 +88,18 @@ export const DEPOSIT_CARDS: Record<string, DepositCard> = {
     "verified_at": "2026-12-14",
     "deadline_quote": "Upon the vacating of the premises for termination of the lease, if the landlord does not intend to impose a claim on the security deposit, the landlord shall have 15 days to return the security deposit together with interest if otherwise required, or the landlord shall have 30 days to give the tenant written notice by certified mail to the tenant's last known mailing address of his or her intention to impose a claim on the deposit and the reason for imposing the claim.",
     "penalty_quote": "If the landlord fails to give the required notice within the 30-day period, he or she forfeits the right to impose a claim upon the security deposit and may not seek a setoff against the deposit but may file an action for damages after return of the deposit."
+  },
+  "HI": {
+    "state": "HI",
+    "status": "OK",
+    "cite": "Haw. Rev. Stat. § 521-44",
+    "official_url": "https://data.capitol.hawaii.gov/hrscurrent/Vol12_Ch0501-0588/HRS0521/HRS_0521-0044.htm",
+    "deadline_days": null,
+    "penalty_cite": null,
+    "penalty_url": null,
+    "verified_at": "2026-12-14",
+    "deadline_quote": "The security deposit, or the portion of the security deposit remaining after the landlord has claimed and retained amounts authorized under this section, if any, shall be returned to the tenant not later than fourteen days after the termination of the rental agreement. If the landlord does not furnish the tenant with the written notice and other information required by this subsection, within fourteen days after the termination of the rental agreement, the landlord shall not be entitled to retain the security deposit or any part of it, and the landlord shall return the entire amount of the security deposit to the tenant.",
+    "penalty_quote": null
   },
   "IA": {
     "state": "IA",
@@ -76,6 +124,30 @@ export const DEPOSIT_CARDS: Record<string, DepositCard> = {
     "verified_at": "2026-12-14",
     "deadline_quote": "(2) Refunds shall be made within twenty-one (21) days if no time is fixed by agreement and, in any event, within thirty (30) days after surrender of the premises by the tenant.",
     "penalty_quote": null
+  },
+  "IL": {
+    "state": "IL",
+    "status": "OK",
+    "cite": "765 ILCS 710/1",
+    "official_url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/076507100K1.htm",
+    "deadline_days": null,
+    "penalty_cite": "765 ILCS 710/1",
+    "penalty_url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/076507100K1.htm",
+    "verified_at": "2026-12-14",
+    "deadline_quote": "Except as provided in subsection (b), a lessor of residential real property who has received a security deposit from a lessee to secure the payment of rent or to compensate for damage to the leased premises may not withhold any part of that deposit as reimbursement for property damage unless the lessor has, within 30 days of the date that the lessee vacated the leased premises or within 30 days of the date the lessee's right of possession ends, whichever is later, furnished to the lessee, by personal delivery, by postmarked mail directed to his or her last known address, or by electronic mail to a verified electronic mail address provided by the lessee, an itemized statement of the damage allegedly caused to the leased premises and the estimated or actual cost for repairing or replacing each item on that statement, attaching the paid receipts, or copies thereof, for the repair or replacement. ... If no such statement and receipts, or copies thereof, are furnished to the lessee as required by this Section, the lessor shall return the security deposit in full within 45 days of the date that the lessee vacated the premises, delivered in person or by postmarked mail directed to the last known address of the lessee or another address provided by the lessee.",
+    "penalty_quote": "Upon a finding by a circuit court that a lessor has refused to supply the itemized statement required by this Section, or has supplied such statement in bad faith, and has failed or refused to return the amount of the security deposit due within the time limits provided, the lessor shall be liable for an amount equal to twice the amount of the security deposit due, together with court costs and reasonable attorney's fees."
+  },
+  "KS": {
+    "state": "KS",
+    "status": "OK",
+    "cite": "K.S.A. 58-2550",
+    "official_url": "https://www.ksrevisor.gov/statutes/chapters/ch58/058_025_0050.html",
+    "deadline_days": null,
+    "penalty_cite": "K.S.A. 58-2550",
+    "penalty_url": "https://www.ksrevisor.gov/statutes/chapters/ch58/058_025_0050.html",
+    "verified_at": "2026-12-14",
+    "deadline_quote": "If the landlord proposes to retain any portion of the security deposit for expenses, damages or other legally allowable charges under the provisions of the rental agreement, other than rent, the landlord shall return the balance of the security deposit to the tenant within 14 days after the determination of the amount of such expenses, damages or other charges, but in no event to exceed 30 days after termination of the tenancy, delivery of possession and demand by the tenant.",
+    "penalty_quote": "If the landlord fails to comply with subsection (b) of this section, the tenant may recover that portion of the security deposit due together with damages in an amount equal to 1½ the amount wrongfully withheld."
   },
   "LA": {
     "state": "LA",
@@ -112,6 +184,18 @@ export const DEPOSIT_CARDS: Record<string, DepositCard> = {
     "verified_at": "2026-12-14",
     "deadline_quote": "Within 45 days after the end of the tenancy, the landlord shall return the security deposit to the tenant...",
     "penalty_quote": "(2) If the landlord fails to comply with this requirement, the landlord forfeits the right to withhold any part of the security deposit for damages."
+  },
+  "ME": {
+    "state": "ME",
+    "status": "OK",
+    "cite": "14 M.R.S. § 6033",
+    "official_url": "https://legislature.maine.gov/legis/statutes/14/title14sec6033.html",
+    "deadline_days": null,
+    "penalty_cite": "14 M.R.S. § 6033",
+    "penalty_url": "https://legislature.maine.gov/legis/statutes/14/title14sec6033.html",
+    "verified_at": "2026-12-14",
+    "deadline_quote": "A landlord shall return to a tenant the full security deposit deposited with the landlord by the tenant or, if there is actual cause for retaining the security deposit or any portion of it, the landlord shall provide the tenant with a written statement itemizing the reasons for the retention of the security deposit or any portion of it: ... In the case of a written rental agreement, within the time, not to exceed 30 days, stated in the agreement; and ... In the case of a tenancy at will, within 21 days after the termination of the tenancy or the surrender and acceptance of the premises, whichever occurs later.",
+    "penalty_quote": "If a landlord fails to provide a written statement or to return the security deposit within the time specified in subsection 2, the landlord shall forfeit his right to withhold any portion of the security deposit."
   },
   "MI": {
     "state": "MI",
@@ -160,6 +244,18 @@ export const DEPOSIT_CARDS: Record<string, DepositCard> = {
     "verified_at": "2026-12-14",
     "deadline_quote": "(i) Each landlord, within 30 days subsequent to the termination of a tenancy or within 30 days subsequent to a surrender and acceptance of the leasehold premises, whichever occurs first, shall provide the departing tenant with a written list of any rent due and any damage and cleaning charges, brought after the provisions of 70-25-201 have been followed, with regard to the leasehold premises that the landlord alleges are the responsibility of the tenant.",
     "penalty_quote": "Any landlord who fails to provide the departing tenant with a written list of damage and cleaning charges as required by 70-25-202 shall forfeit all rights to withhold any portion of the security deposit for the damages or cleaning charges."
+  },
+  "NC": {
+    "state": "NC",
+    "status": "OK",
+    "cite": "N.C. Gen. Stat. § 42-52",
+    "official_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_42/GS_42-52.html",
+    "deadline_days": null,
+    "penalty_cite": null,
+    "penalty_url": null,
+    "verified_at": "2026-12-14",
+    "deadline_quote": "In either case the landlord in writing shall itemize any damage and mail or deliver same to the tenant, together with the balance of the security deposit, no later than 30 days after termination of the tenancy and delivery of possession of the premises to the landlord.",
+    "penalty_quote": null
   },
   "ND": {
     "state": "ND",
@@ -244,6 +340,66 @@ export const DEPOSIT_CARDS: Record<string, DepositCard> = {
     "verified_at": "2026-12-14",
     "deadline_quote": "Any deduction from the security/rental deposit must be itemized by the landlord in a written notice to the tenant together with the amount due, if any, within thirty days after termination of the tenancy and delivery of possession and demand by the tenant, whichever is later.",
     "penalty_quote": "(b) If the landlord fails to return to the tenant any prepaid rent or security/rental deposit with the notice required to be sent by the landlord pursuant to subsection (a), the tenant may recover the property and money in an amount equal to three times the amount wrongfully withheld and reasonable attorney's fees."
+  },
+  "SD": {
+    "state": "SD",
+    "status": "OK",
+    "cite": "SDCL 43-32-24",
+    "official_url": "https://sdlegislature.gov/api/Statutes/43-32-24.html",
+    "deadline_days": null,
+    "penalty_cite": "SDCL 43-32-24",
+    "penalty_url": "https://sdlegislature.gov/api/Statutes/43-32-24.html",
+    "verified_at": "2026-12-14",
+    "deadline_quote": "Every lessor of residential premises shall, within twenty-one days after the termination of the tenancy and receipt of the tenant's mailing address or delivery instructions, return the security deposit described in § 43-32-6.1 to the tenant or furnish to the tenant a written statement showing the specific reason for withholding the deposit, or any portion of the deposit.",
+    "penalty_quote": "The bad faith retention of a deposit, or any portion of a deposit, by a lessor of residential premises, in violation of this section, or the bad faith failure to provide the written statement or itemized accounting, as required by this section, subjects the lessor to punitive damages not to exceed two hundred dollars."
+  },
+  "VA": {
+    "state": "VA",
+    "status": "OK",
+    "cite": "Va. Code § 55.1-1226",
+    "official_url": "https://law.lis.virginia.gov/vacode/title55.1/chapter12/article2/section55.1-1226/",
+    "deadline_days": null,
+    "penalty_cite": "Va. Code § 55.1-1226",
+    "penalty_url": "https://law.lis.virginia.gov/vacode/title55.1/chapter12/article2/section55.1-1226/",
+    "verified_at": "2026-12-14",
+    "deadline_quote": "The security deposit and any deductions, damages, and charges shall be itemized by the landlord in a written notice given to the tenant, together with any amount due to the tenant, within 45 days after the termination date of the tenancy or the date the tenant vacates the dwelling unit, whichever occurs last.",
+    "penalty_quote": "If the landlord willfully fails to comply with this section, the court shall order the return of the security deposit to the tenant, together with actual damages and reasonable attorney fees, unless the tenant owes rent to the landlord, in which case the court shall order an amount equal to the security deposit credited against the rent due to the landlord."
+  },
+  "VT": {
+    "state": "VT",
+    "status": "OK",
+    "cite": "9 V.S.A. § 4461",
+    "official_url": "https://legislature.vermont.gov/statutes/section/09/137/04461",
+    "deadline_days": null,
+    "penalty_cite": "9 V.S.A. § 4461",
+    "penalty_url": "https://legislature.vermont.gov/statutes/section/09/137/04461",
+    "verified_at": "2026-12-14",
+    "deadline_quote": "A landlord shall return the security deposit along with a written statement itemizing any deductions to a tenant within 14 days from the date on which the landlord discovers that the tenant vacated or abandoned the dwelling unit or the date the tenant vacated the dwelling unit, provided the landlord received notice from the tenant of that date. In the case of the seasonal occupancy and rental of a dwelling unit not intended as a primary residence, the security deposit and written statement shall be returned within 60 days.",
+    "penalty_quote": "If the failure is willful, the landlord shall be liable for double the amount wrongfully withheld, plus reasonable attorney’s fees and costs."
+  },
+  "WA": {
+    "state": "WA",
+    "status": "OK",
+    "cite": "RCW 59.18.280",
+    "official_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.280",
+    "deadline_days": null,
+    "penalty_cite": "RCW 59.18.280",
+    "penalty_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.280",
+    "verified_at": "2026-12-14",
+    "deadline_quote": "Within 30 days after the termination of the rental agreement and vacation of the premises or, if the tenant abandons the premises as defined in RCW 59.18.310, within 30 days after the landlord learns of the abandonment, the landlord shall give a full and specific statement of the basis for retaining any of the deposit, and any documentation required by (b) of this subsection, together with the payment of any refund due the tenant under the terms and conditions of the rental agreement.",
+    "penalty_quote": "If the landlord fails to give the statement and any documentation required by subsection (1) of this section together with any refund due the tenant within the time limits specified in subsection (1) of this section he or she shall be liable to the tenant for the full amount of the deposit."
+  },
+  "WI": {
+    "state": "WI",
+    "status": "OK",
+    "cite": "Wis. Stat. § 704.28",
+    "official_url": "https://docs.legis.wisconsin.gov/statutes/statutes/704/28",
+    "deadline_days": null,
+    "penalty_cite": null,
+    "penalty_url": null,
+    "verified_at": "2026-12-14",
+    "deadline_quote": "A landlord shall deliver or mail to a tenant the full amount of any security deposit paid by the tenant, less any amounts that may be withheld under subs. (1) and (2), within 21 days after any of the following: ... If the tenant vacates the premises on the termination date of the rental agreement, the date on which the rental agreement terminates.",
+    "penalty_quote": null
   },
   "WY": {
     "state": "WY",

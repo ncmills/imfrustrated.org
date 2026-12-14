@@ -152,7 +152,7 @@ function plainFacts(inp: ComposeIn): string {
   const addr = inp.facts.address;
   parts.push(addr ? `I rented ${addr} from you.` : "I rented my home from you.");
   if (inp.facts.amount_usd != null) parts.push(`I paid you a security deposit of ${money(inp.facts.amount_usd)}.`);
-  const said: Array<[string, string]> = [["story", "What happened"], ["moveout", "Move-out"], ["asked", "When I asked for my deposit back"], ["forwarding", "Forwarding address"], ["deductions", "What you told me about deductions"]];
+  const said: Array<[string, string]> = [["story", "What happened"], ["moveout", "Move-out"], ["asked", "When I asked for my deposit back"], ["forwarding", "Forwarding address"], ["deductions", "What you told me about deductions"], ["dates", "Key dates"], ["tried", "What I already tried"]];
   const bullets = said.map(([k, label]) => [label, inp.answers[`${k}_more`] ?? inp.answers[k]] as const).filter(([, v]) => !!v);
   let out = parts.join(" ");
   if (bullets.length) out += "\n\nThe facts, in my own words:\n" + bullets.map(([l, v]) => `- ${l}: ${oneLine(v!)}`).join("\n");
