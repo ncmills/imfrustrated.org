@@ -9,6 +9,8 @@
  * non-Claude model.
  */
 
+import { WAGE_CARDS } from "./law-cards/wages";
+import { REFUND_CARDS } from "./law-cards/refunds";
 export type KeyDate = { what: string; date: string; raw: string; year: number | null };
 export type Facts = {
   state?: string | null;
@@ -529,8 +531,26 @@ function closingSteps(category: string | null | undefined, opts: PlanOpts): Step
   ];
 }
 
-export function stepsFor(category: string | null | undefined, opts: PlanOpts = {}): StepDef[] {
-  return [STORY_STEP, ...(category === "deposit" ? DEPOSIT_STEPS : GENERIC_STEPS), ...closingSteps(category, opts)];
+// IFDO-FORM-BUILDER-GO interim (Nick 12-14): the visitor, not the software, says which legal situation they are in.
+// A yes picks the state-law letter; anything else gets the library letter. Asked once, never re-asked.
+export const YES_ANSWER = /^\s*(?:yes|yep|yeah|y|correct|right|i was|i did|they did)\b/i;
+const yesNoStep = (id: "ended" | "unfair", prompt: string): StepDef => ({
+  id, prompt: () => prompt, more: () => prompt, known: () => false, thin: () => false,
+});
+export const ENDED_STEP = yesNoStep("ended", "Has the job ended (you were fired, laid off, or you quit)? Please answer yes or no.");
+export const UNFAIR_STEP = yesNoStep("unfair", "Do you believe keeping your money without a refund is unfair or deceptive? Please answer yes or no.");
+
+/** Asked only where a state-law letter exists for that answer; elsewhere the library letter is used anyway. */
+function yesNoFor(category: string | null | undefined, state: string | null | undefined): StepDef[] {
+  if (!state) return [];
+  if (category === "wages" && WAGE_CARDS[state]) return [ENDED_STEP];
+  if (category === "refund" && REFUND_CARDS[state]) return [UNFAIR_STEP];
+  return [];
+}
+
+export function stepsFor(category: string | null | undefined, opts: PlanOpts = {}, state?: string | null): StepDef[] {
+  const extra = yesNoFor(category, state);
+  return [STORY_STEP, ...(category === "deposit" ? DEPOSIT_STEPS : GENERIC_STEPS), ...extra, ...closingSteps(category, opts)];
 }
 
 // The WHOLE reply must be an all-clear: "No, the deposit was $2,400" starts with "no" but is a correction.
@@ -544,7 +564,7 @@ export const NO_NAME_LINE = "I can't write the letter without a name to send it 
 export function planNext(
   facts: Facts, answered: Answers, category: string | null | undefined, opts: PlanOpts = {},
 ): NextStep | "confirm" | "submit" | "no_name" {
-  for (const s of stepsFor(category, opts)) {
+  for (const s of stepsFor(category, opts, facts.state)) {
     const a = answered[s.id];
     if (a === undefined) {
       if (s.known(facts)) continue;

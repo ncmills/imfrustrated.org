@@ -51,7 +51,7 @@ test("U8-A: the ack is the approved text, in order, with the link between prompt
   const ack = `${C.ackLine("Ohio")}\n${C.WAIT_TIME_LINE}\n\n${C.ACK_LINK_PROMPT} [link]\n${C.ACK_LINK_NOTE}`;
   assert.equal(
     ack,
-    "Got it. We're looking up the law for Ohio and drafting your letter.\nWriting a letter takes up to about 20 minutes once it starts. If others are ahead of yours, it can take longer.\n\n" +
+    "Got it. We're looking up the law for Ohio and drafting your letter.\nYour letter usually appears within a few seconds.\n\n" +
       "Your private link keeps working for 30 days. Bookmark it or copy it here: [link]\n" +
       "Anyone with the link can see your case, so keep it to yourself.",
   );
@@ -108,12 +108,12 @@ test("waiting block hidden when day-paused", () => {
   assert.equal(showWaitingBlock({ status: "queued", paused: "day_cap" }), false);
 });
 test("waiting copy truths: once-it-starts wording, 30-day retention, no 'any time', no speed words; UI gates every element", () => {
-  assert.match(C.WAIT_TIME_LINE, /up to about 20 minutes once it starts/);
-  assert.match(C.WAIT_TIME_LINE, /others are ahead.*longer/);
+  // IFDO-REDESIGN (Nick 12-14): the letter is written at submit, so the true line is the fast one.
+  assert.equal(C.WAIT_TIME_LINE, "Your letter usually appears within a few seconds.");
   assert.match(C.ACK_LINK_PROMPT, /private link keeps working for 30 days/);
   assert.doesNotMatch(C.ACK_LINK_PROMPT, /any time/i);
   assert.match(C.WAIT_CLOSE_LINE, /don't need to keep this page open/);
-  for (const t of [C.WAIT_TIME_LINE, C.ACK_LINK_PROMPT, C.WAIT_CLOSE_LINE, C.WAITING_IN_LINE_LINE, C.ackLine("Ohio")]) {
+  for (const t of [C.ACK_LINK_PROMPT, C.WAIT_CLOSE_LINE, C.WAITING_IN_LINE_LINE, C.ackLine("Ohio")]) {
     assert.doesNotMatch(t, /!|few minutes|seconds|quick|fast|soon|shortly/i, t);
   }
   const ui = readFileSync(join(DIR, "LetterChat.tsx"), "utf8");

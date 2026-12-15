@@ -11,7 +11,7 @@ import { REFUND_CARDS } from "./law-cards/refunds";
 
 /** Same shape for every problem type. */
 export type LawCard = DepositCard;
-import type { Facts } from "./intake";
+import { YES_ANSWER, type Facts } from "./intake";
 
 export type Composed = {
   kind: "custom" | "template" | "none";
@@ -156,6 +156,8 @@ const KINDS: Record<string, Kind> = {
     demand: (inp, due) => `Please refund me ${inp.facts.amount_usd != null ? money(inp.facts.amount_usd) : "the full amount I paid"} by ${due}.`,
     defaultNext: "file a claim in small claims court",
     waitFromCard: true,
+    // The "unfair or deceptive" sentence is the visitor's own claim: used only when they answered yes.
+    applies: (inp) => YES_ANSWER.test(inp.answers.unfair ?? ""),
     preamble: (card) => `I believe keeping my money without giving the refund is an unfair and deceptive practice. This letter is the written demand that ${card.cite} requires before I can sue.`,
   },
   deposit: {
@@ -185,15 +187,16 @@ const KINDS: Record<string, Kind> = {
     ],
     demand: (inp, due) => `Please pay me ${inp.facts.amount_usd != null ? `the ${money(inp.facts.amount_usd)} you owe me` : "all of my unpaid final wages"} by ${due}.`,
     defaultNext: "file a wage claim with the state labor department",
-    // Final-pay law only fits when the job has ended; any other wage problem gets the library letter.
-    applies: (inp) => /\b(fired|terminat\w*|laid off|lay-?off|let (me )?go|quit|resign\w*|last day|final (pay|week|check|paycheck)|left (the |my )?job|discharg\w*|no longer work)/i.test(inp.visitorText),
+    // Final-pay law only when the VISITOR says the job ended (no software judgment); else the library letter.
+    applies: (inp) => YES_ANSWER.test(inp.answers.ended ?? ""),
   },
 };
 
 function factsSystem(k: Kind): string {
   return [
-    `You write ONE or TWO short paragraphs for a ${k.role}'s letter to a ${k.other} about ${k.topic}.`,
-    `Write in the first person, as the ${k.role}, addressed to the ${k.other} as 'you'. Plain, calm, firm.`,
+    `You write the facts section of a ${k.role}'s letter to a ${k.other} about ${k.topic}: ONE or TWO short paragraphs.`,
+    `Write in the first person, as the ${k.role}, addressed to the ${k.other} as 'you'. Make it compelling: clear chronology, specific, confident and firm, never rude.`,
+    "Turn the notes into good prose only. You are not a lawyer: give no legal advice or legal conclusions, and never say anyone broke a law.",
     "Use ONLY the facts in the notes. Never add a fact, date, amount, name or address that is not in the notes.",
     "Copy every date and dollar amount exactly as the notes write it. Do not convert or compute dates or amounts.",
     "Do not mention any law, statute, code, section, deadline rule, penalty, court case or legal right. The law is added separately.",

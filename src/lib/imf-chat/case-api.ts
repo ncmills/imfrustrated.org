@@ -24,7 +24,7 @@ export const STATES = new Set(
 );
 export const CATEGORIES = new Set(["deposit", "refund", "wages", "credit", "repair", "insurance", "other"]);
 // IFDO-INTAKE-ASK-MISSING: every step the planner (intake.planNext) can ask, plus its one follow-up.
-const PLAN_STEPS = ["story", "counterparty", "address", "moveout", "amount", "asked", "forwarding", "deductions", "want", "dates", "tried", "deadline", "next_step"];
+const PLAN_STEPS = ["story", "counterparty", "address", "moveout", "amount", "asked", "forwarding", "deductions", "want", "dates", "tried", "ended", "unfair", "deadline", "next_step"];
 const TEXT_STEPS = new Set([...PLAN_STEPS, ...PLAN_STEPS.map((s) => s + "_more"), "recipient", "confirm", "confirm_more"]);
 const CONTROL_STEPS = new Set(["state", "safety", "category", "submit"]);
 const TURN_MAX = 2000;
@@ -94,7 +94,7 @@ function promptFor(step: string, f: Facts, category: string | null, now: number 
   if (step === "confirm_more") return "Thanks, noted. Anything else to fix?";
   if (step === "recipient") return RECIPIENT_PROMPT;
   const base = step.replace(/_more$/, "");
-  const def = stepsFor(category, { today: new Date(now), category }).find((s) => s.id === base);
+  const def = stepsFor(category, { today: new Date(now), category }, f.state).find((s) => s.id === base);
   if (!def) return step;
   return base === step ? def.prompt(f) : def.more(f);
 }

@@ -83,7 +83,7 @@ test("checks: strays, brackets, law words", () => {
 });
 
 test("wages: a state with a card gets a custom final-pay letter; no card (FL) -> final paycheck template", async () => {
-  const answers = { story: "They fired me on November 20 and never paid my last week, $340.", tried: "Emailed twice" };
+  const answers = { story: "They fired me on November 20 and never paid my last week, $340.", tried: "Emailed twice", ended: "yes" };
   const base = { category: "wages", facts: { counterparty: "Mulberry Cleaners", amount_usd: 340 }, answers, visitorText: Object.values(answers).join("\n"), lawyer: false, today: new Date(Date.UTC(2026, 11, 14, 17)) };
   const r = await composeLetter({ ...base, state: "WA" }, null);
   assert.equal(r.kind, "custom");
@@ -97,21 +97,21 @@ test("wages: a state with a card gets a custom final-pay letter; no card (FL) ->
   assert.match(t.sources[0].url, /final-paycheck-demand$/);
 });
 
-test("wages: still employed (no job ending in the story) -> library template, not the final-pay letter", async () => {
-  const answers = { story: "My boss has not paid me for two weeks of overtime, $500." };
+test("wages: visitor says the job has NOT ended -> library template, not the final-pay letter", async () => {
+  const answers = { story: "They fired my coworker; my boss has not paid me two weeks of overtime, $500.", ended: "no" };
   const r = await composeLetter({ category: "wages", state: "WA", facts: { counterparty: "Acme", amount_usd: 500 }, answers, visitorText: answers.story, lawyer: false, today: new Date(Date.UTC(2026, 11, 14, 17)) }, null);
   assert.equal(r.kind, "template");
 });
 
 test("letter date is the visitor's local date: 9 pm Pacific on Dec 14 is still Dec 14", async () => {
-  const answers = { story: "They fired me on November 20 and never paid my last week, $340." };
+  const answers = { story: "They fired me on November 20 and never paid my last week, $340.", ended: "yes" };
   const r = await composeLetter({ category: "wages", state: "WA", facts: { counterparty: "Acme", amount_usd: 340 }, answers, visitorText: answers.story, lawyer: false, today: new Date(Date.UTC(2026, 11, 15, 5)) }, null);
   assert.match(r.letter!, /^December 14, 2026\n/);
   assert.match(r.letter!, /by December 28, 2026\./);
 });
 
 test("refund: notice-law state (MA) gets a 93A demand with a 30-day response date; other states get the library letter", async () => {
-  const answers = { story: "I paid $250 on November 2 for a class that was cancelled, and they refuse to refund me." };
+  const answers = { story: "I paid $250 on November 2 for a class that was cancelled, and they refuse to refund me.", unfair: "Yes" };
   const base = { category: "refund", facts: { counterparty: "Acme Studio", amount_usd: 250 }, answers, visitorText: answers.story, lawyer: false, today: new Date(Date.UTC(2026, 11, 14, 17)) };
   const r = await composeLetter({ ...base, state: "MA" }, null);
   assert.equal(r.kind, "custom");
@@ -120,4 +120,20 @@ test("refund: notice-law state (MA) gets a 93A demand with a 30-day response dat
   assert.deepEqual(letterProblems(r.letter!), []);
   const t = await composeLetter({ ...base, state: "NY" }, null);
   assert.equal(t.kind, "template");
+});
+
+test("refund: visitor does not say unfair -> library letter, never the unfair-practice sentence", async () => {
+  const answers = { story: "I paid $250 on November 2 for a class that was cancelled.", unfair: "not sure" };
+  const r = await composeLetter({ category: "refund", state: "MA", facts: { counterparty: "Acme", amount_usd: 250 }, answers, visitorText: answers.story, lawyer: false, today: new Date(Date.UTC(2026, 11, 14, 17)) }, null);
+  assert.equal(r.kind, "template");
+});
+
+test("intake asks the yes/no only where a state-law letter exists", async () => {
+  const { planNext } = await import("../../src/lib/imf-chat/intake");
+  const answered = { story: "They fired me and kept my last check of $340 on November 20, 2026.", counterparty: "Acme", amount: "340", dates: "November 20, 2026", want: "pay me in full", tried: "emailed them twice" };
+  const facts = { state: "WA", category: "wages", counterparty: "Acme", amount_usd: 340, key_dates: [{ what: "x", date: "November 20, 2026", raw: "", year: 2026 }] };
+  const wa = planNext(facts as never, answered, "wages", { category: "wages" });
+  assert.equal(typeof wa === "object" && wa.step, "ended");
+  const fl = planNext({ ...facts, state: "FL" } as never, answered, "wages", { category: "wages" });
+  assert.notEqual(typeof fl === "object" && fl.step, "ended");
 });
