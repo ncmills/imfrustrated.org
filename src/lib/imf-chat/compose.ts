@@ -320,6 +320,7 @@ export async function composeLetter(inp: ComposeIn, model: ModelCall | null): Pr
   }
   const sources = [{ label: card.cite, url: card.official_url }];
   if (card.penalty_url && card.penalty_url !== card.official_url) sources.push({ label: card.penalty_cite ?? card.cite, url: card.penalty_url });
+  for (const x of card.extra_urls ?? []) if (!sources.some((y) => y.url === x.url)) sources.push(x);
   const cover = [
     SEND_HOW,
     "Fill in your name and contact line at the bottom. Read every sentence; change anything that isn't exactly right.",

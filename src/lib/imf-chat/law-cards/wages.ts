@@ -26,7 +26,13 @@ export const WAGE_CARDS: Record<string, DepositCard> = {
     "penalty_cite": "Cal. Lab. Code § 203",
     "penalty_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=203",
     "penalty_quote": "If an employer willfully fails to pay, without abatement or reduction, in accordance with Sections 201, 201.3, 201.5, 201.6, 201.8, 201.9, 202, and 205.5, any wages of an employee who is discharged or who quits, the wages of the employee shall continue as a penalty from the due date thereof at the same rate until paid or until an action therefor is commenced; but the wages shall not continue for more than 30 days.",
-    "verified_at": "2026-12-14"
+    "verified_at": "2026-12-14",
+    "extra_urls": [
+      {
+        "label": "Cal. Lab. Code § 202",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=202"
+      }
+    ]
   },
   "CT": {
     "state": "CT",
@@ -182,7 +188,13 @@ export const WAGE_CARDS: Record<string, DepositCard> = {
     "penalty_cite": "Minn. Stat. § 181.13; Minn. Stat. § 181.14, subd. 2",
     "penalty_url": "https://www.revisor.mn.gov/statutes/?id=181.13",
     "penalty_quote": "In addition to recovering the wages and commissions actually earned and unpaid, the discharged employee may charge and collect a penalty equal to the amount of the employee's average daily earnings at the employee's regular rate of pay or the rate required by law, whichever rate is greater, for each day up to 15 days, that the employer is in default, until full payment or other settlement, satisfactory to the discharged employee, is made. ... Wages or commissions not paid within the required time period shall become immediately payable upon the demand of the employee. If the employee's earned wages or commissions are not paid within 24 hours after the demand, the employer shall be liable to the employee for a penalty equal to the amount of the employee's average daily earnings at the employee's regular rate of pay or the rate required by law, whichever rate is greater, for every day, not exceeding 15 days in all, until such payment or other settlement satisfactory to the employee is made.",
-    "verified_at": "2026-12-14"
+    "verified_at": "2026-12-14",
+    "extra_urls": [
+      {
+        "label": "Minn. Stat. § 181.14",
+        "url": "https://www.revisor.mn.gov/statutes/?id=181.14"
+      }
+    ]
   },
   "NC": {
     "state": "NC",

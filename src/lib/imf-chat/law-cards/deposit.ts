@@ -14,6 +14,8 @@ export type DepositCard = {
   penalty_url: string | null;
   penalty_quote: string | null;
   verified_at: string;
+  /** Other official pages a quote also draws on (shown as sources; checked by the monthly re-check). */
+  extra_urls?: Array<{ label: string; url: string }>;
 };
 
 export const DEPOSIT_CARDS: Record<string, DepositCard> = {
