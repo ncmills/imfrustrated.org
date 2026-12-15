@@ -94,3 +94,21 @@ test("id-only logging: no note or reviewer text in logs", async () => {
   assert.ok(lines.length > 0);
   assert.ok(lines.every((l) => !l.includes("SENTINEL")));
 });
+
+test("IFDO-REDESIGN recompose: a held old case gets a site-composed letter, visible, version bumped, no job", async () => {
+  const s = await setup();
+  Object.assign(s.row, {
+    state: "OH", category: "deposit", counterparty: "Greenway Properties", amount_usd: 1200,
+    turns: [{ step: "safety", at: "x" }, { step: "story", at: "x", text: "Moved out October 1, 2026; $1,200 deposit never returned." }],
+  });
+  const r = await s.post({ case_id: ID, letter_version: 1, review: "recompose" });
+  assert.equal(r.status, 200);
+  assert.equal(r.body.kind, "custom");
+  assert.equal(s.row.status, "pass");
+  assert.equal(s.row.held_for_nick, false);
+  assert.equal(s.row.letter_version, 2);
+  assert.match(s.row.letter!, /Ohio Rev\. Code § 5321\.16/);
+  assert.equal(s.store.jobs.length, 0);
+  // a stale version is refused
+  assert.equal((await s.post({ case_id: ID, letter_version: 1, review: "recompose" })).status, 409);
+});

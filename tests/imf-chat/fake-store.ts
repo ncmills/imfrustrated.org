@@ -31,6 +31,9 @@ export function fakeStore(clock: () => number = () => Date.now()): Fake {
       return paused.reason;
     },
     /** Mirrors imf_chat_review: current version only, one per version, rerun -> job, close -> closed. */
+    async getCaseById(id: string) {
+      return cases.get(id) ?? null;
+    },
     async review(x) {
       const c = cases.get(x.case_id);
       if (!c) throw new Error("no such case");

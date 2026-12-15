@@ -346,9 +346,14 @@ async function submit(
   } else if (!(await store.rlHit(sha256("imf-chat-global"), "case_day", 86400, LIMITS.globalCasesPerDay))) {
     return limited("day_limit", retryAfterSecs(86400, now));
   }
-  // IFDO-REDESIGN (Nick 12-14): the letter is written right here, no queue and no mini. The case is
-  // stored as a visible pass, then the client's immediate poll shows it. The "queued" reply shape is
-  // kept so the existing client needs no change.
+  await composeAndStore(store, c, env, now, opts.model);
+  return { status: 202, body: { ok: true, status: "queued" } };
+}
+
+/** IFDO-REDESIGN (Nick 12-14): the letter is written right here, no queue and no mini. The case is
+ *  stored as a visible pass (or "out" when no letter fits), then the client's immediate poll shows
+ *  it. Used by submit and by Control's "recompose" review of an old held case. */
+export async function composeAndStore(store: ChatStore, c: CaseRow, env: Env, now: number, model?: ModelCall | null): Promise<string> {
   const answers = answersFrom(c.turns);
   const composed = await composeLetter(
     {
@@ -357,7 +362,7 @@ async function submit(
       lawyer: c.turns.some((t) => t.step === "safety" && (t as { lawyer?: boolean }).lawyer === true),
       today: new Date(now),
     },
-    opts.model === undefined ? anthropicModel(env.ANTHROPIC_API_KEY) : opts.model,
+    model === undefined ? anthropicModel(env.ANTHROPIC_API_KEY) : model,
   );
   if (composed.letter) {
     await store.updateCase(c.id, {
@@ -368,5 +373,5 @@ async function submit(
     await store.updateCase(c.id, { status: "out", stop_reason: "no_letter_type", verdict: composed.verdict });
   }
   log(`composed_${composed.kind}${composed.facts_by ? "_" + composed.facts_by : ""}`, c.id);
-  return { status: 202, body: { ok: true, status: "queued" } };
+  return composed.kind;
 }

@@ -32,6 +32,8 @@ export interface ChatStore {
   rlHit(key: string, scope: string, windowSecs: number, limit: number): Promise<boolean>;
   insertCase(row: Partial<CaseRow> & { token_hash: string }): Promise<{ id: string; created_at: string }>;
   getCaseByTokenHash(tokenHash: string): Promise<CaseRow | null>;
+  /** IFDO-REDESIGN recompose (Control review only). */
+  getCaseById(id: string): Promise<CaseRow | null>;
   updateCase(id: string, patch: Partial<CaseRow>): Promise<void>;
   /** false when a unique index refused it (F7: one active letter job per case). */
   insertJob(job: { case_id: string; kind: "letter" | "followup" | "rerun"; is_test: boolean }): Promise<boolean>;
@@ -79,6 +81,10 @@ export function supabaseStore(db: SupabaseClient): ChatStore {
     async getCaseByTokenHash(tokenHash) {
       const r = await db.from("imf_chat_cases").select("*").eq("token_hash", tokenHash).maybeSingle();
       return must(r, "get case") as CaseRow | null;
+    },
+    async getCaseById(id) {
+      const r = await db.from("imf_chat_cases").select("*").eq("id", id).maybeSingle();
+      return must(r, "get case by id") as CaseRow | null;
     },
     async updateCase(id, patch) {
       must(await db.from("imf_chat_cases").update(patch).eq("id", id), "update case");
