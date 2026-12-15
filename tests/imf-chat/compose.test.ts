@@ -15,7 +15,7 @@ function input(over: Partial<ComposeIn> = {}): ComposeIn {
   return {
     state: "ZZ", category: "deposit",
     facts: { counterparty: "Desert Sun Rentals", amount_usd: 1200, address: "12 Palm Rd" },
-    answers, visitorText: Object.values(answers).join("\n"), lawyer: false, today: new Date(Date.UTC(2026, 11, 14)),
+    answers, visitorText: Object.values(answers).join("\n"), lawyer: false, today: new Date(Date.UTC(2026, 11, 14, 17)),
     ...over,
   };
 }
@@ -84,7 +84,7 @@ test("checks: strays, brackets, law words", () => {
 
 test("wages: a state with a card gets a custom final-pay letter; no card -> final paycheck template", async () => {
   const answers = { story: "They fired me on November 20 and never paid my last week, $340.", tried: "Emailed twice" };
-  const base = { category: "wages", facts: { counterparty: "Mulberry Cleaners", amount_usd: 340 }, answers, visitorText: Object.values(answers).join("\n"), lawyer: false, today: new Date(Date.UTC(2026, 11, 14)) };
+  const base = { category: "wages", facts: { counterparty: "Mulberry Cleaners", amount_usd: 340 }, answers, visitorText: Object.values(answers).join("\n"), lawyer: false, today: new Date(Date.UTC(2026, 11, 14, 17)) };
   const r = await composeLetter({ ...base, state: "WA" }, null);
   assert.equal(r.kind, "custom");
   assert.match(r.letter!, /Re: My unpaid final wages/);
@@ -99,6 +99,13 @@ test("wages: a state with a card gets a custom final-pay letter; no card -> fina
 
 test("wages: still employed (no job ending in the story) -> library template, not the final-pay letter", async () => {
   const answers = { story: "My boss has not paid me for two weeks of overtime, $500." };
-  const r = await composeLetter({ category: "wages", state: "WA", facts: { counterparty: "Acme", amount_usd: 500 }, answers, visitorText: answers.story, lawyer: false, today: new Date(Date.UTC(2026, 11, 14)) }, null);
+  const r = await composeLetter({ category: "wages", state: "WA", facts: { counterparty: "Acme", amount_usd: 500 }, answers, visitorText: answers.story, lawyer: false, today: new Date(Date.UTC(2026, 11, 14, 17)) }, null);
   assert.equal(r.kind, "template");
+});
+
+test("letter date is the visitor's local date: 9 pm Pacific on Dec 14 is still Dec 14", async () => {
+  const answers = { story: "They fired me on November 20 and never paid my last week, $340." };
+  const r = await composeLetter({ category: "wages", state: "WA", facts: { counterparty: "Acme", amount_usd: 340 }, answers, visitorText: answers.story, lawyer: false, today: new Date(Date.UTC(2026, 11, 15, 5)) }, null);
+  assert.match(r.letter!, /^December 14, 2026\n/);
+  assert.match(r.letter!, /by December 28, 2026\./);
 });

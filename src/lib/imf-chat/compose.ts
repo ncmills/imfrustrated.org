@@ -203,7 +203,17 @@ function plainFacts(k: Kind, inp: ComposeIn): string {
 
 const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
 export const money = (n: number) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
-const longDate = (d: Date) => d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+const longDate = (d: Date, tz = "UTC") => d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: tz });
+/** The letter's date is the visitor's local date, not the server's (UTC runs ahead in the evening). */
+const STATE_TZ: Record<string, string> = {
+  AK: "America/Anchorage", HI: "Pacific/Honolulu", AZ: "America/Phoenix",
+  CA: "America/Los_Angeles", NV: "America/Los_Angeles", OR: "America/Los_Angeles", WA: "America/Los_Angeles",
+  CO: "America/Denver", ID: "America/Boise", MT: "America/Denver", NM: "America/Denver", UT: "America/Denver", WY: "America/Denver",
+  AL: "America/Chicago", AR: "America/Chicago", IA: "America/Chicago", IL: "America/Chicago", KS: "America/Chicago", LA: "America/Chicago",
+  MN: "America/Chicago", MO: "America/Chicago", MS: "America/Chicago", ND: "America/Chicago", NE: "America/Chicago", OK: "America/Chicago",
+  SD: "America/Chicago", TN: "America/Chicago", TX: "America/Chicago", WI: "America/Chicago",
+};
+const tzFor = (state: string | null) => (state && STATE_TZ[state]) || "America/New_York";
 
 async function factsParagraph(k: Kind, inp: ComposeIn, model: ModelCall | null): Promise<{ text: string; by: "model" | "plain" }> {
   if (model) {
@@ -238,7 +248,9 @@ export async function composeLetter(inp: ComposeIn, model: ModelCall | null): Pr
   const facts = await factsParagraph(k, inp, model);
   const stateName = STATE_NAMES[card.state] ?? card.state;
   const who = inp.facts.counterparty ?? (k.other === "landlord" ? "Landlord" : "Employer");
-  const due = inp.facts.deadline ? new Date(`${inp.facts.deadline}T00:00:00Z`) : new Date(inp.today.getTime() + 14 * 86400000);
+  const tz = tzFor(inp.state);
+  // A visitor-chosen deadline is a calendar date (stored yyyy-mm-dd), so it prints in UTC; the default is 14 local days out.
+  const dueText = inp.facts.deadline ? longDate(new Date(`${inp.facts.deadline}T00:00:00Z`)) : longDate(new Date(inp.today.getTime() + 14 * 86400000), tz);
 
   const law = [`${stateName} ${k.lawIntro} ${card.cite} says:`, "", `"${card.deadline_quote.trim()}"`];
   if (card.penalty_quote) {
@@ -247,13 +259,13 @@ export async function composeLetter(inp: ComposeIn, model: ModelCall | null): Pr
   }
 
   const demand = [
-    k.demand(inp, longDate(due)),
+    k.demand(inp, dueText),
     k.extra ? k.extra(inp) : "",
     `If I don't receive it by then, I plan to ${inp.facts.next_step ? oneLine(inp.facts.next_step).replace(/\.$/, "") : k.defaultNext}.`,
   ].filter(Boolean).join(" ");
 
   const letter = [
-    longDate(inp.today),
+    longDate(inp.today, tz),
     "",
     who,
     "",
