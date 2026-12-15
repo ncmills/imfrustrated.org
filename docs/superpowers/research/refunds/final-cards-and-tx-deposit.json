@@ -1,0 +1,50 @@
+{
+ "REFUND-MA": {
+  "state": "MA",
+  "status": "OK",
+  "cite": "M.G.L. c. 93A, \u00a7 9",
+  "official_url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter93A/Section9",
+  "deadline_days": 30,
+  "deadline_quote": "At least thirty days prior to the filing of any such action, a written demand for relief, identifying the claimant and reasonably describing the unfair or deceptive act or practice relied upon and the injury suffered, shall be mailed or delivered to any prospective respondent.",
+  "penalty_cite": null,
+  "penalty_url": null,
+  "penalty_quote": null,
+  "verified_at": "2026-12-14"
+ },
+ "REFUND-ME": {
+  "state": "ME",
+  "status": "OK",
+  "cite": "5 M.R.S. \u00a7 213",
+  "official_url": "https://legislature.maine.gov/legis/statutes/5/title5sec213.html",
+  "deadline_days": 30,
+  "deadline_quote": "At least 30 days prior to the filing of an action for damages, a written demand for relief, identifying the claimant and reasonably describing the unfair and deceptive act or practice relied upon and the injuries suffered, must be mailed or delivered to any prospective respondent at the respondent's last known address.",
+  "penalty_cite": null,
+  "penalty_url": null,
+  "penalty_quote": null,
+  "verified_at": "2026-12-14"
+ },
+ "REFUND-TX": {
+  "state": "TX",
+  "status": "OK",
+  "cite": "Tex. Bus. & Com. Code \u00a7 17.505",
+  "official_url": "https://tcss.legis.texas.gov/Docs/BC/htm/BC.17.htm",
+  "deadline_days": 60,
+  "deadline_quote": "As a prerequisite to filing a suit seeking damages under Subdivision (1) of Subsection (b) of Section 17.50 of this subchapter against any person, a consumer shall give written notice to the person at least 60 days before filing the suit advising the person in reasonable detail of the consumer's specific complaint and the amount of economic damages, damages for mental anguish, and expenses, including attorneys' fees, if any, reasonably incurred by the consumer in asserting the claim against the defendant.",
+  "penalty_cite": null,
+  "penalty_url": null,
+  "penalty_quote": null,
+  "verified_at": "2026-12-14"
+ },
+ "DEPOSIT-TX": {
+  "state": "TX",
+  "status": "OK",
+  "cite": "Tex. Prop. Code \u00a7 92.103",
+  "official_url": "https://tcss.legis.texas.gov/Docs/PR/htm/PR.92.htm",
+  "deadline_days": 30,
+  "deadline_quote": "Except as provided by Section 92.107, the landlord shall refund a security deposit to the tenant on or before the 30th day after the date the tenant surrenders the premises.",
+  "penalty_cite": "Tex. Prop. Code \u00a7 92.109",
+  "penalty_url": "https://tcss.legis.texas.gov/Docs/PR/htm/PR.92.htm",
+  "penalty_quote": "A landlord who in bad faith retains a security deposit in violation of this subchapter is liable for an amount equal to the sum of $100, three times the portion of the deposit wrongfully withheld, and the tenant's reasonable attorney's fees in a suit to recover the deposit.",
+  "verified_at": "2026-12-14"
+ }
+}

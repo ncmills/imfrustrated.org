@@ -401,6 +401,18 @@ export const DEPOSIT_CARDS: Record<string, DepositCard> = {
     "deadline_quote": "Every lessor of residential premises shall, within twenty-one days after the termination of the tenancy and receipt of the tenant's mailing address or delivery instructions, return the security deposit described in § 43-32-6.1 to the tenant or furnish to the tenant a written statement showing the specific reason for withholding the deposit, or any portion of the deposit.",
     "penalty_quote": "The bad faith retention of a deposit, or any portion of a deposit, by a lessor of residential premises, in violation of this section, or the bad faith failure to provide the written statement or itemized accounting, as required by this section, subjects the lessor to punitive damages not to exceed two hundred dollars."
   },
+  "TX": {
+    "state": "TX",
+    "status": "OK",
+    "cite": "Tex. Prop. Code § 92.103",
+    "official_url": "https://tcss.legis.texas.gov/Docs/PR/htm/PR.92.htm",
+    "deadline_days": 30,
+    "deadline_quote": "Except as provided by Section 92.107, the landlord shall refund a security deposit to the tenant on or before the 30th day after the date the tenant surrenders the premises.",
+    "penalty_cite": "Tex. Prop. Code § 92.109",
+    "penalty_url": "https://tcss.legis.texas.gov/Docs/PR/htm/PR.92.htm",
+    "penalty_quote": "A landlord who in bad faith retains a security deposit in violation of this subchapter is liable for an amount equal to the sum of $100, three times the portion of the deposit wrongfully withheld, and the tenant's reasonable attorney's fees in a suit to recover the deposit.",
+    "verified_at": "2026-12-14"
+  },
   "VA": {
     "state": "VA",
     "status": "OK",

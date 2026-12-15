@@ -7,6 +7,7 @@ import { getLetter } from "../../data/letters";
 import type { LetterCategory } from "../../data/letters/types";
 import { DEPOSIT_CARDS, type DepositCard } from "./law-cards/deposit";
 import { WAGE_CARDS } from "./law-cards/wages";
+import { REFUND_CARDS } from "./law-cards/refunds";
 
 /** Same shape for every problem type. */
 export type LawCard = DepositCard;
@@ -136,9 +137,27 @@ type Kind = {
   extra?: (inp: ComposeIn) => string;       // e.g. where to send it
   /** The cards only fit some stories in this category (e.g. final pay needs a job that ended). */
   applies?: (inp: ComposeIn) => boolean;
+  /** Respond-by date = today + the card's deadline_days (the statute's waiting period), never earlier. */
+  waitFromCard?: boolean;
+  /** A sentence placed before the law quote, e.g. "This letter is my written demand...". */
+  preamble?: (card: LawCard) => string;
 };
 
 const KINDS: Record<string, Kind> = {
+  refund: {
+    cards: REFUND_CARDS, role: "customer", other: "business", topic: "a refund the business has not given",
+    subject: "Written demand for a refund", lawIntro: "law requires a written demand like this one before a consumer can sue.",
+    steps: [["story", "What happened"], ["amount", "Amount paid"], ["dates", "Key dates"], ["tried", "What I already tried"], ["want", "What I want"]],
+    plainSaid: [["story", "What happened"], ["dates", "Key dates"], ["tried", "What I already tried"]],
+    plainIntro: (inp) => [
+      "I paid you and have not received the refund I am owed.",
+      ...(inp.facts.amount_usd != null ? [`The amount is ${money(inp.facts.amount_usd)}.`] : []),
+    ],
+    demand: (inp, due) => `Please refund me ${inp.facts.amount_usd != null ? money(inp.facts.amount_usd) : "the full amount I paid"} by ${due}.`,
+    defaultNext: "file a claim in small claims court",
+    waitFromCard: true,
+    preamble: (card) => `I believe keeping my money without giving the refund is an unfair and deceptive practice. This letter is the written demand that ${card.cite} requires before I can sue.`,
+  },
   deposit: {
     cards: DEPOSIT_CARDS, role: "tenant", other: "landlord", topic: "a security deposit",
     subject: "Return of my security deposit", lawIntro: "law sets a deadline for this.",
@@ -250,7 +269,12 @@ export async function composeLetter(inp: ComposeIn, model: ModelCall | null): Pr
   const who = inp.facts.counterparty ?? (k.other === "landlord" ? "Landlord" : "Employer");
   const tz = tzFor(inp.state);
   // A visitor-chosen deadline is a calendar date (stored yyyy-mm-dd), so it prints in UTC; the default is 14 local days out.
-  const dueText = inp.facts.deadline ? longDate(new Date(`${inp.facts.deadline}T00:00:00Z`)) : longDate(new Date(inp.today.getTime() + 14 * 86400000), tz);
+  const waitDays = k.waitFromCard && card.deadline_days ? card.deadline_days : 14;
+  const fromWait = new Date(inp.today.getTime() + waitDays * 86400000);
+  const chosen = inp.facts.deadline ? new Date(`${inp.facts.deadline}T00:00:00Z`) : null;
+  // A visitor-chosen deadline is a calendar date (stored yyyy-mm-dd), so it prints in UTC; a statute's waiting
+  // period is never cut short by an earlier chosen date.
+  const dueText = chosen && !(k.waitFromCard && chosen < fromWait) ? longDate(chosen) : longDate(fromWait, tz);
 
   const law = [`${stateName} ${k.lawIntro} ${card.cite} says:`, "", `"${card.deadline_quote.trim()}"`];
   if (card.penalty_quote) {
@@ -275,6 +299,7 @@ export async function composeLetter(inp: ComposeIn, model: ModelCall | null): Pr
     "",
     facts.text,
     "",
+    ...(k.preamble ? [k.preamble(card), ""] : []),
     ...law,
     "",
     demand,

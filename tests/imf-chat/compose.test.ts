@@ -109,3 +109,15 @@ test("letter date is the visitor's local date: 9 pm Pacific on Dec 14 is still D
   assert.match(r.letter!, /^December 14, 2026\n/);
   assert.match(r.letter!, /by December 28, 2026\./);
 });
+
+test("refund: notice-law state (MA) gets a 93A demand with a 30-day response date; other states get the library letter", async () => {
+  const answers = { story: "I paid $250 on November 2 for a class that was cancelled, and they refuse to refund me." };
+  const base = { category: "refund", facts: { counterparty: "Acme Studio", amount_usd: 250 }, answers, visitorText: answers.story, lawyer: false, today: new Date(Date.UTC(2026, 11, 14, 17)) };
+  const r = await composeLetter({ ...base, state: "MA" }, null);
+  assert.equal(r.kind, "custom");
+  assert.match(r.letter!, /This letter is the written demand that M\.G\.L\. c\. 93A, § 9 requires before I can sue\./);
+  assert.match(r.letter!, /Please refund me \$250 by January 13, 2027\./);
+  assert.deepEqual(letterProblems(r.letter!), []);
+  const t = await composeLetter({ ...base, state: "NY" }, null);
+  assert.equal(t.kind, "template");
+});
