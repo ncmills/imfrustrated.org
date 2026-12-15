@@ -89,6 +89,18 @@ export const DEPOSIT_CARDS: Record<string, DepositCard> = {
     "deadline_quote": "Upon the vacating of the premises for termination of the lease, if the landlord does not intend to impose a claim on the security deposit, the landlord shall have 15 days to return the security deposit together with interest if otherwise required, or the landlord shall have 30 days to give the tenant written notice by certified mail to the tenant's last known mailing address of his or her intention to impose a claim on the deposit and the reason for imposing the claim.",
     "penalty_quote": "If the landlord fails to give the required notice within the 30-day period, he or she forfeits the right to impose a claim upon the security deposit and may not seek a setoff against the deposit but may file an action for damages after return of the deposit."
   },
+  "GA": {
+    "state": "GA",
+    "status": "OK",
+    "cite": "O.C.G.A. § 44-7-34(a)",
+    "official_url": "https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t44-ch1-7-(v31)-pdf.pdf",
+    "deadline_days": null,
+    "deadline_quote": "Within 30 days after obtaining possession of the premises as provided in subsection (b) of Code Section 44-7-33, a landlord shall return to the tenant the full security deposit which was deposited with the landlord by the tenant.",
+    "penalty_cite": "O.C.G.A. § 44-7-35(c)",
+    "penalty_url": "https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t44-ch1-7-(v31)-pdf.pdf",
+    "penalty_quote": "Any landlord who fails to return any part of a security deposit which is required to be returned to a tenant pursuant to this article shall be liable to the tenant in the amount of three times the sum improperly withheld plus reasonable attorney’s fees; provided, however, that the landlord shall be liable only for the sum erroneously withheld if the landlord shows by the preponderance of the evidence that the withholding was not intentional and resulted from a bona ﬁde error which occurred in spite of the existence of procedures reasonably designed to avoid such errors.",
+    "verified_at": "2026-12-14"
+  },
   "HI": {
     "state": "HI",
     "status": "OK",
@@ -316,6 +328,30 @@ export const DEPOSIT_CARDS: Record<string, DepositCard> = {
     "verified_at": "2026-12-14",
     "deadline_quote": "Any deduction from the security deposit shall be itemized and identified by the landlord in a written notice delivered to the tenant together with the amount due, within thirty days after termination of the rental agreement and delivery of possession.",
     "penalty_quote": "...the tenant may recover the property and money due him, together with damages in an amount equal to the amount wrongfully withheld, and reasonable attorneys fees."
+  },
+  "OR": {
+    "state": "OR",
+    "status": "OK",
+    "cite": "ORS 90.300(13)",
+    "official_url": "https://www.oregonlegislature.gov/bills_laws/ors/ors090.html",
+    "deadline_days": null,
+    "deadline_quote": "The landlord shall return to the tenant the security deposit or prepaid rent or the portion of the security deposit or prepaid rent that the landlord does not claim in the manner provided by subsections (11) and (12) of this section not later than 31 days after the tenancy terminates and the tenant delivers possession to the landlord.",
+    "penalty_cite": "ORS 90.300(16)",
+    "penalty_url": "https://www.oregonlegislature.gov/bills_laws/ors/ors090.html",
+    "penalty_quote": "If the landlord fails to comply with subsection (13) of this section or if the landlord in bad faith fails to return all or any portion of any prepaid rent or security deposit due to the tenant under this chapter or the rental agreement, the tenant may recover the money due in an amount equal to twice the amount: (a) Withheld without a written accounting under subsection (12) of this section; or (b) Withheld in bad faith.",
+    "verified_at": "2026-12-14"
+  },
+  "PA": {
+    "state": "PA",
+    "status": "OK",
+    "cite": "68 P.S. § 250.512(a)",
+    "official_url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1951/0/0020.005.000.012.000..HTM",
+    "deadline_days": null,
+    "deadline_quote": "Every landlord shall within thirty days of termination of a lease or upon surrender and acceptance of the leasehold premises, whichever first occurs, provide a tenant with a written list of any damages to the leasehold premises for which the landlord claims the tenant is liable.",
+    "penalty_cite": "68 P.S. § 250.512(c)",
+    "penalty_url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1951/0/0020.005.000.012.000..HTM",
+    "penalty_quote": "If the landlord fails to pay the tenant the difference between the sum deposited, including any unpaid interest thereon, and the actual damages to the leasehold premises caused by the tenant within thirty days after termination of the lease or surrender and acceptance of the leasehold premises, the landlord shall be liable in assumpsit to double the amount by which the sum deposited in escrow, including any unpaid interest thereon, exceeds the actual damages to the leasehold premises caused by the tenant as determined by any court of record or court not of record having jurisdiction in civil actions at law.",
+    "verified_at": "2026-12-14"
   },
   "RI": {
     "state": "RI",

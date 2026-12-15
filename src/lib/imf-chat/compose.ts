@@ -6,6 +6,10 @@
 import { getLetter } from "../../data/letters";
 import type { LetterCategory } from "../../data/letters/types";
 import { DEPOSIT_CARDS, type DepositCard } from "./law-cards/deposit";
+import { WAGE_CARDS } from "./law-cards/wages";
+
+/** Same shape for every problem type. */
+export type LawCard = DepositCard;
 import type { Facts } from "./intake";
 
 export type Composed = {
@@ -118,43 +122,81 @@ export function letterProblems(letter: string): string[] {
   return probs;
 }
 
-// ---------- facts paragraph ----------
+// ---------- per-problem letter kinds ----------
 
-const FACTS_SYSTEM = [
-  "You write ONE or TWO short paragraphs for a tenant's letter to a landlord about a security deposit.",
-  "Write in the first person, as the tenant, addressed to the landlord as 'you'. Plain, calm, firm.",
-  "Use ONLY the facts in the tenant's notes. Never add a fact, date, amount, name or address that is not in the notes.",
-  "Copy every date and dollar amount exactly as the notes write it. Do not convert or compute dates or amounts.",
-  "Do not mention any law, statute, code, section, deadline rule, penalty, court case or legal right. The law is added separately.",
-  "Do not make demands or threats; the demand is added separately. Do not greet or sign off.",
-  "No brackets, no placeholders, no headings, no lists. 40 to 160 words. Output only the paragraph text.",
-].join("\n");
+/** One problem type with law cards: who writes to whom, what the facts are, what is demanded. */
+type Kind = {
+  cards: Record<string, LawCard>;
+  role: string; other: string; topic: string; subject: string; lawIntro: string;
+  steps: Array<[string, string]>;           // intake steps fed to the model, with labels
+  plainSaid: Array<[string, string]>;       // intake steps listed in the plain (no-model) version
+  plainIntro: (inp: ComposeIn) => string[];
+  demand: (inp: ComposeIn, due: string) => string;
+  defaultNext: string;
+  extra?: (inp: ComposeIn) => string;       // e.g. where to send it
+  /** The cards only fit some stories in this category (e.g. final pay needs a job that ended). */
+  applies?: (inp: ComposeIn) => boolean;
+};
 
-const FACT_STEPS: Array<[string, string]> = [
-  ["story", "What happened"], ["address", "Rental address"], ["moveout", "Move-out"], ["amount", "Deposit amount"],
-  ["asked", "When and how I asked for it back"], ["forwarding", "Forwarding address given"],
-  ["deductions", "What they said about deductions"], ["dates", "Key dates"], ["tried", "What I already tried"],
-];
+const KINDS: Record<string, Kind> = {
+  deposit: {
+    cards: DEPOSIT_CARDS, role: "tenant", other: "landlord", topic: "a security deposit",
+    subject: "Return of my security deposit", lawIntro: "law sets a deadline for this.",
+    steps: [["story", "What happened"], ["address", "Rental address"], ["moveout", "Move-out"], ["amount", "Deposit amount"],
+      ["asked", "When and how I asked for it back"], ["forwarding", "Forwarding address given"],
+      ["deductions", "What they said about deductions"], ["dates", "Key dates"], ["tried", "What I already tried"]],
+    plainSaid: [["story", "What happened"], ["moveout", "Move-out"], ["asked", "When I asked for my deposit back"], ["forwarding", "Forwarding address"],
+      ["deductions", "What you told me about deductions"], ["dates", "Key dates"], ["tried", "What I already tried"]],
+    plainIntro: (inp) => [
+      inp.facts.address ? `I rented ${inp.facts.address} from you.` : "I rented my home from you.",
+      ...(inp.facts.amount_usd != null ? [`I paid you a security deposit of ${money(inp.facts.amount_usd)}.`] : []),
+    ],
+    demand: (inp, due) => `Please return ${inp.facts.amount_usd != null ? `my ${money(inp.facts.amount_usd)} security deposit` : "my full security deposit"}, or send me a written, itemized list of any deductions together with the rest of the deposit, by ${due}.`,
+    defaultNext: "file a claim in small claims court",
+    extra: (inp) => { const f = inp.answers.forwarding_more ?? inp.answers.forwarding; return f ? `You can send it to the forwarding address I gave you (${oneLine(f)}).` : ""; },
+  },
+  wages: {
+    cards: WAGE_CARDS, role: "former employee", other: "former employer", topic: "unpaid final wages",
+    subject: "My unpaid final wages", lawIntro: "law sets a deadline for paying final wages.",
+    steps: [["story", "What happened"], ["amount", "Amount owed"], ["dates", "Key dates"], ["tried", "What I already tried"], ["want", "What I want"]],
+    plainSaid: [["story", "What happened"], ["dates", "Key dates"], ["tried", "What I already tried"]],
+    plainIntro: (inp) => [
+      "I worked for you and have not been paid all of my final wages.",
+      ...(inp.facts.amount_usd != null ? [`You owe me ${money(inp.facts.amount_usd)}.`] : []),
+    ],
+    demand: (inp, due) => `Please pay me ${inp.facts.amount_usd != null ? `the ${money(inp.facts.amount_usd)} you owe me` : "all of my unpaid final wages"} by ${due}.`,
+    defaultNext: "file a wage claim with the state labor department",
+    // Final-pay law only fits when the job has ended; any other wage problem gets the library letter.
+    applies: (inp) => /\b(fired|terminat\w*|laid off|lay-?off|let (me )?go|quit|resign\w*|last day|final (pay|week|check|paycheck)|left (the |my )?job|discharg\w*|no longer work)/i.test(inp.visitorText),
+  },
+};
 
-function notes(inp: ComposeIn): string {
+function factsSystem(k: Kind): string {
+  return [
+    `You write ONE or TWO short paragraphs for a ${k.role}'s letter to a ${k.other} about ${k.topic}.`,
+    `Write in the first person, as the ${k.role}, addressed to the ${k.other} as 'you'. Plain, calm, firm.`,
+    "Use ONLY the facts in the notes. Never add a fact, date, amount, name or address that is not in the notes.",
+    "Copy every date and dollar amount exactly as the notes write it. Do not convert or compute dates or amounts.",
+    "Do not mention any law, statute, code, section, deadline rule, penalty, court case or legal right. The law is added separately.",
+    "Do not make demands or threats; the demand is added separately. Do not greet or sign off.",
+    "No brackets, no placeholders, no headings, no lists. 40 to 160 words. Output only the paragraph text.",
+  ].join("\n");
+}
+
+function notes(k: Kind, inp: ComposeIn): string {
   const lines: string[] = [];
-  for (const [k, label] of FACT_STEPS) {
-    const a = inp.answers[k] ?? inp.answers[`${k}_more`];
+  for (const [key, label] of k.steps) {
+    const a = inp.answers[key] ?? inp.answers[`${key}_more`];
     if (a) lines.push(`${label}: ${a}`);
-    if (inp.answers[k] && inp.answers[`${k}_more`]) lines.push(`${label} (more): ${inp.answers[`${k}_more`]}`);
+    if (inp.answers[key] && inp.answers[`${key}_more`]) lines.push(`${label} (more): ${inp.answers[`${key}_more`]}`);
   }
-  if (inp.facts.counterparty) lines.push(`Landlord: ${inp.facts.counterparty}`);
+  if (inp.facts.counterparty) lines.push(`The ${k.other}: ${inp.facts.counterparty}`);
   return lines.join("\n");
 }
 
-function plainFacts(inp: ComposeIn): string {
-  const parts: string[] = [];
-  const addr = inp.facts.address;
-  parts.push(addr ? `I rented ${addr} from you.` : "I rented my home from you.");
-  if (inp.facts.amount_usd != null) parts.push(`I paid you a security deposit of ${money(inp.facts.amount_usd)}.`);
-  const said: Array<[string, string]> = [["story", "What happened"], ["moveout", "Move-out"], ["asked", "When I asked for my deposit back"], ["forwarding", "Forwarding address"], ["deductions", "What you told me about deductions"], ["dates", "Key dates"], ["tried", "What I already tried"]];
-  const bullets = said.map(([k, label]) => [label, inp.answers[`${k}_more`] ?? inp.answers[k]] as const).filter(([, v]) => !!v);
-  let out = parts.join(" ");
+function plainFacts(k: Kind, inp: ComposeIn): string {
+  const bullets = k.plainSaid.map(([key, label]) => [label, inp.answers[`${key}_more`] ?? inp.answers[key]] as const).filter(([, v]) => !!v);
+  let out = k.plainIntro(inp).join(" ");
   if (bullets.length) out += "\n\nThe facts, in my own words:\n" + bullets.map(([l, v]) => `- ${l}: ${oneLine(v!)}`).join("\n");
   return out;
 }
@@ -163,49 +205,51 @@ const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
 export const money = (n: number) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
 const longDate = (d: Date) => d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 
-async function factsParagraph(inp: ComposeIn, model: ModelCall | null): Promise<{ text: string; by: "model" | "plain" }> {
+async function factsParagraph(k: Kind, inp: ComposeIn, model: ModelCall | null): Promise<{ text: string; by: "model" | "plain" }> {
   if (model) {
-    const user = `Tenant's notes:\n${notes(inp)}`;
+    const user = `Notes from the ${k.role}:\n${notes(k, inp)}`;
     for (let i = 0; i < 2; i++) {
       try {
-        const t = (await model(FACTS_SYSTEM, user)).trim();
+        const t = (await model(factsSystem(k), user)).trim();
         if (t && factsProblems(t, inp.visitorText).length === 0) return { text: t, by: "model" };
       } catch {
         // fall through to retry, then the plain version
       }
     }
   }
-  return { text: plainFacts(inp), by: "plain" };
+  return { text: plainFacts(k, inp), by: "plain" };
 }
 
-// ---------- deposit letter ----------
+// ---------- the letter ----------
 
-export function depositCard(state: string | null): DepositCard | null {
-  const c = state ? DEPOSIT_CARDS[state] : undefined;
+export function lawCard(category: string | null, state: string | null): LawCard | null {
+  const k = category ? KINDS[category] : undefined;
+  const c = k && state ? k.cards[state] : undefined;
   return c && c.status === "OK" && c.deadline_quote && c.official_url ? c : null;
 }
+/** Kept for callers/tests written before wages existed. */
+export const depositCard = (state: string | null) => lawCard("deposit", state);
 
 export async function composeLetter(inp: ComposeIn, model: ModelCall | null): Promise<Composed> {
-  const card = inp.category === "deposit" ? depositCard(inp.state) : null;
-  if (!card) return templateFor(inp.category);
+  const k = inp.category ? KINDS[inp.category] : undefined;
+  const card = lawCard(inp.category, inp.state);
+  if (!k || !card || (k.applies && !k.applies(inp))) return templateFor(inp.category);
 
-  const facts = await factsParagraph(inp, model);
+  const facts = await factsParagraph(k, inp, model);
   const stateName = STATE_NAMES[card.state] ?? card.state;
-  const who = inp.facts.counterparty ?? "Landlord";
+  const who = inp.facts.counterparty ?? (k.other === "landlord" ? "Landlord" : "Employer");
   const due = inp.facts.deadline ? new Date(`${inp.facts.deadline}T00:00:00Z`) : new Date(inp.today.getTime() + 14 * 86400000);
-  const amount = inp.facts.amount_usd != null ? `my ${money(inp.facts.amount_usd)} security deposit` : "my full security deposit";
-  const fwd = inp.answers.forwarding_more ?? inp.answers.forwarding;
 
-  const law = [`${stateName} law sets a deadline for this. ${card.cite} says:`, "", `"${card.deadline_quote.trim()}"`];
+  const law = [`${stateName} ${k.lawIntro} ${card.cite} says:`, "", `"${card.deadline_quote.trim()}"`];
   if (card.penalty_quote) {
     const other = card.penalty_cite && card.penalty_cite !== card.cite;
     law.push("", other ? `${card.penalty_cite} says:` : "The same section also says:", "", `"${card.penalty_quote.trim()}"`);
   }
 
   const demand = [
-    `Please return ${amount}, or send me a written, itemized list of any deductions together with the rest of the deposit, by ${longDate(due)}.`,
-    fwd ? `You can send it to the forwarding address I gave you (${oneLine(fwd)}).` : "",
-    `If I don't receive it by then, I plan to ${inp.facts.next_step ? oneLine(inp.facts.next_step).replace(/\.$/, "") : "file a claim in small claims court"}.`,
+    k.demand(inp, longDate(due)),
+    k.extra ? k.extra(inp) : "",
+    `If I don't receive it by then, I plan to ${inp.facts.next_step ? oneLine(inp.facts.next_step).replace(/\.$/, "") : k.defaultNext}.`,
   ].filter(Boolean).join(" ");
 
   const letter = [
@@ -213,7 +257,7 @@ export async function composeLetter(inp: ComposeIn, model: ModelCall | null): Pr
     "",
     who,
     "",
-    `Re: Return of my security deposit${inp.facts.address ? ` for ${oneLine(inp.facts.address)}` : ""}`,
+    `Re: ${k.subject}${inp.category === "deposit" && inp.facts.address ? ` for ${oneLine(inp.facts.address)}` : ""}`,
     "",
     `Dear ${who}:`,
     "",
@@ -239,7 +283,7 @@ export async function composeLetter(inp: ComposeIn, model: ModelCall | null): Pr
   const cover = [
     SEND_HOW,
     "Fill in your name and contact line at the bottom. Read every sentence; change anything that isn't exactly right.",
-    `The law quoted is copied word for word from ${stateName}'s official statute page, linked below. Some cities have extra rules.`,
+    `The law quoted is copied word for word from ${stateName}'s official statute page, linked below.${inp.category === "deposit" ? " Some cities have extra rules." : ""}`,
     inp.lawyer ? "Since you have a lawyer or a court case, show this to your lawyer before you send it." : "",
     NOT_ADVICE,
   ].filter(Boolean).join("\n\n");
