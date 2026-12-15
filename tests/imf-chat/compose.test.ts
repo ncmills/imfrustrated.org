@@ -82,7 +82,7 @@ test("checks: strays, brackets, law words", () => {
   assert.deepEqual(letterProblems("Sincerely,\n[Your name]\n[Your phone or email]"), []);
 });
 
-test("wages: a state with a card gets a custom final-pay letter; no card -> final paycheck template", async () => {
+test("wages: a state with a card gets a custom final-pay letter; no card (FL) -> final paycheck template", async () => {
   const answers = { story: "They fired me on November 20 and never paid my last week, $340.", tried: "Emailed twice" };
   const base = { category: "wages", facts: { counterparty: "Mulberry Cleaners", amount_usd: 340 }, answers, visitorText: Object.values(answers).join("\n"), lawyer: false, today: new Date(Date.UTC(2026, 11, 14, 17)) };
   const r = await composeLetter({ ...base, state: "WA" }, null);
@@ -92,7 +92,7 @@ test("wages: a state with a card gets a custom final-pay letter; no card -> fina
   assert.match(r.letter!, /Please pay me the \$340 you owe me by December 28, 2026\./);
   assert.match(r.letter!, /file a wage claim with the state labor department/);
   assert.deepEqual(letterProblems(r.letter!), []);
-  const t = await composeLetter({ ...base, state: "CA" }, null);
+  const t = await composeLetter({ ...base, state: "FL" }, null);
   assert.equal(t.kind, "template");
   assert.match(t.sources[0].url, /final-paycheck-demand$/);
 });

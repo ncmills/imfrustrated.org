@@ -16,6 +16,18 @@ export const WAGE_CARDS: Record<string, DepositCard> = {
     "penalty_quote": "Except as provided in subsection B of this section, if an employer, in violation of this chapter, fails to pay wages due any employee, the employee may recover in a civil action against an employer or former employer an amount that is treble the amount of the unpaid wages.",
     "verified_at": "2026-12-14"
   },
+  "CA": {
+    "state": "CA",
+    "status": "OK",
+    "cite": "Cal. Lab. Code §§ 201–202",
+    "official_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=201",
+    "deadline_days": null,
+    "deadline_quote": "If an employer discharges an employee, the wages earned and unpaid at the time of discharge are due and payable immediately. ... If an employee not having a written contract for a definite period quits his or her employment, his or her wages shall become due and payable not later than 72 hours thereafter, unless the employee has given 72 hours previous notice of his or her intention to quit, in which case the employee is entitled to his or her wages at the time of quitting.",
+    "penalty_cite": "Cal. Lab. Code § 203",
+    "penalty_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=203",
+    "penalty_quote": "If an employer willfully fails to pay, without abatement or reduction, in accordance with Sections 201, 201.3, 201.5, 201.6, 201.8, 201.9, 202, and 205.5, any wages of an employee who is discharged or who quits, the wages of the employee shall continue as a penalty from the due date thereof at the same rate until paid or until an action therefor is commenced; but the wages shall not continue for more than 30 days.",
+    "verified_at": "2026-12-14"
+  },
   "CT": {
     "state": "CT",
     "status": "OK",

@@ -1,0 +1,1 @@
+California quotes (deposit Civ. Code 1950.5; wages Lab. Code 201, 202, 203) were checked word for word against the Legislature's official bulk data (pubinfo_2025.zip from downloads.leginfo.legislature.ca.gov, loaded into ~/work/imf-statutes/ca.db on the mini), because leginfo's web pages sit behind a bot check. Section 1950.5 is the version effective 2026-01-01.

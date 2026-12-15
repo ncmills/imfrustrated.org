@@ -41,6 +41,18 @@ export const DEPOSIT_CARDS: Record<string, DepositCard> = {
     "deadline_quote": "Within fourteen days, excluding Saturdays, Sundays or other legal holidays, after termination of the tenancy and delivery of possession and demand by the tenant the landlord shall provide the tenant an itemized list of all deductions together with the amount due and payable to the tenant, if any.",
     "penalty_quote": "If the landlord fails to comply with subsection D of this section, the tenant may recover the property and money due the tenant together with damages in an amount equal to twice the amount wrongfully withheld."
   },
+  "CA": {
+    "state": "CA",
+    "status": "OK",
+    "cite": "Cal. Civ. Code § 1950.5",
+    "official_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5",
+    "deadline_days": null,
+    "deadline_quote": "No later than 21 calendar days after the tenant has vacated the premises, ... the landlord shall furnish the tenant, a copy of an itemized statement indicating the basis for, and the amount of, any security received and the disposition of the security, and shall return any remaining portion of the security to the tenant",
+    "penalty_cite": "Cal. Civ. Code § 1950.5",
+    "penalty_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5",
+    "penalty_quote": "The bad faith claim or retention by a landlord or the landlord’s successors in interest of the security or any portion thereof in violation of this section, or the bad faith demand of replacement of security in violation of subdivision (k), may subject the landlord or the landlord’s successors in interest to statutory damages of up to twice the amount of the security, in addition to actual damages.",
+    "verified_at": "2026-12-14"
+  },
   "CO": {
     "state": "CO",
     "status": "OK",
