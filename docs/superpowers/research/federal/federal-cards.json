@@ -1,0 +1,38 @@
+{
+  "FED-1692G": {
+    "label": "Debt collector: written validation notice (FDCPA)",
+    "cite": "15 U.S.C. § 1692g",
+    "official_url": "https://www.law.cornell.edu/uscode/text/15/1692g",
+    "penalty_url": "https://www.law.cornell.edu/uscode/text/15/1692g",
+    "deadline_days": 30,
+    "deadline_quote": "within thirty days after receipt of the notice, disputes the validity of the debt, or any portion thereof, the debt will be assumed to be valid by the debt collector",
+    "penalty_quote": "the debt collector shall cease collection of the debt, or any disputed portion thereof, until the debt collector obtains verification of the debt or a copy of a judgment"
+  },
+  "FED-1666": {
+    "label": "Credit card billing error (FCBA)",
+    "cite": "15 U.S.C. § 1666",
+    "official_url": "https://www.law.cornell.edu/uscode/text/15/1666",
+    "penalty_url": "https://www.law.cornell.edu/uscode/text/15/1666",
+    "deadline_days": 30,
+    "deadline_quote": "not later than thirty days after the receipt of the notice, send a written acknowledgment thereof to the obligor",
+    "penalty_quote": "not later than two complete billing cycles of the creditor (in no event later than ninety days) after the receipt of the notice and prior to taking any action to collect the amount"
+  },
+  "FED-1681I": {
+    "label": "Credit report: dispute an item with the credit bureau (FCRA)",
+    "cite": "15 U.S.C. § 1681i",
+    "official_url": "https://www.law.cornell.edu/uscode/text/15/1681i",
+    "penalty_url": "https://www.law.cornell.edu/uscode/text/15/1681i",
+    "deadline_days": 30,
+    "deadline_quote": "before the end of the 30-day period beginning on the date on which the agency receives the notice of the dispute from the consumer or reseller",
+    "penalty_quote": "conduct a reasonable reinvestigation to determine whether the disputed information is inaccurate"
+  },
+  "FED-260-4": {
+    "label": "Airline fee for a service not provided (DOT refund rule)",
+    "cite": "14 CFR § 260.4",
+    "official_url": "https://www.law.cornell.edu/cfr/text/14/260.4",
+    "penalty_url": null,
+    "deadline_days": null,
+    "deadline_quote": "a prompt and automatic refund to a consumer for any fees it collected from the consumer for ancillary services if the service was not provided through no fault of the consumer",
+    "penalty_quote": null
+  }
+}
