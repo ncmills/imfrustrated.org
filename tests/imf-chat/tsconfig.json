@@ -9,7 +9,9 @@
     "resolveJsonModule": true,
     "skipLibCheck": true,
     "types": ["node"],
-    "rootDir": "../.."
+    "rootDir": "../..",
+    "baseUrl": "../..",
+    "paths": { "@/*": ["src/*"] }
   },
   "include": ["./*.test.ts", "../../src/lib/imf-chat/**/*.ts", "../../src/lib/crisis-terms.json"]
 }

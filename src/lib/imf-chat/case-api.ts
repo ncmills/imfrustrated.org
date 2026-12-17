@@ -265,7 +265,7 @@ export async function handleCasePost(
     turns.push(v.lawyer ? { step: "safety", at, lawyer: true } : { step: "safety", at });
     next = NEXT.category;
   } else if (step === "category") {
-    if (typeof raw !== "string" || !CATEGORIES.has(raw)) return err(400, "bad_category");
+    if (typeof raw !== "string" || !(CATEGORIES.has(raw) || (raw === "parking" && env.IMF_PARKING_CHAT === "1"))) return err(400, "bad_category");
     patch.category = raw;
     next = planned({ state: c.state, category: raw }, {}, raw, now);
   } else if (step === "submit") {
@@ -369,7 +369,7 @@ export function composeInputFor(c: CaseRow, now: number): ComposeIn {
 
 export async function composeAndStore(store: ChatStore, c: CaseRow, env: Env, now: number, model?: ModelCall | null): Promise<string> {
   const composed = await composeLetter(
-    { ...composeInputFor(c, now), federal: env.IMF_FEDERAL_LETTERS === "1" },
+    { ...composeInputFor(c, now), federal: env.IMF_FEDERAL_LETTERS === "1", parking: env.IMF_PARKING_CHAT === "1" },
     model === undefined ? anthropicModel(env.ANTHROPIC_API_KEY) : model,
   );
   if (composed.letter) {

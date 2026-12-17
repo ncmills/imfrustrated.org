@@ -13,6 +13,7 @@ import { REFUND_CARDS } from "./law-cards/refunds";
 export type LawCard = DepositCard;
 import { YES_ANSWER, type Facts } from "./intake";
 import { federalLetter, pickFederalCard } from "./federal-letters";
+import { parkingLetter } from "./parking";
 
 export type Composed = {
   kind: "custom" | "template" | "none";
@@ -36,6 +37,8 @@ export type ComposeIn = {
   today: Date;
   /** NO-GATING 12-17: federal letters on (IMF_FEDERAL_LETTERS=1). Off by default. */
   federal?: boolean;
+  /** ANSWERS-1217-A: parking letters from the verified library (IMF_PARKING_CHAT=1). Off by default. */
+  parking?: boolean;
 };
 
 export type ModelCall = (system: string, user: string) => Promise<string>;
@@ -278,6 +281,18 @@ export function lawCard(category: string | null, state: string | null): LawCard 
 export const depositCard = (state: string | null) => lawCard("deposit", state);
 
 export async function composeLetter(inp: ComposeIn, model: ModelCall | null): Promise<Composed> {
+  if (inp.parking && inp.category === "parking") {
+    const got = parkingLetter(inp.answers.story ?? "", longDate(inp.today, tzFor(inp.state)));
+    if (got && letterProblems(got.letter).length === 0) {
+      const url = got.defense.sources[0]?.url ?? got.defense.codeCite.url;
+      return {
+        kind: "template", letter: got.letter, cover: `${TEMPLATE_LINE}\n\n${NOT_ADVICE}`,
+        sources: [{ label: got.defense.codeCite.label, url: got.defense.codeCite.url }, { label: got.city.agency, url }],
+        verdict: "template",
+      };
+    }
+    return { kind: "none", letter: null, cover: NONE_LINE, sources: [], verdict: "none" };
+  }
   if (inp.federal) {
     const pick = pickFederalCard(inp.category, inp.answers.story ?? "");
     if (pick) {
