@@ -5,6 +5,7 @@ import { Header, SiteFooter } from "@/components/ClientSections";
 import { chatEnabled, letterChatAccess } from "@/lib/imf-chat/flags";
 import { PAGE_NOTICE, PAUSED_LINE } from "./copy";
 import { LetterChat } from "./LetterChat";
+import { CoverageBox } from "./CoverageBox";
 
 // Beta token, or anyone once IMF_CHAT_PUBLIC=1 (flags.letterChatAccess). Never indexed (robots noindex,nofollow) until the front-door proposal says otherwise. Uses the normal site header + footer (front-door PR).
 export const metadata: Metadata = {
@@ -31,6 +32,7 @@ export default async function LetterChatPage({ searchParams }: Props) {
         <p className="mb-6 rounded border px-3 py-2 text-sm" role="note" data-testid="letter-chat-notice">
           {PAGE_NOTICE}
         </p>
+        <CoverageBox />
         {enabled ? (
           <LetterChat beta={beta} />
         ) : (
