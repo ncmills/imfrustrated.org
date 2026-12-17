@@ -8,7 +8,7 @@ import { CRISIS_CARD, RESOURCES_LINE, crisisTierTurns } from "./crisis";
 import { chatEnabled, chatIsPublic } from "./flags";
 import { redact } from "./redact";
 import {
-  NO_NAME_LINE, RECIPIENT_PROMPT, applyAnswer, resolveDeadline, resolveNextStep, confirmLine, guardFacts, isNameLike, mergeFacts, planNext, rulesExtract, stepsFor,
+  NO_NAME_LINE, RECIPIENT_PROMPT, aiExtractPass, applyAnswer, resolveDeadline, resolveNextStep, confirmLine, guardFacts, isNameLike, mergeFacts, planNext, rulesExtract, stepsFor,
   type Answers, type ExtractPass, type Facts,
 } from "./intake";
 import type { CaseRow, ChatStore } from "./store";
@@ -292,9 +292,12 @@ export async function handleCasePost(
     }
     if (step === "story") {
       // One extract pass per story, on redacted text only; its output is stored so the poll replays it.
+      // Unit 2: the AI follow-up pass runs only when the key exists; without it the fixed rules pass stays.
+      const extModel = opts.model === undefined ? anthropicModel(env.ANTHROPIC_API_KEY) : opts.model;
+      const extract: ExtractPass = opts.extract ?? (extModel ? aiExtractPass(extModel) : rulesExtract);
       let facts: Facts;
       try {
-        facts = guardFacts(await (opts.extract ?? rulesExtract)(r.text, ctx));
+        facts = guardFacts(await extract(r.text, ctx));
       } catch {
         facts = guardFacts(rulesExtract(r.text, ctx));
       }

@@ -316,6 +316,51 @@ export function rulesExtract(story: string, ctx: ExtractCtx = {}): Facts {
   return f;
 }
 
+// ---------- unit 2 (Control 12-17): AI follow-ups through the ExtractPass seam ----------
+// A cheap model reads the story and fills only the gaps the rules left. It may answer only with text
+// that is already in the story: a counterparty must appear word for word in the story, an amount must
+// be one findAmounts() found in it. Anything else is dropped. Known rules facts are never overwritten.
+// No model output reaches the letter except through these checked fields and the facts paragraph.
+export const EXTRACT_SYSTEM =
+  "You read one visitor's story about a money or service problem. Reply with ONLY a JSON object with two keys: " +
+  "\"counterparty\" (the business or person the visitor has the dispute with, copied exactly from the story, or null) and " +
+  "\"amount_usd\" (the main dollar amount the visitor is owed, as a number copied from the story, or null). " +
+  "Do not write a letter, legal rules, advice, or any other text. Do not invent names or numbers.";
+
+export type ExtractModel = (system: string, user: string) => Promise<string>;
+
+function jsonObject(raw: string): Record<string, unknown> | null {
+  const m = String(raw ?? "").match(/\{[\s\S]*\}/);
+  if (!m) return null;
+  try {
+    const j = JSON.parse(m[0]) as unknown;
+    return j && typeof j === "object" && !Array.isArray(j) ? (j as Record<string, unknown>) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Gap-filling ExtractPass: rules first, then the model's checked answers. Any failure returns the rules result. */
+export function aiExtractPass(call: ExtractModel): ExtractPass {
+  return async (text, ctx) => {
+    const base = rulesExtract(text, ctx);
+    let raw: string;
+    try {
+      raw = await call(EXTRACT_SYSTEM, `Category: ${ctx.category ?? "unknown"}\nState: ${ctx.state ?? "unknown"}\nStory:\n${text}`);
+    } catch {
+      return base;
+    }
+    const j = jsonObject(raw);
+    if (!j) return base;
+    const add: Facts = {};
+    const who = typeof j.counterparty === "string" ? j.counterparty.trim() : "";
+    if (who && String(text).toLowerCase().includes(who.toLowerCase())) add.counterparty = who;
+    const amt = typeof j.amount_usd === "number" ? j.amount_usd : NaN;
+    if (Number.isFinite(amt) && findAmounts(String(text), { bare: false }).some((a) => a.value === amt)) add.amount_usd = amt;
+    return mergeFacts(base, add);
+  };
+}
+
 /** Applied to any pass's output: a non-name counterparty is dropped, a non-finite amount too. */
 export function guardFacts(f: Facts): Facts {
   const g: Facts = { ...f };
