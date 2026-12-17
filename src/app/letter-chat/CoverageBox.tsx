@@ -11,7 +11,7 @@ export function CoverageBox() {
         {rows.map((r) => (
           <li key={r.key}>
             <p>
-              <strong>{r.label}</strong>: {r.codes.length} states. {r.what}
+              <strong>{r.label}</strong>: {r.codes.length} jurisdictions. {r.what}
             </p>
             <p className="mt-1" data-testid={`coverage-states-${r.key}`}>
               {r.codes.map((c) => stateName(c)).join(", ")}

@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
 export const alt =
-  "Free Tools — I'm Frustrated dot Org — free legal tools for the people we serve";
+  "Free Tools — I'm Frustrated.org — free legal tools for the people we serve";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

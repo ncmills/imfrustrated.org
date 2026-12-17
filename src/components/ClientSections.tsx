@@ -133,7 +133,7 @@ export function Header({ chatPublic = false }: { chatPublic?: boolean } = {}) {
       }`}
     >
       <div className="px-4 sm:px-6 lg:px-20 flex items-center justify-between gap-2 h-16 md:h-20">
-        <Link href="/" className="shrink-0" aria-label="I'm Frustrated dot Org — home">
+        <Link href="/" className="shrink-0" aria-label="I'm Frustrated.org — home">
           <Logo compact />
         </Link>
 

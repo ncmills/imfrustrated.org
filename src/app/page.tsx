@@ -96,7 +96,7 @@ const tools: {
   {
     n: "03",
     badge: "Free disability tools",
-    name: "A.I. SSDI",
+    name: "AISSDI",
     href: "https://aissdi.com",
     desc: "Denied Social Security disability? Estimate your approval odds, look up your assigned judge, and weigh your appeal — from public SSA data.",
   },

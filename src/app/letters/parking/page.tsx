@@ -6,7 +6,7 @@ import { getAllParkingCities } from "@/data/parking";
 import { buildOpenGraph } from "@/lib/og";
 
 export const metadata: Metadata = {
-  title: "How to Fight a Parking Ticket, City by City | I'm Frustrated dot Org",
+  title: "How to Fight a Parking Ticket, City by City | I'm Frustrated.org",
   description:
     "Free, city-specific parking-ticket dispute statements — the exact defense to write, where to submit it, and the deadline that matters. Verified against each city's official rules.",
   alternates: { canonical: "https://imfrustrated.org/letters/parking" },

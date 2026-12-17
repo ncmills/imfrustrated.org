@@ -1,7 +1,7 @@
 // Blog content layer — reads MDX posts from /content/blog at build time.
 // The render target for the Second Nick blog engine, which writes MDX into
 // content/blog. Data shape ported from plan-my-party/src/lib/blog.ts (via
-// offsite-outpost); styled for I'm Frustrated dot Org in the route files.
+// offsite-outpost); styled for I'm Frustrated.org in the route files.
 // No "server-only" import: sitemap.ts (unit-tested under vitest) reads it too.
 import fs from "node:fs";
 import path from "node:path";

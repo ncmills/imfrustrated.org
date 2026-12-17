@@ -27,7 +27,7 @@ export async function generateMetadata({
   if (!c || !d) return {};
   const url = `https://imfrustrated.org/letters/parking/${c.slug}/${d.slug}`;
   return {
-    title: `${d.title} | I'm Frustrated dot Org`,
+    title: `${d.title} | I'm Frustrated.org`,
     description: d.metaDescription,
     alternates: { canonical: url },
     openGraph: buildOpenGraph({
@@ -66,10 +66,10 @@ export default async function ParkingDefensePage({
     url,
     datePublished: d.publishedAt,
     dateModified: d.updatedAt ?? d.publishedAt,
-    author: { "@type": "Organization", name: "I'm Frustrated dot Org", url: "https://imfrustrated.org" },
+    author: { "@type": "Organization", name: "I'm Frustrated.org", url: "https://imfrustrated.org" },
     publisher: {
       "@type": "Organization",
-      name: "I'm Frustrated dot Org",
+      name: "I'm Frustrated.org",
       url: "https://imfrustrated.org",
     },
     isAccessibleForFree: true,
@@ -130,7 +130,7 @@ export default async function ParkingDefensePage({
     datePublished: d.publishedAt,
     dateModified: d.updatedAt ?? d.publishedAt,
     inLanguage: "en-US",
-    creator: { "@type": "Organization", name: "I'm Frustrated dot Org", url: "https://imfrustrated.org" },
+    creator: { "@type": "Organization", name: "I'm Frustrated.org", url: "https://imfrustrated.org" },
     isAccessibleForFree: true,
     audience: {
       "@type": "Audience",

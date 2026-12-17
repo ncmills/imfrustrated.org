@@ -6,23 +6,23 @@ import { Header, Reveal, Interactions, SiteFooter } from "@/components/ClientSec
 import { chatPublic } from "@/lib/imf-chat/flags";
 
 export const metadata: Metadata = {
-  title: "Free Tools | I'm Frustrated dot Org",
+  title: "Free Tools | I'm Frustrated.org",
   description:
-    "Free legal tools built by I'm Frustrated dot Org for the people we serve. Currently featuring I Don't Have a Will — a free, private, state-specific will generator. Your names, addresses and amounts never leave your device.",
+    "Free legal tools built by I'm Frustrated.org for the people we serve. Currently featuring I Don't Have a Will — a free, private, state-specific will generator. Your names, addresses and amounts never leave your device.",
   alternates: { canonical: "https://imfrustrated.org/free-tools" },
   openGraph: buildOpenGraph({
     path: "/free-tools",
-    title: "Free Tools | I'm Frustrated dot Org",
+    title: "Free Tools | I'm Frustrated.org",
     description:
-      "Free legal tools built by I'm Frustrated dot Org for the people we serve. Currently featuring I Don't Have a Will — a free, private, state-specific will generator.",
+      "Free legal tools built by I'm Frustrated.org for the people we serve. Currently featuring I Don't Have a Will — a free, private, state-specific will generator.",
     // src/app/free-tools/opengraph-image.tsx exists — omit `images` so it merges in.
     hasRouteImage: true,
   }),
   twitter: {
     card: "summary_large_image",
-    title: "Free Tools | I'm Frustrated dot Org",
+    title: "Free Tools | I'm Frustrated.org",
     description:
-      "Free legal tools built by I'm Frustrated dot Org for the people we serve.",
+      "Free legal tools built by I'm Frustrated.org for the people we serve.",
   },
 };
 
@@ -39,11 +39,11 @@ export default function FreeToolsPage() {
   const collectionSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Free Legal Tools by I'm Frustrated dot Org",
+    name: "Free Legal Tools by I'm Frustrated.org",
     url: "https://imfrustrated.org/free-tools",
     description:
-      "A collection of free legal tools published by I'm Frustrated dot Org for people who need to handle a legal task themselves rather than hire a lawyer.",
-    isPartOf: { "@type": "WebSite", name: "I'm Frustrated dot Org", url: "https://imfrustrated.org" },
+      "A collection of free legal tools published by I'm Frustrated.org for people who need to handle a legal task themselves rather than hire a lawyer.",
+    isPartOf: { "@type": "WebSite", name: "I'm Frustrated.org", url: "https://imfrustrated.org" },
     hasPart: [
       {
         "@type": "WebApplication",
@@ -56,7 +56,7 @@ export default function FreeToolsPage() {
           "A free self-help tool to draft a simple will in about 10 minutes. Covers all 50 US states and DC. Your names, addresses and amounts never leave your device. No account, no fees.",
         provider: {
           "@type": "NGO",
-          name: "I'm Frustrated dot Org",
+          name: "I'm Frustrated.org",
           url: "https://imfrustrated.org",
         },
       },
@@ -68,7 +68,7 @@ export default function FreeToolsPage() {
           "A free library of plain-English letter templates that invoke real federal and state statutes — security deposits, billing errors, debt validation, medical records, credit-report disputes, and more.",
         provider: {
           "@type": "NGO",
-          name: "I'm Frustrated dot Org",
+          name: "I'm Frustrated.org",
           url: "https://imfrustrated.org",
         },
       },
@@ -83,7 +83,7 @@ export default function FreeToolsPage() {
           "Free Social Security disability decision tools for claimants and their attorneys. Estimate the approval odds for a claim like yours, look up any administrative law judge's approval rate and hearing-office wait times, and weigh your appeal options (Appeals Council remand rates) — all built from public SSA data. No account required.",
         provider: {
           "@type": "NGO",
-          name: "I'm Frustrated dot Org",
+          name: "I'm Frustrated.org",
           url: "https://imfrustrated.org",
         },
       },
@@ -280,7 +280,7 @@ export default function FreeToolsPage() {
               >
                 <div className="w-12 h-12 rounded-[14px] bg-mist text-sage grid place-items-center font-disp font-bold text-base mb-5">03</div>
                 <p className="text-clay text-[0.72rem] font-semibold uppercase tracking-[0.2em] mb-2">Free disability tools</p>
-                <h3 className="font-disp font-semibold text-sage text-2xl tracking-[-0.02em]">A.I. SSDI</h3>
+                <h3 className="font-disp font-semibold text-sage text-2xl tracking-[-0.02em]">AISSDI</h3>
                 <p className="text-sage-2 mt-2.5 leading-relaxed">
                   A Social Security disability denial isn&rsquo;t the end of the road — most cases that win,
                   win on appeal. AISSDI turns public SSA data into plain decision tools: estimate the

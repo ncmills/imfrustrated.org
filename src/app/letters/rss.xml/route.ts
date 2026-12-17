@@ -44,12 +44,12 @@ export async function GET() {
   const rss = `<?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>I'm Frustrated dot Org — Letter Templates</title>
+    <title>I'm Frustrated.org — Letter Templates</title>
     <link>${baseUrl}/letters</link>
     <atom:link href="${baseUrl}/letters/rss.xml" rel="self" type="application/rss+xml" />
     <description>Free, plain-English letter templates that invoke real federal and state statutes. New templates added regularly.</description>
     <language>en-US</language>
-    <copyright>I'm Frustrated dot Org</copyright>
+    <copyright>I'm Frustrated.org</copyright>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <pubDate>${pubDate}</pubDate>
     <ttl>1440</ttl>

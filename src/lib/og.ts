@@ -31,7 +31,7 @@ import type { Metadata } from "next";
  *                           otherwise render no `og:image` at all.
  */
 
-export const SITE_NAME = "I'm Frustrated dot Org";
+export const SITE_NAME = "I'm Frustrated.org";
 export const SITE_URL = "https://imfrustrated.org";
 export const SITE_LOCALE = "en_US";
 
@@ -40,7 +40,7 @@ export const ROOT_OG_IMAGE = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "I'm Frustrated dot Org — you don't always need a lawyer",
+  alt: "I'm Frustrated.org — you don't always need a lawyer",
 } as const;
 
 export type BuildOpenGraphArgs = {

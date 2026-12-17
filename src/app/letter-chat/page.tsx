@@ -6,11 +6,20 @@ import { chatEnabled, letterChatAccess } from "@/lib/imf-chat/flags";
 import { PAGE_NOTICE, PAUSED_LINE } from "./copy";
 import { LetterChat } from "./LetterChat";
 import { CoverageBox } from "./CoverageBox";
+import { buildOpenGraph } from "@/lib/og";
 
 // Beta token, or anyone once IMF_CHAT_PUBLIC=1 (flags.letterChatAccess). Never indexed (robots noindex,nofollow) until the front-door proposal says otherwise. Uses the normal site header + footer (front-door PR).
 export const metadata: Metadata = {
   title: "Letter chat",
   robots: { index: false, follow: false },
+  alternates: { canonical: "/letter-chat" },
+  openGraph: buildOpenGraph({
+    path: "/letter-chat",
+    type: "website",
+    title: "Letter chat | I'm Frustrated.org",
+    description: "Describe your situation and get a letter with the law cited, free and without an account.",
+    hasRouteImage: true,
+  }),
 };
 
 export const dynamic = "force-dynamic";
@@ -29,6 +38,7 @@ export default async function LetterChatPage({ searchParams }: Props) {
     <div className="min-h-screen">
       <Header />
       <main className="mx-auto max-w-2xl px-4 pt-24 pb-10 md:pt-28">
+        <h1 className="sr-only">Letter chat: write your letter with the law cited</h1>
         <p className="mb-6 rounded border px-3 py-2 text-sm" role="note" data-testid="letter-chat-notice">
           {PAGE_NOTICE}
         </p>

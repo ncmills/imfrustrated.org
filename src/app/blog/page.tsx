@@ -5,7 +5,7 @@ import { chatPublic } from "@/lib/imf-chat/flags";
 import { buildOpenGraph, SITE_URL, absoluteUrl } from "@/lib/og";
 import { getAllPosts, formatPostDate } from "@/lib/blog";
 
-const TITLE = "Blog | I'm Frustrated dot Org";
+const TITLE = "Blog | I'm Frustrated.org";
 const DESCRIPTION =
   "Plain-language explainers on the statutes, letters and offices people get sent to: what the law actually says, and what to do next.";
 
@@ -28,7 +28,7 @@ export default function BlogIndexPage() {
   const blogSchema = {
     "@context": "https://schema.org",
     "@type": "Blog",
-    name: "I'm Frustrated dot Org Blog",
+    name: "I'm Frustrated.org Blog",
     url: `${SITE_URL}/blog`,
     blogPost: posts.slice(0, 25).map((p) => ({
       "@type": "BlogPosting",

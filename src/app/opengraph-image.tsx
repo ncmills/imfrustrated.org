@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
 export const alt =
-  "I'm Frustrated dot Org — you don't always need a lawyer";
+  "I'm Frustrated.org — you don't always need a lawyer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

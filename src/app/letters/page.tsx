@@ -13,7 +13,7 @@ import { getAllParkingCities } from "@/data/parking";
 import { buildOpenGraph } from "@/lib/og";
 
 export const metadata: Metadata = {
-  title: "Letter Templates That Get You What You're Owed | I'm Frustrated dot Org",
+  title: "Letter Templates That Get You What You're Owed | I'm Frustrated.org",
   description:
     "Free, plain-English letter templates that invoke real statutes — security deposits, billing errors, debt validation, medical records, credit-report disputes. Free to use, no account.",
   alternates: {
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   openGraph: buildOpenGraph({
     path: "/letters",
-    title: "Letter Templates | I'm Frustrated dot Org",
+    title: "Letter Templates | I'm Frustrated.org",
     description:
       "Free, plain-English letter templates that invoke real statutes — security deposits, billing errors, debt validation, medical records, credit-report disputes.",
     // src/app/letters/ has NO colocated opengraph-image file — only its children do.
@@ -133,11 +133,11 @@ export default function LettersHubPage() {
   const collectionSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Letter Templates by I'm Frustrated dot Org",
+    name: "Letter Templates by I'm Frustrated.org",
     url: "https://imfrustrated.org/letters",
     description:
       "A free library of plain-English letter templates that invoke real federal and state statutes — free to use without an account.",
-    isPartOf: { "@type": "WebSite", name: "I'm Frustrated dot Org", url: "https://imfrustrated.org" },
+    isPartOf: { "@type": "WebSite", name: "I'm Frustrated.org", url: "https://imfrustrated.org" },
     hasPart: letters.map((l) => ({
       "@type": "Article",
       name: l.title,

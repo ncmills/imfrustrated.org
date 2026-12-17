@@ -29,12 +29,12 @@ export async function generateMetadata({
   const letters = getLettersByCategory(meta.slug);
   if (letters.length === 0) return {};
   return {
-    title: `${meta.label} Letter Templates | I'm Frustrated dot Org`,
+    title: `${meta.label} Letter Templates | I'm Frustrated.org`,
     description: `Free ${meta.label.toLowerCase()} letter templates that invoke real statutes — free to use, no account. ${meta.blurb}`,
     alternates: { canonical: `https://imfrustrated.org/letters/${meta.slug}` },
     openGraph: buildOpenGraph({
       path: `/letters/${meta.slug}`,
-      title: `${meta.label} Letter Templates | I'm Frustrated dot Org`,
+      title: `${meta.label} Letter Templates | I'm Frustrated.org`,
       description: meta.blurb,
       // src/app/letters/[category]/opengraph-image.tsx exists — omit `images` so it merges in.
       hasRouteImage: true,

@@ -22,7 +22,7 @@ export async function generateMetadata({
   const c = getParkingCity(city);
   if (!c) return {};
   const url = `https://imfrustrated.org/letters/parking/${c.slug}`;
-  const title = `How to Fight a Parking Ticket in ${c.city} | I'm Frustrated dot Org`;
+  const title = `How to Fight a Parking Ticket in ${c.city} | I'm Frustrated.org`;
   const deadlinePhrase = c.contestDeadlineDays > 0 ? `your ${c.contestDeadlineDays}-day deadline` : `your ticket's deadline`;
   const description = `Contest a ${c.city} parking ticket yourself: the exact defense statement, where to submit it (${c.agency}), and ${deadlinePhrase}. Verified against ${c.state} rules.`;
   return {
@@ -63,10 +63,10 @@ export default async function ParkingCityPage({
     url,
     datePublished: c.publishedAt,
     dateModified: c.updatedAt ?? c.publishedAt,
-    author: { "@type": "Organization", name: "I'm Frustrated dot Org", url: "https://imfrustrated.org" },
+    author: { "@type": "Organization", name: "I'm Frustrated.org", url: "https://imfrustrated.org" },
     publisher: {
       "@type": "Organization",
-      name: "I'm Frustrated dot Org",
+      name: "I'm Frustrated.org",
       url: "https://imfrustrated.org",
     },
     isAccessibleForFree: true,

@@ -35,6 +35,11 @@ export async function generateMetadata({
       // src/app/blog/[slug]/ has no colocated opengraph-image file.
       hasRouteImage: false,
     }),
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.description,
+    },
   };
 }
 

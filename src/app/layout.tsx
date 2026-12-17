@@ -48,7 +48,7 @@ const jetbrains = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "I'm Frustrated dot Org — Free Legal Letters & Self-Help Tools",
+  title: "I'm Frustrated.org — Free Legal Letters & Self-Help Tools",
   description:
     "Free legal information and self-help tools: template letters, plain-English guides, and simple tools you use yourself. Not a law firm; not legal advice.",
   metadataBase: new URL("https://imfrustrated.org"),
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
   openGraph: buildOpenGraph({
     path: "/",
     type: "website",
-    title: "I'm Frustrated dot Org — Free Legal Letters & Self-Help Tools",
+    title: "I'm Frustrated.org — Free Legal Letters & Self-Help Tools",
     description:
       "Free legal information and self-help tools: template letters, plain-English guides, and simple tools you use yourself.",
     // src/app/opengraph-image.tsx exists — omit `images` so it merges in.
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
   }),
   twitter: {
     card: "summary_large_image",
-    title: "I'm Frustrated dot Org — Free Legal Letters & Self-Help Tools",
+    title: "I'm Frustrated.org — Free Legal Letters & Self-Help Tools",
     description:
       "Free legal information and self-help tools: template letters, plain-English guides, and simple tools you use yourself.",
   },
@@ -110,7 +110,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebSite",
-            "name": "I'm Frustrated dot Org",
+            "name": "I'm Frustrated.org",
             "url": "https://imfrustrated.org",
           }) }}
         />
@@ -119,7 +119,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "LegalService",
-            "name": "I'm Frustrated dot Org",
+            "name": "I'm Frustrated.org",
             "description": "Publishes free legal information, self-help guides, tools, and template letters. Not a law firm; does not give legal advice.",
             "url": "https://imfrustrated.org",
             "email": "info@imfrustrated.org",
@@ -136,7 +136,7 @@ export default function RootLayout({
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "What does I'm Frustrated dot Org do?",
+                "name": "What does I'm Frustrated.org do?",
                 "acceptedAnswer": {
                   "@type": "Answer",
                   "text": "We publish free legal information and self-help tools: template letters, plain-English guides, and simple tools. You find the letter that fits, fill it in with your facts, and send it yourself."
@@ -144,10 +144,10 @@ export default function RootLayout({
               },
               {
                 "@type": "Question",
-                "name": "Is I'm Frustrated dot Org a law firm?",
+                "name": "Is I'm Frustrated.org a law firm?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. I'm Frustrated dot Org is not a law firm and does not provide legal representation. No attorney-client relationship is formed through our service. We provide informational guidance only."
+                  "text": "No. I'm Frustrated.org is not a law firm and does not provide legal representation. No attorney-client relationship is formed through our service. We provide informational guidance only."
                 }
               },
               {
@@ -182,7 +182,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Organization",
-            "name": "I'm Frustrated dot Org",
+            "name": "I'm Frustrated.org",
             "legalName": "Imfrustrated.org, Inc.",
             "url": "https://imfrustrated.org",
             "logo": "https://imfrustrated.org/logo.svg",

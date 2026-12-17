@@ -4,7 +4,7 @@ import type { MDXRemoteProps } from "next-mdx-remote/rsc";
 
 type Components = MDXRemoteProps["components"];
 
-/* Prose-element overrides for MDX blog posts, in the I'm Frustrated dot Org
+/* Prose-element overrides for MDX blog posts, in the I'm Frustrated.org
    system (globals.css tokens: sage on warm off-white, clay accent, rule
    hairlines, font-disp headings). Modeled on plan-my-party's blog mdxComponents. */
 export const mdxComponents: Components = {

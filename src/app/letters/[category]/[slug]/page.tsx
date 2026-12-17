@@ -30,7 +30,7 @@ export async function generateMetadata({
   if (!letter) return {};
   const url = `https://imfrustrated.org/letters/${letter.category}/${letter.slug}`;
   return {
-    title: `${letter.title} | I'm Frustrated dot Org`,
+    title: `${letter.title} | I'm Frustrated.org`,
     description: letter.metaDescription,
     alternates: { canonical: url },
     openGraph: buildOpenGraph({
@@ -69,10 +69,10 @@ export default async function LetterPage({
     url,
     datePublished: letter.publishedAt,
     dateModified: letter.updatedAt ?? letter.publishedAt,
-    author: { "@type": "Organization", name: "I'm Frustrated dot Org", url: "https://imfrustrated.org" },
+    author: { "@type": "Organization", name: "I'm Frustrated.org", url: "https://imfrustrated.org" },
     publisher: {
       "@type": "Organization",
-      name: "I'm Frustrated dot Org",
+      name: "I'm Frustrated.org",
       url: "https://imfrustrated.org",
     },
     isAccessibleForFree: true,
@@ -104,7 +104,7 @@ export default async function LetterPage({
     datePublished: letter.publishedAt,
     dateModified: letter.updatedAt ?? letter.publishedAt,
     inLanguage: "en-US",
-    creator: { "@type": "Organization", name: "I'm Frustrated dot Org", url: "https://imfrustrated.org" },
+    creator: { "@type": "Organization", name: "I'm Frustrated.org", url: "https://imfrustrated.org" },
     isAccessibleForFree: true,
     audience: {
       "@type": "Audience",

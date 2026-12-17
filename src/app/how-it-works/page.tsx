@@ -6,15 +6,15 @@ import { chatPublic } from "@/lib/imf-chat/flags";
 import { buildOpenGraph } from "@/lib/og";
 
 export const metadata: Metadata = {
-  title: "How It Works | I'm Frustrated dot Org",
+  title: "How It Works | I'm Frustrated.org",
   description:
-    "How I'm Frustrated dot Org's free self-help letters and tools work: find your letter, fill it in with your facts, send it yourself, and when to get a lawyer instead.",
+    "How I'm Frustrated.org's free self-help letters and tools work: find your letter, fill it in with your facts, send it yourself, and when to get a lawyer instead.",
   alternates: { canonical: "https://imfrustrated.org/how-it-works" },
   openGraph: buildOpenGraph({
     path: "/how-it-works",
-    title: "How It Works | I'm Frustrated dot Org",
+    title: "How It Works | I'm Frustrated.org",
     description:
-      "How I'm Frustrated dot Org's free self-help letters and tools work: find it, fill it in, send it yourself.",
+      "How I'm Frustrated.org's free self-help letters and tools work: find it, fill it in, send it yourself.",
     // src/app/how-it-works/ has no colocated opengraph-image file.
     hasRouteImage: false,
   }),
@@ -59,7 +59,7 @@ export default function HowItWorksPage() {
     "@type": "HowTo",
     name: "How to Use a Free Self-Help Legal Letter",
     description:
-      "Three steps to using I'm Frustrated dot Org's free self-help letters and tools: find the right one, fill it in with your facts, and send it yourself.",
+      "Three steps to using I'm Frustrated.org's free self-help letters and tools: find the right one, fill it in with your facts, and send it yourself.",
     step: [
       {
         "@type": "HowToStep",
@@ -220,7 +220,7 @@ export default function HowItWorksPage() {
             <div className="bg-sage rounded-[32px] px-6 sm:px-10 md:px-14 py-14 md:py-16 text-center">
               <div className="max-w-xl mx-auto">
                 <TwoChoiceBox chatPublic={chatPublic(process.env)} tone="dark" />
-                <p className="font-accent italic text-xl text-clay-soft">chapter one starts with a few questions</p>
+                <p className="font-accent italic text-xl text-clay-soft">start with a few questions</p>
                 <h2 className="font-disp font-semibold text-bg text-3xl md:text-[2.6rem] tracking-[-0.03em] leading-tight mt-1.5">
                   Not sure which letter fits?
                 </h2>

@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { categoryMeta, getLettersByCategory, type LetterCategory } from "@/data/letters";
 
 export const runtime = "edge";
-export const alt = "Free letter template library — I'm Frustrated dot Org";
+export const alt = "Free letter template library — I'm Frustrated.org";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

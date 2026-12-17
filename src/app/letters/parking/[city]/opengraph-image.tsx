@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { getParkingCity } from "@/data/parking";
 
 export const runtime = "edge";
-export const alt = "Fight a parking ticket — I'm Frustrated dot Org";
+export const alt = "Fight a parking ticket — I'm Frustrated.org";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
