@@ -216,10 +216,22 @@ function notes(k: Kind, inp: ComposeIn): string {
   return lines.join("\n");
 }
 
+/** Unit 3 (IFDO-AI-VIA-MINI-KEY): the exact system + user prompt the facts paragraph is written from.
+ *  The mini sends these to the model through the SN router; the site's checks stay the same. */
+export function factsPromptFor(inp: ComposeIn): { system: string; user: string } | null {
+  const k = inp.category ? KINDS[inp.category] : undefined;
+  const card = lawCard(inp.category, inp.state);
+  if (!k || !card || (k.applies && !k.applies(inp))) return null;
+  return { system: factsSystem(k), user: `Notes from the ${k.role}:\n${notes(k, inp)}` };
+}
+
+/** The plain facts list is the only text that carries this line; a letter with it still has no prose paragraph. */
+export const PLAIN_FACTS_MARK = "The facts, in my own words:";
+
 function plainFacts(k: Kind, inp: ComposeIn): string {
   const bullets = k.plainSaid.map(([key, label]) => [label, inp.answers[`${key}_more`] ?? inp.answers[key]] as const).filter(([, v]) => !!v);
   let out = k.plainIntro(inp).join(" ");
-  if (bullets.length) out += "\n\nThe facts, in my own words:\n" + bullets.map(([l, v]) => `- ${l}: ${oneLine(v!)}`).join("\n");
+  if (bullets.length) out += "\n\n" + PLAIN_FACTS_MARK + "\n" + bullets.map(([l, v]) => `- ${l}: ${oneLine(v!)}`).join("\n");
   return out;
 }
 

@@ -12,7 +12,7 @@ import {
   type Answers, type ExtractPass, type Facts,
 } from "./intake";
 import type { CaseRow, ChatStore } from "./store";
-import { anthropicModel, composeLetter, type ModelCall } from "./compose";
+import { anthropicModel, composeLetter, type ComposeIn, type ModelCall } from "./compose";
 
 export type Env = Record<string, string | undefined>;
 export interface ApiIn { body: unknown; ip: string; header(name: string): string | null }
@@ -76,7 +76,7 @@ export function factsFrom(c: Pick<CaseRow, "state" | "category" | "turns">, skip
   }
   return guardFacts(f);
 }
-function answersFrom(turns: CaseRow["turns"]): Answers {
+export function answersFrom(turns: CaseRow["turns"]): Answers {
   const a: Answers = {};
   for (const t of turns ?? []) if (t.text && TEXT_STEPS.has(t.step)) a[t.step] = t.text;
   return a;
@@ -356,15 +356,20 @@ async function submit(
 /** IFDO-REDESIGN (Nick 12-14): the letter is written right here, no queue and no mini. The case is
  *  stored as a visible pass (or "out" when no letter fits), then the client's immediate poll shows
  *  it. Used by submit and by Control's "recompose" review of an old held case. */
-export async function composeAndStore(store: ChatStore, c: CaseRow, env: Env, now: number, model?: ModelCall | null): Promise<string> {
+/** The compose input for a stored case. Shared by submit, recompose and the prose path (unit 3). */
+export function composeInputFor(c: CaseRow, now: number): ComposeIn {
   const answers = answersFrom(c.turns);
+  return {
+    state: c.state, category: c.category, facts: factsFrom(c), answers,
+    visitorText: Object.values(answers).join("\n"),
+    lawyer: c.turns.some((t) => t.step === "safety" && (t as { lawyer?: boolean }).lawyer === true),
+    today: new Date(now),
+  };
+}
+
+export async function composeAndStore(store: ChatStore, c: CaseRow, env: Env, now: number, model?: ModelCall | null): Promise<string> {
   const composed = await composeLetter(
-    {
-      state: c.state, category: c.category, facts: factsFrom(c), answers,
-      visitorText: Object.values(answers).join("\n"),
-      lawyer: c.turns.some((t) => t.step === "safety" && (t as { lawyer?: boolean }).lawyer === true),
-      today: new Date(now),
-    },
+    composeInputFor(c, now),
     model === undefined ? anthropicModel(env.ANTHROPIC_API_KEY) : model,
   );
   if (composed.letter) {

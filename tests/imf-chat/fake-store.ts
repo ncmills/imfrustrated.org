@@ -34,6 +34,12 @@ export function fakeStore(clock: () => number = () => Date.now()): Fake {
     async getCaseById(id: string) {
       return cases.get(id) ?? null;
     },
+    async listRecentCases(sinceIso: string, limit: number) {
+      return [...cases.values()]
+        .filter((c) => !c.is_test && c.status === "pass" && c.created_at >= sinceIso)
+        .sort((a, b) => (a.created_at < b.created_at ? 1 : -1))
+        .slice(0, limit);
+    },
     async review(x) {
       const c = cases.get(x.case_id);
       if (!c) throw new Error("no such case");
