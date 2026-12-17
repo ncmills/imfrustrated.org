@@ -369,7 +369,7 @@ export function composeInputFor(c: CaseRow, now: number): ComposeIn {
 
 export async function composeAndStore(store: ChatStore, c: CaseRow, env: Env, now: number, model?: ModelCall | null): Promise<string> {
   const composed = await composeLetter(
-    composeInputFor(c, now),
+    { ...composeInputFor(c, now), federal: env.IMF_FEDERAL_LETTERS === "1" },
     model === undefined ? anthropicModel(env.ANTHROPIC_API_KEY) : model,
   );
   if (composed.letter) {

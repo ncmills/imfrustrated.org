@@ -12,6 +12,7 @@ import { REFUND_CARDS } from "./law-cards/refunds";
 /** Same shape for every problem type. */
 export type LawCard = DepositCard;
 import { YES_ANSWER, type Facts } from "./intake";
+import { federalLetter, pickFederalCard } from "./federal-letters";
 
 export type Composed = {
   kind: "custom" | "template" | "none";
@@ -33,6 +34,8 @@ export type ComposeIn = {
   visitorText: string;
   lawyer: boolean;
   today: Date;
+  /** NO-GATING 12-17: federal letters on (IMF_FEDERAL_LETTERS=1). Off by default. */
+  federal?: boolean;
 };
 
 export type ModelCall = (system: string, user: string) => Promise<string>;
@@ -275,6 +278,20 @@ export function lawCard(category: string | null, state: string | null): LawCard 
 export const depositCard = (state: string | null) => lawCard("deposit", state);
 
 export async function composeLetter(inp: ComposeIn, model: ModelCall | null): Promise<Composed> {
+  if (inp.federal) {
+    const pick = pickFederalCard(inp.category, inp.answers.story ?? "");
+    if (pick) {
+      const dateLine = longDate(inp.today, tzFor(inp.state));
+      const who = inp.facts.counterparty ?? "The company or person this concerns";
+      const letter = federalLetter(pick, inp.answers.story ?? "", who, dateLine);
+      if (letterProblems(letter).length === 0) {
+        return {
+          kind: "custom", letter, cover: `${NOT_ADVICE}\n\nThe law quoted is from ${pick.card.official_url}`,
+          sources: [{ label: pick.card.cite, url: pick.card.official_url }], verdict: "custom", facts_by: "plain",
+        };
+      }
+    }
+  }
   const k = inp.category ? KINDS[inp.category] : undefined;
   const card = lawCard(inp.category, inp.state);
   if (!k || !card || (k.applies && !k.applies(inp))) return templateFor(inp.category);
