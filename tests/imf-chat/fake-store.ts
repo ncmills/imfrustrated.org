@@ -36,7 +36,7 @@ export function fakeStore(clock: () => number = () => Date.now()): Fake {
     },
     async listRecentCases(sinceIso: string, limit: number) {
       return [...cases.values()]
-        .filter((c) => !c.is_test && c.status === "pass" && c.created_at >= sinceIso)
+        .filter((c) => c.is_test && c.status === "pass" && c.created_at >= sinceIso)
         .sort((a, b) => (a.created_at < b.created_at ? 1 : -1))
         .slice(0, limit);
     },

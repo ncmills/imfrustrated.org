@@ -34,7 +34,7 @@ export interface ChatStore {
   getCaseByTokenHash(tokenHash: string): Promise<CaseRow | null>;
   /** IFDO-REDESIGN recompose (Control review only). */
   getCaseById(id: string): Promise<CaseRow | null>;
-  /** Unit 3 (prose path): non-test passed cases created at or after sinceIso, newest first, at most limit. */
+  /** Unit 3 (prose path): passed BETA TEST cases created at or after sinceIso, newest first, at most limit (ANSWERS-1218-A: real cases unchanged). */
   listRecentCases(sinceIso: string, limit: number): Promise<CaseRow[]>;
   updateCase(id: string, patch: Partial<CaseRow>): Promise<void>;
   /** false when a unique index refused it (F7: one active letter job per case). */
@@ -90,7 +90,7 @@ export function supabaseStore(db: SupabaseClient): ChatStore {
     },
     async listRecentCases(sinceIso, limit) {
       const r = await db.from("imf_chat_cases").select("*")
-        .eq("is_test", false).eq("status", "pass").gte("created_at", sinceIso)
+        .eq("is_test", true).eq("status", "pass").gte("created_at", sinceIso)
         .order("created_at", { ascending: false }).limit(limit);
       return (must(r, "list recent cases") ?? []) as CaseRow[];
     },
