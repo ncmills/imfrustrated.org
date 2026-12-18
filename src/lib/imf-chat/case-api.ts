@@ -129,11 +129,12 @@ export const hashToken = sha256;
 
 /** 64-hex key for imf_rl_hit: HMAC-SHA256(IMF_CHAT_IP_SALT, ip). No salt -> null; callers
  *  fail closed. Never a plain sha256: an unsalted IPv4 hash is reversible by enumeration. */
-/** IFDO-TEST-EXEMPT-1218: the rate-limit key (HMAC of the mini's public IP, salted) for test traffic from the mini.
- *  Requests with this key skip the per-person turn, case and day caps. Empty = exemption off. Set from Control's read of today's row. */
-export const MINI_TEST = { key: "" };
-export function isMiniTestKey(key: string | null): boolean {
-  return !!key && MINI_TEST.key !== "" && key === MINI_TEST.key;
+/** IFDO-TEST-EXEMPT-2 (Control 15:56): test traffic is a request that carries the prose review credential
+ *  (x-imf-review-secret, the same secret the prose poller presents) with the same constant-time compare.
+ *  Such a request skips the turns-per-hour limit, casesPer24h, casesPer30d and testLettersPerDay, and its cases
+ *  are stored is_test. No header, or a wrong one: capped exactly as a visitor. The value is never logged or returned. */
+export function isReviewTest(req: ApiIn, env: Env): boolean {
+  return secretEq(req.header("x-imf-review-secret"), env.IMF_CHAT_REVIEW_SECRET?.trim());
 }
 
 export function ipKey(ip: string, env: Env): string | null {
@@ -203,15 +204,15 @@ export async function handleCasePost(
   }
   const test = isTestReq(req, env);
   const bypass = isBetaTestReq(req, body, env);
-  const mini = isMiniTestKey(key);
+  const exempt = isReviewTest(req, env);
 
   if (body.action === "create") {
     const dv = body.disclaimer_v;
     if (typeof dv !== "string" || !/^[\w.-]{1,32}$/.test(dv)) return err(400, "disclaimer_required");
-    if (!bypass && !mini && !(await store.rlHit(key, "turn", 3600, LIMITS.turnsPerHour))) return limited("rate_limited", retryAfterSecs(3600, now));
+    if (!bypass && !exempt && !(await store.rlHit(key, "turn", 3600, LIMITS.turnsPerHour))) return limited("rate_limited", retryAfterSecs(3600, now));
     const token = randomBytes(32).toString("base64url");
     const fixture = !test && isFixtureReq(req, env);  // is_test and review_fixture are never both true
-    const row = await store.insertCase({ token_hash: hashToken(token), disclaimer_v: dv, is_test: test || mini, review_fixture: fixture });
+    const row = await store.insertCase({ token_hash: hashToken(token), disclaimer_v: dv, is_test: test || exempt, review_fixture: fixture });
     log("create", row.id);
     return { status: 201, body: { ok: true, token, next: NEXT.state } };
   }
@@ -247,7 +248,7 @@ export async function handleCasePost(
     }
     resources = tier === "B";
   }
-  if (!bypass && !isMiniTestKey(key) && !(await store.rlHit(key, "turn", 3600, LIMITS.turnsPerHour))) return limited("rate_limited", retryAfterSecs(3600, now));
+  if (!bypass && !exempt && !(await store.rlHit(key, "turn", 3600, LIMITS.turnsPerHour))) return limited("rate_limited", retryAfterSecs(3600, now));
   const at = new Date(now).toISOString();
   const turns = [...c.turns];
   const patch: Partial<CaseRow> = {};
@@ -277,7 +278,7 @@ export async function handleCasePost(
     patch.category = raw;
     next = planned({ state: c.state, category: raw }, {}, raw, now);
   } else if (step === "submit") {
-    return submit(store, c, key, test, bypass, now, env, opts);
+    return submit(store, c, key, test, bypass, exempt, now, env, opts);
   } else {
     const r = redact(String(raw).trim());
     redacted = r.redacted;
@@ -335,7 +336,7 @@ async function stop(store: ChatStore, id: string, status: string, reason: string
 }
 
 async function submit(
-  store: ChatStore, c: CaseRow, key: string, test: boolean, bypass: boolean, now: number,
+  store: ChatStore, c: CaseRow, key: string, test: boolean, bypass: boolean, exempt: boolean, now: number,
   env: Env, opts: { model?: ModelCall | null },
 ): Promise<ApiOut> {
   // FIRM-A1 (2): a stored, name-like counterparty is required; text typed at the counterparty step is not enough.
@@ -346,7 +347,7 @@ async function submit(
   // (both secrets); those are bounded instead by their own hard counter (testLettersPerDay), so
   // test letters neither consume nor are blocked by the public 10-a-day. A review fixture or a plain
   // is_test request WITHOUT both secrets still takes the public cap.
-  if (!bypass && !c.review_fixture && !isMiniTestKey(key)) {
+  if (!bypass && !c.review_fixture && !exempt) {
     if (!(await store.rlHit(key, "case_24h", 86400, LIMITS.casesPer24h))) return limited("case_limit", retryAfterSecs(86400, now));
     if (!(await store.rlHit(key, "case_30d", 2592000, LIMITS.casesPer30d))) return limited("case_limit", retryAfterSecs(2592000, now));
   }
