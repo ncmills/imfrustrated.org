@@ -564,7 +564,7 @@ export function LetterChat({ beta }: { beta: string }) {
           ) : null}
 
           {normSources(poll.sources).length ? (
-            <details className="rounded-xl border border-rule bg-card p-4">
+            <details open className="rounded-xl border border-rule bg-card p-4">
               <summary className="flex min-h-[44px] cursor-pointer items-center font-semibold text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-clay">
                 {C.SOURCES_TITLE}
               </summary>
