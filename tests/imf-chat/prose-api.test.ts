@@ -62,13 +62,13 @@ test("GET skips cases older than 24 hours", async () => {
   assert.equal((ok.body.items as unknown[]).length, 0);
 });
 
-test("GET lists beta test cases only: a real (is_test=false) plain case is not offered to the poller", async () => {
+test("GET offers a real (is_test=false) plain case to the poller (IFDO-LIVE-TODAY: real visitors get prose)", async () => {
   const store = fakeStore(() => NOW);
   const real = await plainCase(ID, "2026-12-17T10:00:00Z");
   real.is_test = false;
   store.cases.set(ID, real);
   const ok = await handleProseGet({ body: null, ip: "x", header: hdr(SECRET) }, store, ENV, NOW);
-  assert.equal((ok.body.items as unknown[]).length, 0);
+  assert.equal((ok.body.items as unknown[]).length, 1);
 });
 
 test("POST with a paragraph that passes the checks recomposes the letter with that paragraph", async () => {

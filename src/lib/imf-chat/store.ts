@@ -90,7 +90,7 @@ export function supabaseStore(db: SupabaseClient): ChatStore {
     },
     async listRecentCases(sinceIso, limit) {
       const r = await db.from("imf_chat_cases").select("*")
-        .eq("is_test", true).eq("status", "pass").gte("created_at", sinceIso)
+        .eq("status", "pass").gte("created_at", sinceIso)
         .order("created_at", { ascending: false }).limit(limit);
       return (must(r, "list recent cases") ?? []) as CaseRow[];
     },
