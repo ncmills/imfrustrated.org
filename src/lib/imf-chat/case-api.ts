@@ -42,7 +42,7 @@ export const LIMITS = {
   casesPer30d: 3,
   globalCasesPerDay: 10,
   // Hard bound on real-pipeline beta-test letters (both secrets) per fixed day; separate counter.
-  testLettersPerDay: 12,
+  testLettersPerDay: 40,
 };
 
 export type Next = { step: string; prompt: string; kind?: string };
