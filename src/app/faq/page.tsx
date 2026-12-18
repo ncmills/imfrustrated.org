@@ -43,7 +43,7 @@ const FAQS: { question: string; answer: string; link?: { href: string; label: st
   {
     question: "Will you represent me in court?",
     answer:
-      "No. I'm Frustrated dot Org is not a law firm and we don't take cases or appear in court on your behalf. If your situation needs representation, our guides say so, and they explain what to look for when you interview lawyers. We don't refer you to attorneys, and we take no referral fees or kickbacks if you hire someone.",
+      "No. Imfrustrated.org, Inc. is not a law firm and we don't take cases or appear in court on your behalf. If your situation needs representation, our guides say so, and they explain what to look for when you interview lawyers. We don't refer you to attorneys, and we take no referral fees or kickbacks if you hire someone.",
   },
   {
     question: "Is this legal advice?",

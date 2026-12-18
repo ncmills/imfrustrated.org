@@ -26,7 +26,7 @@ const sections = [
     marker: "§ I",
     title: "What this service is",
     paragraphs: [
-      "I'm Frustrated dot Org publishes free legal information and self-help tools: a library of letter templates, guides, and a letter chat that drafts a self-help letter you can edit and send yourself. None of it is legal advice, no one acts as your lawyer, and using the site does not create an attorney-client relationship with us or with anyone else.",
+      "Imfrustrated.org, Inc. publishes free legal information and self-help tools: a library of letter templates, guides, and a letter chat that drafts a self-help letter you can edit and send yourself. None of it is legal advice, no one acts as your lawyer, and using the site does not create an attorney-client relationship with us or with anyone else.",
       "We are not a law firm. We do not appear in court on your behalf. We do not draft documents on your behalf. We do not sign retainer agreements. When the right next step is hiring a lawyer, we will tell you that, and you will hire your own.",
     ],
   },
@@ -107,7 +107,7 @@ export default function TermsPage() {
           </Reveal>
           <Reveal delay={4}>
             <p className="text-sage-2 text-lg leading-[1.7] max-w-2xl">
-              I&rsquo;m Frustrated dot Org is not a law firm, and using it does not make us your lawyers. These terms describe the service honestly so the line between &ldquo;informational&rdquo; and &ldquo;legal representation&rdquo; stays visible.
+              Imfrustrated.org, Inc. is not a law firm, and using it does not make us your lawyers. These terms describe the service honestly so the line between &ldquo;informational&rdquo; and &ldquo;legal representation&rdquo; stays visible.
             </p>
             <p className="text-sage-2 text-sm mt-6 font-accent italic">
               Last updated: {LAST_UPDATED}
