@@ -65,7 +65,7 @@ test("(d) test counter at 40: a beta-test request gets test_day_limit with Retry
   assert.equal(r.status, 429);
   assert.equal(r.body.error, "test_day_limit");
   assert.ok(Number(r.headers?.["Retry-After"]) >= 1);
-  assert.equal(LIMITS.testLettersPerDay, 40);
+  assert.equal(LIMITS.testLettersPerDay, 12);
 });
 
 test("(e) testLettersPerDay beta letters queue, the 13th is refused, and none consumed the public counter", async () => {
