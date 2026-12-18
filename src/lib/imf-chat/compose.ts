@@ -180,7 +180,7 @@ const KINDS: Record<string, Kind> = {
     ],
     demand: (inp, due) => `Please return ${inp.facts.amount_usd != null ? `my ${money(inp.facts.amount_usd)} security deposit` : "my full security deposit"}, or send me a written, itemized list of any deductions together with the rest of the deposit, by ${due}.`,
     defaultNext: "file a claim in small claims court",
-    extra: (inp) => { const f = inp.answers.forwarding_more ?? inp.answers.forwarding; return f ? `You can send it to the forwarding address I gave you (${oneLine(f)}).` : ""; },
+    extra: (inp) => { const a = usableAddress(inp.answers.forwarding_more ?? inp.answers.forwarding); return a ? `You can send it to the forwarding address I gave you (${oneLine(a)}).` : ""; },
   },
   wages: {
     cards: WAGE_CARDS, role: "former employee", other: "former employer", topic: "unpaid final wages",
@@ -235,13 +235,49 @@ export function factsPromptFor(inp: ComposeIn): { system: string; user: string }
 export const PLAIN_FACTS_MARK = "The facts, in my own words:";
 
 function plainFacts(k: Kind, inp: ComposeIn): string {
-  const bullets = k.plainSaid.map(([key, label]) => [label, inp.answers[`${key}_more`] ?? inp.answers[key]] as const).filter(([, v]) => !!v);
+  const bullets = k.plainSaid.flatMap(([key, label]) => {
+    const v = factSentence(key, inp.answers[`${key}_more`] ?? inp.answers[key] ?? "");
+    return v ? [[label, v] as const] : [];
+  });
   let out = k.plainIntro(inp).join(" ");
   if (bullets.length) out += "\n\n" + PLAIN_FACTS_MARK + "\n" + bullets.map(([l, v]) => `- ${l}: ${oneLine(v!)}`).join("\n");
   return out;
 }
 
 const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
+/** D1 (IFDO-REAL-VISITOR-DEFECTS-1218): a forwarding answer is an address only when it has a number and a word
+ *  and is not a yes/no reply ("No, not yet." must never be read out as an address). */
+export function usableAddress(s: string | undefined | null): string | null {
+  const t = (s ?? "").replace(/\s+/g, " ").trim();
+  if (!t || !/\d/.test(t) || !/[a-z]/i.test(t) || /^(yes|no)\b/i.test(t)) return null;
+  return t;
+}
+/** D2: the visitor's next step must read after "I plan to": a verb phrase, or a known phrase turned into one. */
+export function nextStepPhrase(s: string | null | undefined, fallback: string): string {
+  const t = (s ?? "").replace(/\s+/g, " ").trim().replace(/\.$/, "");
+  if (!t) return fallback;
+  if (/^(file|sue|send|ask|talk|contact|report|take|call|write|request|demand|move|sign|apply|seek|hire|get|bring)\b/i.test(t)) return t;
+  const complaint = /^an? complaint (?:to|with) (.+)$/i.exec(t);
+  if (complaint) return `file a complaint with ${complaint[1]}`;
+  const report = /^an? report to (.+)$/i.exec(t);
+  if (report) return `report them to ${report[1]}`;
+  if (/small claims|court|lawsuit|\bsue\b/i.test(t)) return "file a claim in small claims court";
+  if (/labor|labour|agency|department|complaint/i.test(t)) return "file a complaint with your state labor agency";
+  if (/attorney|lawyer|legal aid/i.test(t)) return "talk to a lawyer or legal aid office";
+  return fallback;
+}
+/** D3: a yes/no reply or a bare fragment is not a fact. Returns the fact sentence, or null to leave the line out. */
+export function factSentence(key: string, v: string): string | null {
+  const t = v.replace(/\s+/g, " ").trim();
+  if (key === "forwarding") return usableAddress(t);
+  if (key === "deductions") {
+    if (/^yes\b/i.test(t)) return "They sent me an itemized list of deductions.";
+    if (/^no\b/i.test(t)) return "They did not send me an itemized list of deductions.";
+  }
+  if (key === "tried" && /^(no one|nobody|none|nothing|no)\b/i.test(t)) return "I have not tried anything yet.";
+  return t || null;
+}
+
 export const money = (n: number) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
 const longDate = (d: Date, tz = "UTC") => d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: tz });
 /** The letter's date is the visitor's local date, not the server's (UTC runs ahead in the evening). */
@@ -332,7 +368,7 @@ export async function composeLetter(inp: ComposeIn, model: ModelCall | null): Pr
   const demand = [
     k.demand(inp, dueText),
     k.extra ? k.extra(inp) : "",
-    `If I don't receive it by then, I plan to ${inp.facts.next_step ? oneLine(inp.facts.next_step).replace(/\.$/, "") : k.defaultNext}.`,
+    `If I don't receive it by then, I plan to ${nextStepPhrase(inp.facts.next_step, k.defaultNext)}.`,
   ].filter(Boolean).join(" ");
 
   const letter = [

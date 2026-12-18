@@ -1,0 +1,64 @@
+// IFDO-REAL-VISITOR-DEFECTS-1218 (Control, 15:20): D1 forwarding, D2 closing grammar, D3 raw answers, D4 deadline (in compose).
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { composeLetter, usableAddress, nextStepPhrase, factSentence } from "../../src/lib/imf-chat/compose";
+
+const TODAY = new Date("2026-12-18T12:00:00Z");
+const base = (over: Record<string, unknown> = {}, answers: Record<string, string> = {}) => ({
+  state: "CA", category: "deposit", lawyer: false, today: TODAY,
+  facts: { state: "CA", category: "deposit", counterparty: "Maple Court Apartments", address: "100 Example Way, Los Angeles, CA 90012", amount_usd: 1000, ...over },
+  answers: { story: "They kept my $1,000 deposit after I moved out.", ...answers },
+  visitorText: "They kept my $1,000 deposit after I moved out. 100 Example Way, Los Angeles, CA 90012. July 2026. Maple Court Apartments. No, not yet.",
+} as never);
+
+test("D1: a yes/no forwarding answer is never read out as an address", async () => {
+  const r = await composeLetter(base({}, { forwarding: "No, not yet." }), null);
+  assert.ok(r.letter);
+  assert.equal(r.letter!.includes("forwarding address I gave you"), false, "no address sentence without an address");
+  assert.equal(r.letter!.includes("No, not yet"), false);
+  assert.equal(usableAddress("No, not yet."), null);
+  assert.equal(usableAddress("yes"), null);
+  assert.equal(usableAddress("123 Oak St, Austin TX 78701"), "123 Oak St, Austin TX 78701");
+});
+
+test("D1: a real forwarding address is still used", async () => {
+  const r = await composeLetter(base({}, { forwarding: "45 Pine Rd, Denver CO 80202" }), null);
+  assert.ok(r.letter!.includes("You can send it to the forwarding address I gave you (45 Pine Rd, Denver CO 80202)."));
+});
+
+test("D2: the closing reads 'I plan to' + a verb for every visitor next step", () => {
+  assert.equal(nextStepPhrase("Small claims court", "x"), "file a claim in small claims court");
+  assert.equal(nextStepPhrase("a complaint to your state labor agency", "x"), "file a complaint with your state labor agency");
+  assert.equal(nextStepPhrase("file a claim in small claims court.", "x"), "file a claim in small claims court");
+  assert.equal(nextStepPhrase("talk to a lawyer", "x"), "talk to a lawyer");
+  assert.equal(nextStepPhrase("a complaint to the CFPB", "x"), "file a complaint with the CFPB");
+  assert.equal(nextStepPhrase("a report to the FTC at ReportFraud.ftc.gov", "x"), "report them to the FTC at ReportFraud.ftc.gov");
+  assert.equal(nextStepPhrase("Something odd", "fallback verb"), "fallback verb");
+  assert.equal(nextStepPhrase(null, "fallback verb"), "fallback verb");
+});
+
+test("D2: the closing of a custom deposit letter reads 'I plan to' + a verb, with the default and with a visitor step", async () => {
+  const r = await composeLetter(base({}, {}) as never, null);
+  assert.equal(r.kind, "custom", "CA deposit with facts is a custom letter");
+  const m = r.letter!.match(/I plan to ([^.]+)\./);
+  assert.ok(m, "closing sentence present");
+  assert.match(m![1], /^file a claim in small claims court$/);
+  const r2 = await composeLetter(base({ next_step: "Small claims court" }) as never, null);
+  assert.ok(r2.letter!.includes("I plan to file a claim in small claims court."));
+  const r3 = await composeLetter(base({ next_step: "a complaint to the CFPB" }) as never, null);
+  assert.ok(r3.letter!.includes("I plan to file a complaint with the CFPB."));
+});
+
+test("D3: yes/no fragments are turned into sentences or left out of the facts", () => {
+  assert.equal(factSentence("deductions", "No."), "They did not send me an itemized list of deductions.");
+  assert.equal(factSentence("deductions", "Yes, they sent a list"), "They sent me an itemized list of deductions.");
+  assert.equal(factSentence("tried", "No one"), "I have not tried anything yet.");
+  assert.equal(factSentence("forwarding", "No, not yet."), null);
+  assert.equal(factSentence("story", "They kept it."), "They kept it.");
+});
+
+// D5: the poller list must not be small enough for test traffic to push a real case out (was 20).
+import { PROSE_LIST_LIMIT } from "../../src/lib/imf-chat/prose-api";
+test("D5: the prose poll list holds at least 100 cases, so a real case is not pushed out by test traffic", () => {
+  assert.ok(PROSE_LIST_LIMIT >= 100, `PROSE_LIST_LIMIT is ${PROSE_LIST_LIMIT}`);
+});
