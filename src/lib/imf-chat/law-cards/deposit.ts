@@ -463,6 +463,18 @@ export const DEPOSIT_CARDS: Record<string, DepositCard> = {
     "deadline_quote": "A landlord shall deliver or mail to a tenant the full amount of any security deposit paid by the tenant, less any amounts that may be withheld under subs. (1) and (2), within 21 days after any of the following: ... If the tenant vacates the premises on the termination date of the rental agreement, the date on which the rental agreement terminates.",
     "penalty_quote": null
   },
+  "OK": {
+    "state": "OK",
+    "status": "OK",
+    "cite": "Okla. Stat. tit. 41, § 115(B)",
+    "official_url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os41.pdf",
+    "deadline_days": 45,
+    "deadline_quote": "the landlord shall return the balance of the security deposit without interest to the tenant within forty-five (45) days after the termination of tenancy, delivery of possession and written demand by the tenant",
+    "penalty_cite": "Okla. Stat. tit. 41, § 115(E)",
+    "penalty_url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os41.pdf",
+    "penalty_quote": "the tenant may recover the damage and security deposit and prepaid rent, if any",
+    "verified_at": "2026-12-18"
+  },
   "WY": {
     "state": "WY",
     "status": "OK",
