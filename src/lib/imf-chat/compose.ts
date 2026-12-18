@@ -138,7 +138,7 @@ type Kind = {
   steps: Array<[string, string]>;           // intake steps fed to the model, with labels
   plainSaid: Array<[string, string]>;       // intake steps listed in the plain (no-model) version
   plainIntro: (inp: ComposeIn) => string[];
-  demand: (inp: ComposeIn, due: string) => string;
+  demand: (inp: ComposeIn, due: string | null) => string;
   defaultNext: string;
   extra?: (inp: ComposeIn) => string;       // e.g. where to send it
   /** The cards only fit some stories in this category (e.g. final pay needs a job that ended). */
@@ -159,7 +159,7 @@ const KINDS: Record<string, Kind> = {
       "I paid you and have not received the refund I am owed.",
       ...(inp.facts.amount_usd != null ? [`The amount is ${money(inp.facts.amount_usd)}.`] : []),
     ],
-    demand: (inp, due) => `Please refund me ${inp.facts.amount_usd != null ? money(inp.facts.amount_usd) : "the full amount I paid"} by ${due}.`,
+    demand: (inp, due) => `Please refund me ${inp.facts.amount_usd != null ? money(inp.facts.amount_usd) : "the full amount I paid"}${byClause(due)}.`,
     defaultNext: "file a claim in small claims court",
     waitFromCard: true,
     // The "unfair or deceptive" sentence is the visitor's own claim: used only when they answered yes.
@@ -178,7 +178,7 @@ const KINDS: Record<string, Kind> = {
       inp.facts.address ? `I rented ${inp.facts.address} from you.` : "I rented my home from you.",
       ...(inp.facts.amount_usd != null ? [`I paid you a security deposit of ${money(inp.facts.amount_usd)}.`] : []),
     ],
-    demand: (inp, due) => `Please return ${inp.facts.amount_usd != null ? `my ${money(inp.facts.amount_usd)} security deposit` : "my full security deposit"}, or send me a written, itemized list of any deductions together with the rest of the deposit, by ${due}.`,
+    demand: (inp, due) => `Please return ${inp.facts.amount_usd != null ? `my ${money(inp.facts.amount_usd)} security deposit` : "my full security deposit"}, or send me a written, itemized list of any deductions together with the rest of the deposit${byClause(due)}.`,
     defaultNext: "file a claim in small claims court",
     extra: (inp) => { const a = usableAddress(inp.answers.forwarding_more ?? inp.answers.forwarding); return a ? `You can send it to the forwarding address I gave you (${oneLine(a)}).` : ""; },
   },
@@ -191,7 +191,7 @@ const KINDS: Record<string, Kind> = {
       "I worked for you and have not been paid all of my final wages.",
       ...(inp.facts.amount_usd != null ? [`You owe me ${money(inp.facts.amount_usd)}.`] : []),
     ],
-    demand: (inp, due) => `Please pay me ${inp.facts.amount_usd != null ? `the ${money(inp.facts.amount_usd)} you owe me` : "all of my unpaid final wages"} by ${due}.`,
+    demand: (inp, due) => `Please pay me ${inp.facts.amount_usd != null ? `the ${money(inp.facts.amount_usd)} you owe me` : "all of my unpaid final wages"}${byClause(due)}.`,
     defaultNext: "file a wage claim with the state labor department",
     // Final-pay law only when the VISITOR says the job ended (no software judgment); else the library letter.
     applies: (inp) => YES_ANSWER.test(inp.answers.ended ?? ""),
@@ -247,6 +247,8 @@ function plainFacts(k: Kind, inp: ComposeIn): string {
 const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
 /** D1 (IFDO-REAL-VISITOR-DEFECTS-1218): a forwarding answer is an address only when it has a number and a word
  *  and is not a yes/no reply ("No, not yet." must never be read out as an address). */
+/** D4: the due-date clause, or nothing when no date was given. */
+const byClause = (due: string | null) => (due ? ` by ${due}` : "");
 export function usableAddress(s: string | undefined | null): string | null {
   const t = (s ?? "").replace(/\s+/g, " ").trim();
   if (!t || !/\d/.test(t) || !/[a-z]/i.test(t) || /^(yes|no)\b/i.test(t)) return null;
@@ -275,7 +277,16 @@ export function factSentence(key: string, v: string): string | null {
     if (/^no\b/i.test(t)) return "They did not send me an itemized list of deductions.";
   }
   if (key === "tried" && /^(no one|nobody|none|nothing|no)\b/i.test(t)) return "I have not tried anything yet.";
+  if (key === "story") return stripSelfIntro(t) || null;
   return t || null;
+}
+/** D6 (IFDO-REAL-VISITOR-DEFECTS-1218): a visitor's own name typed in the story ("I'm Jordan Avery.", "I m Jordan Avery",
+ *  "My name is Jordan Avery,") is not a fact of the case and must not land in the facts line. The letter keeps its blanks. */
+export function stripSelfIntro(text: string): string {
+  return text
+    .replace(/\b(?:[Mm]y name is|[Tt]his is|[Ii](?:['\u2019]\s?|\s)m|[Ii] am)\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?[.,;:]?\s*/g, "")
+    .replace(/^\s+/, "")
+    .trim();
 }
 
 export const money = (n: number) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
@@ -357,7 +368,9 @@ export async function composeLetter(inp: ComposeIn, model: ModelCall | null): Pr
   const chosen = inp.facts.deadline ? new Date(`${inp.facts.deadline}T00:00:00Z`) : null;
   // A visitor-chosen deadline is a calendar date (stored yyyy-mm-dd), so it prints in UTC; a statute's waiting
   // period is never cut short by an earlier chosen date.
-  const dueText = chosen && !(k.waitFromCard && chosen < fromWait) ? longDate(chosen) : longDate(fromWait, tz);
+  // D4 (IFDO-REAL-VISITOR-DEFECTS-1218, ANSWERS-1218-C a): a date only when the visitor gave one; none means no date.
+  // An earlier chosen date than the statute waiting period is replaced by the statute date.
+  const dueText = chosen ? (k.waitFromCard && chosen < fromWait ? longDate(fromWait, tz) : longDate(chosen)) : null;
 
   const law = [`${stateName} ${k.lawIntro} ${card.cite} says:`, "", `"${card.deadline_quote.trim()}"`];
   if (card.penalty_quote) {
@@ -368,7 +381,7 @@ export async function composeLetter(inp: ComposeIn, model: ModelCall | null): Pr
   const demand = [
     k.demand(inp, dueText),
     k.extra ? k.extra(inp) : "",
-    `If I don't receive it by then, I plan to ${nextStepPhrase(inp.facts.next_step, k.defaultNext)}.`,
+    `If I don't receive ${dueText ? `it by ${dueText}` : "it"}, I plan to ${nextStepPhrase(inp.facts.next_step, k.defaultNext)}.`,
   ].filter(Boolean).join(" ");
 
   const letter = [

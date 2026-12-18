@@ -42,7 +42,7 @@ test("card present, no model -> custom letter with the quote pasted word for wor
     assert.ok(r.letter!.includes(`"${CARD.penalty_quote}"`));
     assert.deepEqual(letterProblems(r.letter!), []);
     assert.match(r.letter!, /\$1,200 security deposit/);
-    assert.match(r.letter!, /December 28, 2026/);  // today + 14 days
+    assert.doesNotMatch(r.letter!, /December 28, 2026/);  // D4: no date the visitor did not give, so no date sentence
     assert.deepEqual(r.sources.map((s) => s.url), [CARD.official_url, CARD.penalty_url]);
   } finally {
     delete DEPOSIT_CARDS.ZZ;
@@ -89,7 +89,7 @@ test("wages: a state with a card gets a custom final-pay letter; no card (FL) ->
   assert.equal(r.kind, "custom");
   assert.match(r.letter!, /Re: My unpaid final wages/);
   assert.match(r.letter!, /RCW 49\.48\.010/);
-  assert.match(r.letter!, /Please pay me the \$340 you owe me by December 28, 2026\./);
+  assert.match(r.letter!, /Please pay me the \$340 you owe me\./);  // D4: no visitor date
   assert.match(r.letter!, /file a wage claim with the state labor department/);
   assert.deepEqual(letterProblems(r.letter!), []);
   const t = await composeLetter({ ...base, state: "FL" }, null);
@@ -107,7 +107,8 @@ test("letter date is the visitor's local date: 9 pm Pacific on Dec 14 is still D
   const answers = { story: "They fired me on November 20 and never paid my last week, $340.", ended: "yes" };
   const r = await composeLetter({ category: "wages", state: "WA", facts: { counterparty: "Acme", amount_usd: 340 }, answers, visitorText: answers.story, lawyer: false, today: new Date(Date.UTC(2026, 11, 15, 5)) }, null);
   assert.match(r.letter!, /^December 14, 2026\n/);
-  assert.match(r.letter!, /by December 28, 2026\./);
+  assert.doesNotMatch(r.letter!, /by December 28, 2026/);  // D4: no visitor date, no date sentence
+  assert.match(r.letter!, /Please pay me the \$340 you owe me\./);
 });
 
 test("refund: notice-law state (MA) gets a 93A demand with a 30-day response date; other states get the library letter", async () => {
@@ -116,7 +117,9 @@ test("refund: notice-law state (MA) gets a 93A demand with a 30-day response dat
   const r = await composeLetter({ ...base, state: "MA" }, null);
   assert.equal(r.kind, "custom");
   assert.match(r.letter!, /This letter is the written demand that M\.G\.L\. c\. 93A, § 9 requires before I can sue\./);
-  assert.match(r.letter!, /Please refund me \$250 by January 13, 2027\./);
+  assert.match(r.letter!, /Please refund me \$250\./);  // D4: no visitor date
+  const dated = await composeLetter({ ...base, state: "MA", facts: { ...base.facts, deadline: "2027-01-13" } } as never, null);
+  assert.match(dated.letter!, /Please refund me \$250 by January 13, 2027\./);  // a date the visitor gave is used
   assert.deepEqual(letterProblems(r.letter!), []);
   const t = await composeLetter({ ...base, state: "NY" }, null);
   assert.equal(t.kind, "template");

@@ -62,3 +62,12 @@ import { PROSE_LIST_LIMIT } from "../../src/lib/imf-chat/prose-api";
 test("D5: the prose poll list holds at least 100 cases, so a real case is not pushed out by test traffic", () => {
   assert.ok(PROSE_LIST_LIMIT >= 100, `PROSE_LIST_LIMIT is ${PROSE_LIST_LIMIT}`);
 });
+
+// D6: a self-introduction in the story is not a fact; the letter keeps its [Your name] blanks.
+import { stripSelfIntro } from "../../src/lib/imf-chat/compose";
+test("D6: the visitor's name typed in the story is stripped from the facts; the sentence about the case stays", () => {
+  assert.equal(stripSelfIntro("I m Jordan Avery. They kept my deposit."), "They kept my deposit.");
+  assert.equal(stripSelfIntro("I'm Jordan Avery, and they kept my deposit."), "and they kept my deposit.");
+  assert.equal(stripSelfIntro("My name is Jordan Avery. They kept my deposit."), "They kept my deposit.");
+  assert.equal(stripSelfIntro("They kept my deposit after I moved out."), "They kept my deposit after I moved out.");
+});
