@@ -195,8 +195,8 @@ const KINDS: Record<string, Kind> = {
     steps: [["story", "What happened"], ["address", "Rental address"], ["moveout", "Move-out"], ["amount", "Deposit amount"],
       ["asked", "When and how I asked for it back"], ["forwarding", "Forwarding address given"],
       ["deductions", "What they said about deductions"], ["dates", "Key dates"], ["tried", "What I already tried"]],
-    plainSaid: [["story", "What happened"], ["moveout", "Move-out"], ["asked", "When I asked for my deposit back"], ["forwarding", "Forwarding address"],
-      ["deductions", "What you told me about deductions"], ["dates", "Key dates"], ["tried", "What I already tried"]],
+    plainSaid: [["story", "What happened, in my words"], ["moveout", "Move-out"], ["asked", "When I asked for my deposit back"], ["forwarding", "Forwarding address"],
+      ["deductions", "Deductions"], ["dates", "Key dates"], ["tried", "What I already tried"]],
     plainIntro: (inp) => [
       inp.facts.address ? `I rented ${inp.facts.address} from you.` : "I rented my home from you.",
       ...(inp.facts.amount_usd != null ? [`I paid you a security deposit of ${money(inp.facts.amount_usd)}.`] : []),
@@ -297,8 +297,8 @@ export function factSentence(key: string, v: string): string | null {
   const t = v.replace(/\s+/g, " ").trim();
   if (key === "forwarding") return usableAddress(t);
   if (key === "deductions") {
-    if (/^yes\b/i.test(t)) return "They sent me an itemized list of deductions.";
-    if (/^no\b/i.test(t)) return "They did not send me an itemized list of deductions.";
+    if (/^yes\b/i.test(t)) return "You sent me an itemized list of deductions.";
+    if (/^no\b/i.test(t)) return "You did not send me an itemized list of deductions.";
   }
   if (key === "tried" && /^(no one|nobody|none|nothing|no)\b/i.test(t)) return "I have not tried anything yet.";
   if (key === "story") return stripSelfIntro(t) || null;
