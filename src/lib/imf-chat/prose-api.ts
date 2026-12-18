@@ -8,7 +8,7 @@ import { composeLetter, factsPromptFor, factsProblems, letterProblems, PLAIN_FAC
 import type { ChatStore, CaseRow } from "./store";
 
 export const PROSE_WINDOW_MS = 24 * 60 * 60 * 1000;
-export const PROSE_LIST_LIMIT = 20;
+export const PROSE_LIST_LIMIT = 200; // D5 (IFDO-REAL-VISITOR-DEFECTS-1218): was 20; beta test traffic filled it, so real cases were never offered
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const PARAGRAPH_KEYS = new Set(["case_id", "letter_version", "paragraph"]);
 
