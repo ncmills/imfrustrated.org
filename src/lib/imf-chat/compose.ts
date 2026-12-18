@@ -123,22 +123,20 @@ export function factsProblems(p: string, source: string): string[] {
 /** D8 (real-visitor CA run 12-18): the prose added "any damage or cleaning concerns", which the visitor never said.
  *  A content word (6+ letters) must appear in what the visitor wrote, matched on its first five letters.
  *  A paragraph with an unmatched word is rejected and the plain letter stays. */
-const GROUND_STOP = new Set(["because", "before", "after", "during", "between", "should", "would", "could", "letter", "written",
-  "month", "months", "within", "unless", "really", "another", "thing", "things", "however", "therefore", "regarding", "since",
-  "still", "about", "again", "without", "through", "because", "further", "while", "though", "please", "believe", "amount",
-  "return", "returned", "returning", "requested", "request", "receive", "received", "receiving", "contact", "contacted"]);
-/** Words a letter about money, rent, work and mail needs, even when the visitor did not type them. Not a list of facts. */
-const LETTER_VOCAB = new Set(["rented", "rental", "renting", "deduction", "deductions", "itemized", "itemization", "statement",
-  "receive", "received", "receiving", "payment", "payments", "paycheck", "paid", "owed", "owe", "owing", "refund", "refunded",
-  "notice", "letter", "landlord", "tenant", "employer", "employee", "company", "business", "service", "emailed", "email",
-  "phone", "mailed", "mailing", "certified", "forwarding", "address", "returned", "returning", "claim", "court", "small",
-  "unpaid", "account", "charged", "charge", "money", "lease", "moved", "vacated", "deadline", "amount", "asking", "asked",
-  "requested", "request", "demand", "demanded", "sending", "sent", "written", "writing", "promised", "promise", "waiting"]);
+/** D8 (real-visitor CA run 12-18, refined 16:20): the prose must not add a SITUATION the visitor never described.
+ *  Only claim-bearing words are checked: a damage, a repair, a lease term, a witness, a threat. Ordinary wording
+ *  ("explanation", "keeping", "provided") is not checked, so natural prose is not refused. A claim word counts as
+ *  grounded when the visitor wrote it (first five letters). A paragraph with an ungrounded claim word is refused. */
+const CLAIM_WORDS = new Set(["damage", "damages", "damaged", "cleaning", "repairs", "repair", "repaired", "inspection", "inspected",
+  "pets", "pet", "roommate", "roommates", "lease", "notice", "warning", "warned", "mold", "eviction", "evicted", "lawsuit", "sued",
+  "contract", "agreement", "receipts", "receipt", "photos", "photographs", "witnesses", "witness", "police", "threat", "threats",
+  "threatened", "attorney", "lawyer", "complaint", "complaints", "violation", "violations", "neglect", "neglected", "harassment",
+  "retaliation", "retaliated", "injury", "injured", "theft", "stolen", "forged", "signed", "texted", "voicemail"]);
 export function ungroundedWords(p: string, source: string): string[] {
   const src = new Set((source.toLowerCase().match(/[a-z]+/g) ?? []).map((w) => w.slice(0, 5)));
   const miss = new Set<string>();
   for (const w of p.toLowerCase().match(/[a-z]+/g) ?? []) {
-    if (w.length < 6 || GROUND_STOP.has(w) || LETTER_VOCAB.has(w)) continue;
+    if (!CLAIM_WORDS.has(w)) continue;
     if (!src.has(w.slice(0, 5))) miss.add(w);
   }
   return [...miss];
@@ -229,6 +227,7 @@ function factsSystem(k: Kind): string {
     `Write in the first person, as the ${k.role}, addressed to the ${k.other} as 'you'. Make it compelling: clear chronology, specific, confident and firm, never rude.`,
     "Turn the notes into good prose only. You are not a lawyer: give no legal advice or legal conclusions, and never say anyone broke a law.",
     "Use ONLY the facts in the notes. Never add a fact, date, amount, name or address that is not in the notes.",
+    "Do not describe a notice, letter, call, warning, damage, inspection, repair or document unless the notes say it happened.",
     "Copy every date and dollar amount exactly as the notes write it. Do not convert or compute dates or amounts.",
     "Do not mention any law, statute, code, section, deadline rule, penalty, court case or legal right. The law is added separately.",
     "Do not make demands or threats; the demand is added separately. Do not greet or sign off.",

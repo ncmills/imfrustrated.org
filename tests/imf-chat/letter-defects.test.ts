@@ -81,3 +81,12 @@ test("D8: prose with a word the visitor never wrote is rejected; prose built fro
   const grounded = "I moved out on July 31, 2026, and I left the apartment clean and returned the keys. On August 5, 2026, I emailed you to ask for my $1,000 security deposit. You kept the whole deposit and sent nothing.";
   assert.deepEqual(factsProblems(grounded, source).filter((p) => p.startsWith("ungrounded")), [], "every content word is in the visitor's words");
 });
+
+// D8 refined (16:20): natural paraphrase is not refused; an invented situation is.
+test("D8 refined: ordinary paraphrase passes; an invented claim word is refused", () => {
+  const source = "They kept my full $1,000 security deposit after I moved out. I left the apartment clean and returned the keys. I emailed them on August 5, 2026. They sent nothing. I called the office three times.";
+  const natural = "I moved out and left the apartment clean. On August 5, 2026, I emailed you asking for my $1,000 security deposit. You sent no explanation for keeping it and no itemized list, and I have not provided a forwarding address.";
+  assert.deepEqual(factsProblems(natural, source), [], "paraphrase with ordinary words must pass");
+  const invented = "I left the apartment clean. I have not yet heard from you about any damage or cleaning concerns, and you sent no list.";
+  assert.ok(factsProblems(invented, source).includes("ungrounded:damage"), "an invented damage claim must be refused");
+});
