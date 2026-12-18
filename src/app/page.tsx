@@ -156,7 +156,7 @@ export default function Home() {
               className="font-disp font-bold text-sage leading-[1.05] tracking-[-0.04em] mt-4 sm:mt-6"
               style={{ fontSize: "clamp(2.2rem, 9vw, 3.75rem)" }}
             >
-              Got a problem a letter could fix?
+              I’m Frustrated.org (IFDO): got a problem a letter could fix?
               {chatOn && <em className="block font-accent text-clay tracking-[-0.02em]" style={{ fontStyle: "italic", fontWeight: 400 }}>Two ways to start.</em>}
             </h1>
           </Reveal>
