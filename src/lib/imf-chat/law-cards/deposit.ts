@@ -475,6 +475,42 @@ export const DEPOSIT_CARDS: Record<string, DepositCard> = {
     "penalty_quote": "the tenant may recover the damage and security deposit and prepaid rent, if any",
     "verified_at": "2026-12-18"
   },
+  "AL": {
+    "state": "AL",
+    "status": "OK",
+    "cite": "Ala. Code § 35-9A-201(b), (c)",
+    "official_url": "https://alaleg.gov/code-of-alabama?section=35-9A-201",
+    "deadline_days": 60,
+    "deadline_quote": "together with the amount due 60 days after termination of the tenancy and delivery of possession",
+    "penalty_cite": "Ala. Code § 35-9A-201(f)",
+    "penalty_url": "https://alaleg.gov/code-of-alabama?section=35-9A-201",
+    "penalty_quote": "the landlord shall pay the tenant double the amount of the tenant’s original deposit",
+    "verified_at": "2026-12-18"
+  },
+  "NJ": {
+    "state": "NJ",
+    "status": "OK",
+    "cite": "N.J.S.A. 46:8-21.1",
+    "official_url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1/44365/44555",
+    "deadline_days": 30,
+    "deadline_quote": "Within 30 days after the termination of the tenant's lease or licensee's agreement, the owner or lessee shall return by personal delivery, registered or certified mail the sum so deposited",
+    "penalty_cite": "N.J.S.A. 46:8-21.1",
+    "penalty_url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1/44365/44555",
+    "penalty_quote": "shall award recovery of double the amount of said moneys",
+    "verified_at": "2026-12-18"
+  },
+  "WV": {
+    "state": "WV",
+    "status": "OK",
+    "cite": "W. Va. Code § 37-6A-2(a); § 37-6A-1(7)",
+    "official_url": "https://code.wvlegislature.gov/37-6A-2/",
+    "deadline_days": null,
+    "deadline_quote": "within the applicable notice period, any security deposit held by the landlord, minus any deductions for damages or other charges, shall be delivered to the tenant ... \"Notice period\" means: (A) within 60 days of the termination of the tenancy; or (B) within 45 days of the occupation of the premise by a subsequent tenant, whichever time period is shorter.",
+    "penalty_cite": "W. Va. Code § 37-6A-5(a)(2)",
+    "penalty_url": "https://code.wvlegislature.gov/37-6A-5/",
+    "penalty_quote": "one and a half times the amount wrongfully withheld",
+    "verified_at": "2026-12-18"
+  },
   "WY": {
     "state": "WY",
     "status": "OK",
