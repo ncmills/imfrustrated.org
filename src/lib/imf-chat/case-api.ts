@@ -39,7 +39,7 @@ export const LIMITS = {
   // 2 x 30 = 60 counted calls before the first 429 (an adversarial run saw ~58). Values unchanged.
   turnsPerHour: 30,
   casesPer24h: 3,
-  casesPer30d: 3,
+  casesPer30d: 10,   // SITE-CAPS-1218: 30-day cap raised from 3 to 10 per IP
   globalCasesPerDay: 10,
   // Hard bound on real-pipeline beta-test letters (both secrets) per fixed day; separate counter.
   testLettersPerDay: 40,
