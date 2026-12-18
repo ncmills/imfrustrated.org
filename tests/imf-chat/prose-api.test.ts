@@ -25,7 +25,7 @@ const TURNS = [
 
 async function plainCase(id: string, createdAt: string) {
   const c = {
-    id, created_at: createdAt, is_test: false, status: "pass", state: "CA", category: "deposit",
+    id, created_at: createdAt, is_test: true, status: "pass", state: "CA", category: "deposit",
     counterparty: "Maple Court Apartments", amount_usd: 2400, turns: TURNS, letter_version: 1,
     letter: "", token_hash: "h-" + id,
   } as unknown as CaseRow & { token_hash: string };
@@ -58,6 +58,15 @@ test("GET lists a recent plain-list case with its prompt, and needs the review s
 test("GET skips cases older than 24 hours", async () => {
   const store = fakeStore(() => NOW);
   store.cases.set(ID, await plainCase(ID, "2026-12-15T10:00:00Z"));
+  const ok = await handleProseGet({ body: null, ip: "x", header: hdr(SECRET) }, store, ENV, NOW);
+  assert.equal((ok.body.items as unknown[]).length, 0);
+});
+
+test("GET lists beta test cases only: a real (is_test=false) plain case is not offered to the poller", async () => {
+  const store = fakeStore(() => NOW);
+  const real = await plainCase(ID, "2026-12-17T10:00:00Z");
+  real.is_test = false;
+  store.cases.set(ID, real);
   const ok = await handleProseGet({ body: null, ip: "x", header: hdr(SECRET) }, store, ENV, NOW);
   assert.equal((ok.body.items as unknown[]).length, 0);
 });
