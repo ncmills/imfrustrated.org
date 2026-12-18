@@ -12,13 +12,13 @@ const team = [
 ];
 
 export const metadata: Metadata = {
-  title: "About | I'm Frustrated dot Org",
+  title: "About | I’m Frustrated.org",
   description:
     "I'm Frustrated dot Org publishes free legal information, self-help guides, tools, and template letters. Our mission, our model, and why we don't take fees.",
   alternates: { canonical: "https://imfrustrated.org/about" },
   openGraph: buildOpenGraph({
     path: "/about",
-    title: "About | I'm Frustrated dot Org",
+    title: "About | I’m Frustrated.org",
     description:
       "I'm Frustrated dot Org publishes free legal information, self-help guides, tools, and template letters.",
     // src/app/about/ has no colocated opengraph-image file.
