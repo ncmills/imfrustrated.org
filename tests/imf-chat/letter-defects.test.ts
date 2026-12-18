@@ -71,3 +71,13 @@ test("D6: the visitor's name typed in the story is stripped from the facts; the 
   assert.equal(stripSelfIntro("My name is Jordan Avery. They kept my deposit."), "They kept my deposit.");
   assert.equal(stripSelfIntro("They kept my deposit after I moved out."), "They kept my deposit after I moved out.");
 });
+
+// D8 (real-visitor CA run 12-18): prose must not add a fact the visitor did not give.
+import { factsProblems } from "../../src/lib/imf-chat/compose";
+test("D8: prose with a word the visitor never wrote is rejected; prose built from their words passes", () => {
+  const source = "They kept my full $1,000 security deposit after I moved out. I left the apartment clean and returned the keys. I emailed them on August 5, 2026 to ask for it back. They sent nothing.";
+  const invented = "I moved out on July 31, 2026, and left the apartment clean. I have not yet heard from you about any damage or cleaning concerns. Please return my $1,000 deposit as I asked by email on August 5, 2026.";
+  assert.ok(factsProblems(invented, source).some((p) => p === "ungrounded:damage"), "damage is not in the visitor's words");
+  const grounded = "I moved out on July 31, 2026, and I left the apartment clean and returned the keys. On August 5, 2026, I emailed you to ask for my $1,000 security deposit. You kept the whole deposit and sent nothing.";
+  assert.deepEqual(factsProblems(grounded, source).filter((p) => p.startsWith("ungrounded")), [], "every content word is in the visitor's words");
+});

@@ -116,7 +116,32 @@ export function factsProblems(p: string, source: string): string[] {
   const words = p.trim().split(/\s+/).length;
   if (words < 15 || words > 220) probs.push("length");
   for (const s of strayFacts(p, source)) probs.push(`stray:${s}`);
+  for (const w of ungroundedWords(p, source)) probs.push(`ungrounded:${w}`);
   return probs;
+}
+
+/** D8 (real-visitor CA run 12-18): the prose added "any damage or cleaning concerns", which the visitor never said.
+ *  A content word (6+ letters) must appear in what the visitor wrote, matched on its first five letters.
+ *  A paragraph with an unmatched word is rejected and the plain letter stays. */
+const GROUND_STOP = new Set(["because", "before", "after", "during", "between", "should", "would", "could", "letter", "written",
+  "month", "months", "within", "unless", "really", "another", "thing", "things", "however", "therefore", "regarding", "since",
+  "still", "about", "again", "without", "through", "because", "further", "while", "though", "please", "believe", "amount",
+  "return", "returned", "returning", "requested", "request", "receive", "received", "receiving", "contact", "contacted"]);
+/** Words a letter about money, rent, work and mail needs, even when the visitor did not type them. Not a list of facts. */
+const LETTER_VOCAB = new Set(["rented", "rental", "renting", "deduction", "deductions", "itemized", "itemization", "statement",
+  "receive", "received", "receiving", "payment", "payments", "paycheck", "paid", "owed", "owe", "owing", "refund", "refunded",
+  "notice", "letter", "landlord", "tenant", "employer", "employee", "company", "business", "service", "emailed", "email",
+  "phone", "mailed", "mailing", "certified", "forwarding", "address", "returned", "returning", "claim", "court", "small",
+  "unpaid", "account", "charged", "charge", "money", "lease", "moved", "vacated", "deadline", "amount", "asking", "asked",
+  "requested", "request", "demand", "demanded", "sending", "sent", "written", "writing", "promised", "promise", "waiting"]);
+export function ungroundedWords(p: string, source: string): string[] {
+  const src = new Set((source.toLowerCase().match(/[a-z]+/g) ?? []).map((w) => w.slice(0, 5)));
+  const miss = new Set<string>();
+  for (const w of p.toLowerCase().match(/[a-z]+/g) ?? []) {
+    if (w.length < 6 || GROUND_STOP.has(w) || LETTER_VOCAB.has(w)) continue;
+    if (!src.has(w.slice(0, 5))) miss.add(w);
+  }
+  return [...miss];
 }
 
 /** Whole-letter gate: the only brackets allowed are the visitor's own signature lines. */
