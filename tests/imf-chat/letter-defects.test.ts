@@ -50,8 +50,8 @@ test("D2: the closing of a custom deposit letter reads 'I plan to' + a verb, wit
 });
 
 test("D3: yes/no fragments are turned into sentences or left out of the facts", () => {
-  assert.equal(factSentence("deductions", "No."), "They did not send me an itemized list of deductions.");
-  assert.equal(factSentence("deductions", "Yes, they sent a list"), "They sent me an itemized list of deductions.");
+  assert.equal(factSentence("deductions", "No."), "You did not send me an itemized list of deductions.");
+  assert.equal(factSentence("deductions", "Yes, they sent a list"), "You sent me an itemized list of deductions.");
   assert.equal(factSentence("tried", "No one"), "I have not tried anything yet.");
   assert.equal(factSentence("forwarding", "No, not yet."), null);
   assert.equal(factSentence("story", "They kept it."), "They kept it.");
@@ -89,4 +89,17 @@ test("D8 refined: ordinary paraphrase passes; an invented claim word is refused"
   assert.deepEqual(factsProblems(natural, source), [], "paraphrase with ordinary words must pass");
   const invented = "I left the apartment clean. I have not yet heard from you about any damage or cleaning concerns, and you sent no list.";
   assert.ok(factsProblems(invented, source).includes("ungrounded:damage"), "an invented damage claim must be refused");
+});
+
+// L2 (IFDO-LETTER-READ-1218): facts the visitor wrote are under a neutral label; builder sentences speak to "you".
+import { composeLetter as composeL2 } from "../../src/lib/imf-chat/compose";
+test("L2: the plain letter speaks to the landlord as you, and labels the visitor's words neutrally", async () => {
+  const answers = { story: "They kept my full $1,000 deposit after I moved out.", moveout: "July 31, 2026", deductions: "No, they sent nothing.", forwarding: "No, not yet.", tried: "I called the office." };
+  const r = await composeL2({ state: "CA", category: "deposit", lawyer: false, today: new Date("2026-12-18T12:00:00Z"),
+    facts: { state: "CA", category: "deposit", counterparty: "Maple Court Apartments", address: "45 Oak Street, Los Angeles, CA 90012", amount_usd: 1000 },
+    answers, visitorText: Object.values(answers).join("\n") } as never, null);
+  assert.ok(r.letter);
+  assert.ok(r.letter!.includes("What happened, in my words: They kept my full $1,000 deposit"), "visitor words under neutral label");
+  assert.ok(r.letter!.includes("You did not send me an itemized list of deductions."), "builder sentence uses you");
+  assert.equal(/\bThey did not send\b|What you told me/.test(r.letter!), false, "no landlord-as-they sentence from the builder");
 });
