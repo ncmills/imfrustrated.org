@@ -117,3 +117,15 @@ test("POST refuses unknown fields and a missing secret", async () => {
   const noSecret = await handleProsePost({ body: { case_id: ID, letter_version: 1, paragraph: GOOD }, ip: "x", header: hdr(null) }, store, { }, NOW);
   assert.equal(noSecret.status, 503);
 });
+
+test("GUARD (IFDO-LIVE-TODAY-2): the poller list holds BOTH a real case and a beta test case", async () => {
+  const store = fakeStore(() => NOW);
+  const real = await plainCase("00000000-0000-4000-8000-0000000000a1", "2026-12-17T10:00:00Z");
+  real.is_test = false;
+  const beta = await plainCase("00000000-0000-4000-8000-0000000000a2", "2026-12-17T10:00:00Z");
+  store.cases.set(real.id, real);
+  store.cases.set(beta.id, beta);
+  const ok = await handleProseGet({ body: null, ip: "x", header: hdr(SECRET) }, store, ENV, NOW);
+  const ids = (ok.body.items as Array<{ case_id: string }>).map((i) => i.case_id).sort();
+  assert.deepEqual(ids, [real.id, beta.id].sort());
+});

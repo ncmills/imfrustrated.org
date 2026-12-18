@@ -38,7 +38,7 @@ export const LIMITS = {
   // Consequence, by design of a fixed window: a burst that straddles an hour boundary can pass up to
   // 2 x 30 = 60 counted calls before the first 429 (an adversarial run saw ~58). Values unchanged.
   turnsPerHour: 30,
-  casesPer24h: 1,
+  casesPer24h: 3,
   casesPer30d: 3,
   globalCasesPerDay: 10,
   // Hard bound on real-pipeline beta-test letters (both secrets) per fixed day; separate counter.

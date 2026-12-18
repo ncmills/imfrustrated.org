@@ -74,6 +74,10 @@ for (const [name, hdrs, bypass, env] of CASES) {
     if (hdrs["x-sn-test-run"] && !hdrs["x-imf-beta"] && !env.IMF_CHAT_PUBLIC) return;
     assert.equal((await h.fullCase(hdrs)).res.status, 202);
     h.tick(4000);
+    if (!bypass) {  // cap is 3 per 24 h: the 2nd and 3rd counted cases pass, the 4th is limited
+      for (let i = 0; i < 2; i++) { h.tick(3_600_000); assert.equal((await h.fullCase(hdrs)).res.status, 202); }
+      h.tick(3_600_000);
+    }
     const second = await h.fullCase(hdrs);
     assert.equal(second.res.status, bypass ? 202 : 429);
     if (!bypass) {
