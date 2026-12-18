@@ -8,12 +8,12 @@ import { testimonials } from "@/data/testimonials";
 /* Ruling IFDO-IMPACT-PAGE (Nick, 2026-11-22): the number is the word "dozens", not a
  * count, with no source line; real testimonials only, words never edited. */
 export const metadata: Metadata = {
-  title: "Impact | I'm Frustrated dot Org",
+  title: "Impact | I’m Frustrated.org",
   description: "Dozens of people helped so far, in their own words.",
   alternates: { canonical: "https://imfrustrated.org/impact" },
   openGraph: buildOpenGraph({
     path: "/impact",
-    title: "Impact | I'm Frustrated dot Org",
+    title: "Impact | I’m Frustrated.org",
     description: "Dozens of people helped so far, in their own words.",
     // src/app/impact/ has no colocated opengraph-image file.
     hasRouteImage: false,

@@ -6,13 +6,13 @@ import { buildOpenGraph } from "@/lib/og";
 import { privacySections } from "./sections";
 
 export const metadata: Metadata = {
-  title: "Privacy | I'm Frustrated dot Org",
+  title: "Privacy | I’m Frustrated.org",
   description:
     "What we collect, where it goes, and what we don't do with it. Plain-English privacy practice for the draft-letter form, letter library, and analytics.",
   alternates: { canonical: "https://imfrustrated.org/privacy" },
   openGraph: buildOpenGraph({
     path: "/privacy",
-    title: "Privacy | I'm Frustrated dot Org",
+    title: "Privacy | I’m Frustrated.org",
     description:
       "What we collect, where it goes, and what we don't do with it.",
     // src/app/privacy/ has no colocated opengraph-image file.

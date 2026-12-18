@@ -27,6 +27,8 @@ const nextConfig: NextConfig = {
       // /letters already renders the full all-letters list. The intuitive
       // "all" sub-path used to 404; collapse it onto the canonical hub.
       { source: "/letters/all", destination: "/letters", permanent: true },
+      // NICK-ANSWERS-1218-F: US spelling for the blog slug, old address 301s to the new one.
+      { source: "/blog/neighbour-noise-complaint-letter-example", destination: "/blog/neighbor-noise-complaint-letter-example", permanent: true },
     ];
   },
   async headers() {

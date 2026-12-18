@@ -10,13 +10,13 @@ import { buildOpenGraph } from "@/lib/og";
 
 // Beta token, or anyone once IMF_CHAT_PUBLIC=1 (flags.letterChatAccess). Never indexed (robots noindex,nofollow) until the front-door proposal says otherwise. Uses the normal site header + footer (front-door PR).
 export const metadata: Metadata = {
-  title: "Letter chat",
+  title: "Letter chat | I’m Frustrated.org",
   robots: { index: false, follow: false },
   alternates: { canonical: "/letter-chat" },
   openGraph: buildOpenGraph({
     path: "/letter-chat",
     type: "website",
-    title: "Letter chat | I'm Frustrated.org",
+    title: "Letter chat | I’m Frustrated.org",
     description: "Describe your situation and get a letter with the law cited, free and without an account.",
     hasRouteImage: true,
   }),

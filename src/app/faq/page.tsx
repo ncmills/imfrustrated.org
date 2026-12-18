@@ -5,13 +5,13 @@ import { chatPublic } from "@/lib/imf-chat/flags";
 import { buildOpenGraph } from "@/lib/og";
 
 export const metadata: Metadata = {
-  title: "FAQ | I'm Frustrated dot Org",
+  title: "FAQ | I’m Frustrated.org",
   description:
     "Common questions about I'm Frustrated dot Org — what we do, who we are, what it costs, what we won't do, and when to reach out.",
   alternates: { canonical: "https://imfrustrated.org/faq" },
   openGraph: buildOpenGraph({
     path: "/faq",
-    title: "FAQ | I'm Frustrated dot Org",
+    title: "FAQ | I’m Frustrated.org",
     description:
       "Common questions about I'm Frustrated dot Org — what we do, who we are, what it costs, what we won't do, and when to reach out.",
     // src/app/faq/ has no colocated opengraph-image file.
