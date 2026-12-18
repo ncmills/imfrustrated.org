@@ -57,7 +57,7 @@ export default function AboutPage() {
   const orgSchema = {
     "@context": "https://schema.org",
     "@type": "NGO",
-    name: "I'm Frustrated dot Org",
+    name: "Imfrustrated.org, Inc.",
     url: "https://imfrustrated.org",
     description:
       "Publishes free legal information, self-help guides, tools, and template letters for people facing everyday legal problems. Not a law firm; does not give legal advice.",
@@ -104,7 +104,7 @@ export default function AboutPage() {
           </Reveal>
           <Reveal delay={4}>
             <p className="text-sage-2 text-lg leading-[1.7] max-w-2xl">
-              I&rsquo;m Frustrated dot Org exists for one reason: too many people give up on a fair claim, or make an irreversible legal decision, because they didn&rsquo;t know where to start. Lawyers are expensive. Most people facing a legal problem feel like they have two options — pay a stranger by the hour to hear the same story they&rsquo;re afraid to tell, or do nothing and hope it works out. Both are bad.
+              Imfrustrated.org, Inc. exists for one reason: too many people give up on a fair claim, or make an irreversible legal decision, because they didn&rsquo;t know where to start. Lawyers are expensive. Most people facing a legal problem feel like they have two options — pay a stranger by the hour to hear the same story they&rsquo;re afraid to tell, or do nothing and hope it works out. Both are bad.
             </p>
             <p className="font-accent italic text-clay text-2xl md:text-[1.7rem] mt-7">
               We built the third option: free, self-help.
