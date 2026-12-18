@@ -117,6 +117,7 @@ export function factsProblems(p: string, source: string): string[] {
   if (words < 15 || words > 220) probs.push("length");
   for (const s of strayFacts(p, source)) probs.push(`stray:${s}`);
   for (const w of ungroundedWords(p, source)) probs.push(`ungrounded:${w}`);
+  for (const w of ungroundedPhrases(p, source)) probs.push(`ungrounded:${w}`);
   return probs;
 }
 
@@ -132,6 +133,17 @@ const CLAIM_WORDS = new Set(["damage", "damages", "damaged", "cleaning", "repair
   "contract", "agreement", "receipts", "receipt", "photos", "photographs", "witnesses", "witness", "police", "threat", "threats",
   "threatened", "attorney", "lawyer", "complaint", "complaints", "violation", "violations", "neglect", "neglected", "harassment",
   "retaliation", "retaliated", "injury", "injured", "theft", "stolen", "forged", "signed", "texted", "voicemail"]);
+/** P2 (IFDO-PROSE-READ-1218): a characterization or non-event the visitor did not write is refused, phrase by phrase.
+ *  "in good faith", "expected to be paid", "no explanation", "no response" are checked against the visitor's text. */
+const CHARACTER_PHRASES = ["good faith", "expected to be paid", "expected to", "no explanation", "no response", "no reply",
+  "no answer", "received no", "upset", "angry", "frustrat", "motive", "intentional", "deliberate", "afraid", "worried", "anxious"];
+export function ungroundedPhrases(p: string, source: string): string[] {
+  const norm = (t: string) => t.toLowerCase().replace(/\s+/g, " ");
+  const lp = norm(p);
+  const ls = norm(source);
+  return CHARACTER_PHRASES.filter((ph) => lp.includes(ph) && !ls.includes(ph));
+}
+
 export function ungroundedWords(p: string, source: string): string[] {
   const src = new Set((source.toLowerCase().match(/[a-z]+/g) ?? []).map((w) => w.slice(0, 5)));
   const miss = new Set<string>();
@@ -228,6 +240,8 @@ function factsSystem(k: Kind): string {
     "Turn the notes into good prose only. You are not a lawyer: give no legal advice or legal conclusions, and never say anyone broke a law.",
     "Use ONLY the facts in the notes. Never add a fact, date, amount, name or address that is not in the notes.",
     "Do not describe a notice, letter, call, warning, damage, inspection, repair or document unless the notes say it happened.",
+    "Restate only what the visitor said. Do not add a feeling, a motive, a character judgment (in good faith, expected, upset, ignored), or a non-event such as no explanation or no response unless the notes say it. Texting someone is not the same as getting no reply.",
+    "State each fact once. Leave out a fact the visitor answered No to when it does not help the sender (for example, no forwarding address was given), and do not repeat a point in another sentence.",
     "Copy every date and dollar amount exactly as the notes write it. Do not convert or compute dates or amounts.",
     "Do not mention any law, statute, code, section, deadline rule, penalty, court case or legal right. The law is added separately.",
     "Do not make demands or threats; the demand is added separately. Do not greet or sign off.",
