@@ -60,7 +60,7 @@ const sections = [
     title: "Governing law and changes",
     paragraphs: [
       "These terms are governed by the laws of the State of New York. Any dispute arising out of these terms or your use of the site will be brought in the state or federal courts located in New York County, New York, and you consent to that forum.",
-      "We will update these terms when the service changes — for example, when the corporate entity is formally incorporated and an EIN issues. Material changes will be noted with an updated date at the top of this page; continued use of the site after a change constitutes acceptance.",
+      "We will update these terms when the service changes — for example, when the law or how we operate the service changes. Material changes will be noted with an updated date at the top of this page; continued use of the site after a change constitutes acceptance.",
     ],
   },
   {
