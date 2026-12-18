@@ -35,6 +35,17 @@ const STATUS_LINE: Record<string, string> = {
   closed: "This case is closed. LawHelp.org lists free legal aid in every state.",
 };
 
+/** ANSWERS-1218-F / user tests W05 and W06: an out-of-scope case still points somewhere useful.
+ *  Social Security disability denial -> AISSDI; a will -> I Don't Have a Will. Everything else keeps the generic line. */
+export const OUT_SSDI_LINE = "This is outside what we can help with. For a Social Security disability denial, AISSDI (aissdi.com) is free for approval-odds and appeal help.";
+export const OUT_WILL_LINE = "This is outside what we can help with. I Don't Have a Will (idonthaveawill.com) is a free will builder.";
+export function outLineFor(c: Pick<CaseRow, "turns">): string {
+  const story = (c.turns ?? []).filter((t) => t.step === "story").map((t) => t.text ?? "").join(" ");
+  if (/social security|\bssdi?\b|\bssa\b|disability (claim|benefits|denial)/i.test(story)) return OUT_SSDI_LINE;
+  if (/\b(need|want|make|write|get|draft)\b[^.]{0,20}\bwill\b|\bestate planning\b|\btestament\b/i.test(story)) return OUT_WILL_LINE;
+  return STATUS_LINE.out;
+}
+
 export function letterVisible(c: CaseRow): boolean {
   if (c.status !== "pass" || !c.letter) return false;
   if (c.held_for_nick && c.review !== "ok") return false;
@@ -112,7 +123,7 @@ async function pollBody(c: CaseRow, j: JobInfo | null, store: ChatStore, now: nu
     };
   }
   // Held, unreviewed, flagged, failed or a stop card: status + fixed line only, never the draft.
-  const line = c.status === "pass" ? STATUS_LINE.held : STATUS_LINE[c.status] ?? STATUS_LINE.held;
+  const line = c.status === "pass" ? STATUS_LINE.held : c.status === "out" ? outLineFor(c) : STATUS_LINE[c.status] ?? STATUS_LINE.held;
   return { status: 200, body: { ...base, status: c.status === "pass" ? "held" : c.status, line } };
 }
 
