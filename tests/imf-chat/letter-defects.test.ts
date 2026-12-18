@@ -1,7 +1,7 @@
 // IFDO-REAL-VISITOR-DEFECTS-1218 (Control, 15:20): D1 forwarding, D2 closing grammar, D3 raw answers, D4 deadline (in compose).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { composeLetter, usableAddress, nextStepPhrase, factSentence } from "../../src/lib/imf-chat/compose";
+import { composeLetter, usableAddress, nextStepPhrase, factSentence, factsProblems, ungroundedPhrases } from "../../src/lib/imf-chat/compose";
 
 const TODAY = new Date("2026-12-18T12:00:00Z");
 const base = (over: Record<string, unknown> = {}, answers: Record<string, string> = {}) => ({
@@ -73,7 +73,6 @@ test("D6: the visitor's name typed in the story is stripped from the facts; the 
 });
 
 // D8 (real-visitor CA run 12-18): prose must not add a fact the visitor did not give.
-import { factsProblems } from "../../src/lib/imf-chat/compose";
 test("D8: prose with a word the visitor never wrote is rejected; prose built from their words passes", () => {
   const source = "They kept my full $1,000 security deposit after I moved out. I left the apartment clean and returned the keys. I emailed them on August 5, 2026 to ask for it back. They sent nothing.";
   const invented = "I moved out on July 31, 2026, and left the apartment clean. I have not yet heard from you about any damage or cleaning concerns. Please return my $1,000 deposit as I asked by email on August 5, 2026.";
@@ -85,7 +84,7 @@ test("D8: prose with a word the visitor never wrote is rejected; prose built fro
 // D8 refined (16:20): natural paraphrase is not refused; an invented situation is.
 test("D8 refined: ordinary paraphrase passes; an invented claim word is refused", () => {
   const source = "They kept my full $1,000 security deposit after I moved out. I left the apartment clean and returned the keys. I emailed them on August 5, 2026. They sent nothing. I called the office three times.";
-  const natural = "I moved out and left the apartment clean. On August 5, 2026, I emailed you asking for my $1,000 security deposit. You sent no explanation for keeping it and no itemized list, and I have not provided a forwarding address.";
+  const natural = "I moved out and left the apartment clean. On August 5, 2026, I emailed you asking for my $1,000 security deposit. You sent nothing for keeping it and no itemized list, and I have not provided a forwarding address.";
   assert.deepEqual(factsProblems(natural, source), [], "paraphrase with ordinary words must pass");
   const invented = "I left the apartment clean. I have not yet heard from you about any damage or cleaning concerns, and you sent no list.";
   assert.ok(factsProblems(invented, source).includes("ungrounded:damage"), "an invented damage claim must be refused");
@@ -102,4 +101,26 @@ test("L2: the plain letter speaks to the landlord as you, and labels the visitor
   assert.ok(r.letter!.includes("What happened, in my words: They kept my full $1,000 deposit"), "visitor words under neutral label");
   assert.ok(r.letter!.includes("You did not send me an itemized list of deductions."), "builder sentence uses you");
   assert.equal(/\bThey did not send\b|What you told me/.test(r.letter!), false, "no landlord-as-they sentence from the builder");
+});
+
+// P2 (IFDO-PROSE-READ-1218): characterizations and non-events the visitor did not write are refused.
+test("P2: the exact Texas phrases are refused unless the visitor wrote them", () => {
+  const source = "My employer fired me on June 12, 2026 and never paid my final paycheck of $850. I texted the manager twice.";
+  const bad = "I worked those two weeks in good faith and expected to be paid. I have received no explanation and no response.";
+  const probs = ungroundedPhrases(bad, source);
+  for (const ph of ["good faith", "expected to be paid", "no explanation", "no response"]) assert.ok(probs.includes(ph), ph);
+  const good = "You terminated my employment on June 12, 2026, but my final paycheck of $850 has never been paid. I texted my manager twice about the missing wages.";
+  assert.deepEqual(ungroundedPhrases(good, source), []);
+});
+
+test("P2: the visitor's own words license the phrase", () => {
+  const source = "I worked two weeks in good faith and expected to be paid. No one explained anything.";
+  assert.deepEqual(ungroundedPhrases("I worked in good faith and expected to be paid.", source), []);
+});
+
+test("P2: factsProblems carries the phrase refusal", () => {
+  const source = "My employer fired me on June 12, 2026 and never paid my final paycheck of $850. I texted the manager twice.";
+  const p = "You terminated my employment on June 12, 2026. I worked those two weeks in good faith and expected to be paid for them. I texted the manager twice and have received no response.";
+  const probs = factsProblems(p, source);
+  assert.ok(probs.some((x) => x === "ungrounded:good faith"), JSON.stringify(probs));
 });
