@@ -36,7 +36,7 @@ async function plainCase(id: string, createdAt: string) {
 
 const GOOD =
   "I rented my apartment from Maple Court Apartments and paid a security deposit of $2,400. " +
-  "I moved out on October 3, 2026 and left the unit clean and in good condition. " +
+  "I moved out on October 3, 2026 and left the unit clean. " +
   "I asked for the deposit back in writing and have not received it or an itemized list of any deductions. " +
   "I want the full $2,400 returned.";
 
