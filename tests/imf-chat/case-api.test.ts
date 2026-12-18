@@ -153,14 +153,20 @@ test("non-US and parking are not accepted as intake paths", async () => {
   assert.equal((await h2.turn(t2, "category", "parking")).body.error, "bad_category");
 });
 
-test("rate limit: 2nd case from one IP in 24 h -> 429; crisis stop does not count (F6)", async () => {
+test("rate limit: 4th case from one IP in 24 h -> 429 (cap 3); crisis stop does not count (F6)", async () => {
   const h = harness();
   const t = await h.create();
   await h.toStory(t);
   assert.equal((await h.turn(t, "story", "I want to kill myself")).body.status, "crisis");
   h.tick(60_000);
   assert.equal((await h.fullCase()).status, 202, "new case after a tier A stop in the same hour is accepted");
-  assert.equal((await h.fullCase()).status, 429);
+  // each case is ~8 turns; the turn cap is 30 per hour, so move to a new hour between counted cases
+  h.tick(3_600_000);
+  assert.equal((await h.fullCase()).status, 202, "2nd counted case (cap is 3 per 24 h)");
+  h.tick(3_600_000);
+  assert.equal((await h.fullCase()).status, 202, "3rd counted case");
+  h.tick(3_600_000);
+  assert.equal((await h.fullCase()).status, 429, "4th counted case in 24 h is limited");
 });
 
 test("rate limit: 31st turn in an hour -> 429", async () => {
@@ -285,7 +291,7 @@ test("N8: control fixture header stamps review_fixture; beta token alone does no
   assert.ok([...h.store.cases.values()].every((c) => c.review_fixture && !c.is_test));
   // positive control: the 2nd non-fixture case from one IP in 24 h is limited
   const p = harness(env);
-  assert.equal((await p.fullCase()).status, 202);
+  for (let i = 0; i < 3; i++) { assert.equal((await p.fullCase()).status, 202); p.tick(3_600_000); }
   assert.equal((await p.fullCase()).status, 429);
   // is_test and review_fixture are never both true
   const both = harness(env);
