@@ -421,7 +421,8 @@ export async function composeLetter(inp: ComposeIn, model: ModelCall | null): Pr
   // ANSWERS-1218-I (IN): the landlord is not liable until the tenant gives a written mailing address. The letter says
   // this is that written notice, quotes the section word for word, and carries the visitor's mailing address line.
   if (card.notice_quote) {
-    const mail = usableAddress(inp.answers.forwarding_more ?? inp.answers.forwarding);
+    // IFDO-IN-MAIL-1219: the visitor's own mailing address (asked in Indiana) first, then a forwarding address they gave.
+    const mail = usableAddress(inp.answers.tenant_mail_more ?? inp.answers.tenant_mail) ?? usableAddress(inp.answers.forwarding_more ?? inp.answers.forwarding);
     law.push("", `${card.notice_cite ?? card.cite} also says:`, "", `"${card.notice_quote.trim()}"`, "",
       mail ? `This letter is my written notice of my mailing address under that section: ${oneLine(mail)}.` : "This letter is my written notice of my mailing address under that section.");
   }

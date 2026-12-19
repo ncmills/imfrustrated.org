@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   parseAmount, parseDates, isNameLike, rulesExtract, guardFacts, planNext, confirmLine, applyAnswer,
-  DEPOSIT_STEPS, type Facts, type Answers, type ExtractPass,
+  DEPOSIT_STEPS, IN_MAIL_STEP, stepsFor, type Facts, type Answers, type ExtractPass,
 } from "../../src/lib/imf-chat/intake";
 
 // SYNTHETIC text only (written for these tests), shaped like the first real run.
@@ -273,4 +273,12 @@ test("recap lists a date once, and an unlabelled date from the story is the move
     key_dates: [{ what: "date", date: "September 30, 2026", raw: "r", year: 2026 }] };
   const n = planNext(g, { counterparty: "Acme", address: "1 Main St 85001" }, "deposit");
   assert.notEqual(typeof n === "string" ? n : n.step, "moveout");
+});
+
+// IFDO-IN-MAIL-1219: the visitor's own mailing address is asked in Indiana deposit cases only.
+test("IFDO-IN-MAIL-1219: Indiana deposit asks for the tenant's mailing address; other states do not", () => {
+  assert.ok(stepsFor("deposit", {}, "IN").some((s) => s.id === "tenant_mail"));
+  assert.ok(!stepsFor("deposit", {}, "CA").some((s) => s.id === "tenant_mail"));
+  assert.equal(IN_MAIL_STEP.known({ tenant_mail: "no" } as Facts), false);
+  assert.equal(IN_MAIL_STEP.known({ tenant_mail: "9 Pine Rd, Gary, IN 46401" } as Facts), true);
 });
