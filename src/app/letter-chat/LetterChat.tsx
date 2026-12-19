@@ -5,6 +5,7 @@ import * as C from "./copy";
 import { showWaitingBlock } from "./waiting";
 import { showsTextInput } from "./input-mode";
 import { createPollLoop } from "@/lib/imf-chat/poll-schedule";
+import { trackChatStarted, trackLetterGenerated } from "@/lib/tracking";
 
 // /letter-chat client flow (spec §1 steps 1-9). Every visible line comes from ./copy or from
 // the server (cards, prompts, status lines). The token lives in the URL hash (#t=...), so it is
@@ -125,6 +126,7 @@ export function LetterChat({ beta }: { beta: string }) {
   const [fuNote, setFuNote] = useState<string | null>(null);
   const honeypot = useRef<HTMLInputElement>(null);
   const resumed = useRef(false);
+  const letterTracked = useRef(false);
   const firstInput = useRef<HTMLElement | null>(null);
 
   const applyPoll = useCallback((p: Poll) => {
@@ -160,6 +162,7 @@ export function LetterChat({ beta }: { beta: string }) {
       }
       setPhase((ph) => (ph === "gate" ? "intake" : ph));
     } else if (p.letter) {
+      if (!letterTracked.current) { letterTracked.current = true; trackLetterGenerated(); }
       setPhase("result");
     } else {
       setPhase("waiting");
@@ -263,6 +266,7 @@ export function LetterChat({ beta }: { beta: string }) {
       setNext((data.next as Next) ?? { step: "state", prompt: C.STATE_PROMPT });
       resumed.current = true;  // a new case is not a resume
       setLog([{ who: "bot", text: C.STATE_PROMPT }]);
+      trackChatStarted();
       setPhase("intake");
     } catch {
       setError(C.GENERIC_ERROR);
