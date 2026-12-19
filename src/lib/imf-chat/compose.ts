@@ -141,7 +141,9 @@ const CHARACTER_PHRASES = ["good faith", "expected to be paid", "expected to", "
   // "worked those two weeks in full") and the CA non-event ("in full" as a characterization of work or payment).
   "no record", "any response", "any reply", "nothing in", "indicates a reply", "in full",
   // P3 (IFDO-PROSE-READ-1219): the CA defect, a forwarding address the visitor did not give (answered "No, not yet").
-  "have not yet provided a forwarding"];
+  "have not yet provided a forwarding",
+  // IFDO-PROSE-READ-1219 (TX rerun 20:30): a purpose the visitor did not give ("so that this matter is addressed in writing").
+  "so that this matter", "writing to you directly"];
 export function ungroundedPhrases(p: string, source: string): string[] {
   const norm = (t: string) => t.toLowerCase().replace(/\s+/g, " ");
   const lp = norm(p);
