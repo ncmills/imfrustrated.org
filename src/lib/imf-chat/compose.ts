@@ -416,6 +416,13 @@ export async function composeLetter(inp: ComposeIn, model: ModelCall | null): Pr
   const dueText = chosen ? (k.waitFromCard && chosen < fromWait ? longDate(fromWait, tz) : longDate(chosen)) : null;
 
   const law = [`${stateName} ${k.lawIntro} ${card.cite} says:`, "", `"${card.deadline_quote.trim()}"`];
+  // ANSWERS-1218-I (IN): the landlord is not liable until the tenant gives a written mailing address. The letter says
+  // this is that written notice, quotes the section word for word, and carries the visitor's mailing address line.
+  if (card.notice_quote) {
+    const mail = usableAddress(inp.answers.forwarding_more ?? inp.answers.forwarding);
+    law.push("", `${card.notice_cite ?? card.cite} also says:`, "", `"${card.notice_quote.trim()}"`, "",
+      mail ? `This letter is my written notice of my mailing address under that section: ${oneLine(mail)}.` : "This letter is my written notice of my mailing address under that section.");
+  }
   if (card.penalty_quote) {
     const other = card.penalty_cite && card.penalty_cite !== card.cite;
     law.push("", other ? `${card.penalty_cite} says:` : "The same section also says:", "", `"${card.penalty_quote.trim()}"`);
