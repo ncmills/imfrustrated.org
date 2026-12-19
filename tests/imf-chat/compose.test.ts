@@ -158,3 +158,11 @@ test("IN deposit letter quotes the mailing-address notice and states the visitor
   assert.match(r.letter!, /written notice of my mailing address under that section: 5 Oak St, Mesa\./);
   assert.match(r.letter!, /not liable under this chapter until the tenant supplies/);
 });
+
+// ANSWERS-1219-O: the refund letter states the written-demand requirement once (in the preamble), not twice.
+test("refund: MA letter states the written-demand requirement once", async () => {
+  const answers = { story: "I paid $250 on November 2 for a class that was cancelled, and they refuse to refund me.", unfair: "Yes" };
+  const r = await composeLetter({ category: "refund", state: "MA", facts: { counterparty: "Acme Studio", amount_usd: 250 }, answers, visitorText: answers.story, lawyer: false, today: new Date(Date.UTC(2026, 11, 14, 17)) }, null);
+  const text = r.letter ?? "";
+  assert.equal((text.match(/requires before I can sue|before a consumer can sue/g) ?? []).length, 1);
+});
