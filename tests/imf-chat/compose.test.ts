@@ -158,3 +158,28 @@ test("IN deposit letter quotes the mailing-address notice and states the visitor
   assert.match(r.letter!, /written notice of my mailing address under that section: 5 Oak St, Mesa\./);
   assert.match(r.letter!, /not liable under this chapter until the tenant supplies/);
 });
+
+// ANSWERS-1219-P (1): the Re line and "I rented" use the rental address; the landlord's mailing address is not in the Re line.
+test("deposit: Re line and I-rented sentence use the rental address, not the landlord's mailing address", async () => {
+  const r = await composeLetter(input({
+    state: "IN",
+    facts: { counterparty: "Harbor Point Apartments", amount_usd: 1200, address: "77 Lake Shore Drive, Gary", rental_address: "9 Pine Road, Gary, IN 46401" },
+    answers: { story: "They kept my deposit.", asked: "Emailed on March 20", forwarding: "no", rental_address: "9 Pine Road, Gary, IN 46401" },
+    visitorText: "They kept my deposit. Emailed on March 20. 9 Pine Road, Gary, IN 46401",
+  }), null);
+  const text = r.letter ?? "";
+  assert.match(text, /^Re: Return of my security deposit for 9 Pine Road, Gary, IN 46401/m);
+  assert.doesNotMatch(text.split("\n").find((l) => l.startsWith("Re:")) ?? "", /77 Lake Shore/);
+  assert.doesNotMatch(text, /77 Lake Shore/);
+});
+
+test("deposit: with no rental address the Re line carries no address", async () => {
+  const r = await composeLetter(input({
+    state: "IN",
+    facts: { counterparty: "Harbor Point Apartments", amount_usd: 1200, address: "77 Lake Shore Drive, Gary" },
+    answers: { story: "They kept my deposit.", asked: "Emailed on March 20", forwarding: "no" },
+    visitorText: "They kept my deposit. Emailed on March 20.",
+  }), null);
+  const re = (r.letter ?? "").split("\n").find((l) => l.startsWith("Re:")) ?? "";
+  assert.doesNotMatch(re, /77 Lake Shore/);
+});

@@ -25,7 +25,7 @@ export const STATES = new Set(
 );
 export const CATEGORIES = new Set(["deposit", "refund", "wages", "credit", "repair", "insurance", "other"]);
 // IFDO-INTAKE-ASK-MISSING: every step the planner (intake.planNext) can ask, plus its one follow-up.
-export const PLAN_STEPS = ["story", "counterparty", "address", "moveout", "amount", "asked", "forwarding", "tenant_mail", "deductions", "want", "dates", "tried", "ended", "unfair", "deadline", "next_step"];
+export const PLAN_STEPS = ["story", "counterparty", "address", "rental_address", "moveout", "amount", "asked", "forwarding", "tenant_mail", "deductions", "want", "dates", "tried", "ended", "unfair", "deadline", "next_step"];
 const TEXT_STEPS = new Set([...PLAN_STEPS, ...PLAN_STEPS.map((s) => s + "_more"), "recipient", "confirm", "confirm_more"]);
 const CONTROL_STEPS = new Set(["state", "safety", "category", "submit"]);
 const TURN_MAX = 2000;
