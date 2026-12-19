@@ -45,6 +45,7 @@ export const PII_HINT =
   "Don't type your name, address, account numbers or SSN. The letter leaves blanks for those.";
 
 // ANSWERS-1219-N: on the tenant_mail step only, the visitor is asked for their own address on purpose; the hint says so.
+export const RENTAL_ADDRESS_HINT = "Give the address of the place you rented. It goes into your letter as the rental address.";
 export const TENANT_MAIL_HINT = "Give the address the landlord should send your deposit to. It goes into your letter as your mailing address for the deposit.";
 
 export const REDACTED_NOTE = "We removed something that looked like personal details. The letter will leave a blank for it.";

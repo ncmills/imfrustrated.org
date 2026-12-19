@@ -26,6 +26,8 @@ export type Facts = {
   forwarding?: string | null;
   /** IFDO-IN-MAIL-1219: the visitor's own mailing address, asked only in Indiana (32-31-3-12 needs it in writing). */
   tenant_mail?: string | null;
+  /** ANSWERS-1219-P: the address of the place the visitor rented (the rental), never the landlord's mailing address. */
+  rental_address?: string | null;
   deductions?: string | null;
   want?: string | null;
   tried?: string | null;
@@ -432,6 +434,14 @@ export const DEPOSIT_STEPS: StepDef[] = [
     known: (f) => !!f.address && /\d/.test(f.address),
     thin: (a) => !/\d/.test(a) || words(a) <= 2,
   },
+  // ANSWERS-1219-P (1): the rental itself, asked once for every deposit letter.
+  {
+    id: "rental_address",
+    prompt: () => "What is the address of the place you rented?",
+    more: () => "Can you add the street number, city and zip code?",
+    known: (f) => !!f.rental_address && /\d/.test(f.rental_address),
+    thin: (a) => !/\d/.test(a) || words(a) <= 2,
+  },
   {
     id: "moveout",
     prompt: (f) => {
@@ -670,6 +680,9 @@ export function applyAnswer(facts: Facts, step: string, text: string, opts: Plan
       break;
     case "address":
       f.address = step === base ? t : appendText(f.address, t);
+      break;
+    case "rental_address":
+      f.rental_address = step === base ? t : appendText(f.rental_address, t);
       break;
     case "amount": {
       const v = parseAmount(t, { bare: true });

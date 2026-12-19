@@ -35,3 +35,20 @@ test("every step id any stepsFor() plan can return is accepted by the API", () =
   for (const cat of cats) for (const st of states) for (const s of stepsFor(cat, {}, st)) if (!PLAN_STEPS.includes(s.id)) missing.add(s.id);
   assert.deepEqual([...missing], [], `step ids the API refuses: ${[...missing].join(",")}`);
 });
+
+// ANSWERS-1219-P (1): the rental-address step is accepted by the API (a new intake step is done only when the API takes it).
+test("rental_address: the deposit rental-address turn is accepted by the API (200)", async () => {
+  let now = Date.UTC(2026, 11, 19, 4);
+  const store = fakeStore(() => now);
+  let ipN = 0;
+  const call = (body: unknown) => handleCasePost({ body, ip: `198.51.100.${++ipN}`, header: (n: string) => (n.toLowerCase() === "x-imf-beta" ? "beta-tok" : null) } as ApiIn, store, ENV, now);
+  const c = await call({ action: "create", disclaimer_v: "d1" });
+  const token = c.body.token as string;
+  now += 4000;
+  for (const [step, value] of [["state", "UT"], ["safety", { danger: false, deadline: false, lawyer: false }], ["category", "deposit"],
+    ["counterparty", "Canyon View Apartments"], ["story", "They kept my deposit after I moved out."]] as const) {
+    assert.equal((await call({ action: "turn", token, step, value })).status, 200, `step ${step}`);
+  }
+  const r = await call({ action: "turn", token, step: "rental_address", value: "12 Cedar Lane, Provo, UT 84601" });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+});

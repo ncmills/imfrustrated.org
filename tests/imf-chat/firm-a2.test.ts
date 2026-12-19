@@ -9,7 +9,7 @@ import {
 
 const TODAY = new Date(Date.UTC(2026, 10, 28, 15)); // November 28, 2026
 const KNOWN: Facts = {
-  state: "AZ", category: "deposit", counterparty: "Desert Sun Rentals", address: "12 Palm Rd, Tempe, AZ 85281",
+  state: "AZ", category: "deposit", counterparty: "Desert Sun Rentals", address: "12 Palm Rd, Tempe, AZ 85281", rental_address: "12 Palm Rd, Tempe, AZ 85281",
   amount_usd: 3000, key_dates: [{ what: "moved out", date: "October", raw: "x", year: 2025 }],
   asked: "I emailed them on November 3, 2025", forwarding: "yes", deductions: "none sent", want: "Return the deposit",
 };
