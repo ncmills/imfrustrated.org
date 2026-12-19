@@ -510,7 +510,7 @@ export const DEPOSIT_CARDS: Record<string, DepositCard> = {
     "cite": "Ala. Code § 35-9A-201(b), (c)",
     "official_url": "https://alaleg.gov/code-of-alabama?section=35-9A-201",
     "deadline_days": 60,
-    "deadline_quote": "together with the amount due 60 days after termination of the tenancy and delivery of possession",
+    "deadline_quote": "(b) Upon termination of the tenancy, money held by the landlord as security may be applied to the payment of accrued rent and the amount of damages that the landlord has suffered by reason of the tenant’s noncompliance with Section 35-9A-301 all as itemized by the landlord in a written notice delivered to the tenant together with the amount due 60 days after termination of the tenancy and delivery of possession. (c) If the landlord does not refund the entire deposit, the landlord, within the 60-day period, shall provide the tenant an itemized list of amounts withheld.",
     "penalty_cite": "Ala. Code § 35-9A-201(f)",
     "penalty_url": "https://alaleg.gov/code-of-alabama?section=35-9A-201",
     "penalty_quote": "the landlord shall pay the tenant double the amount of the tenant’s original deposit",
