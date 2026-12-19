@@ -113,6 +113,14 @@ test("P2: the exact Texas phrases are refused unless the visitor wrote them", ()
   assert.deepEqual(ungroundedPhrases(good, source), []);
 });
 
+// IFDO-PROSE-READ-1219: the two sentences the TX prose letter of 2026-12-18 actually wrote must be refused.
+test("P2: the TX prose defect sentences are refused (no record, any response, in full)", () => {
+  const source = "My employer fired me on June 12, 2026 and never paid my final paycheck of $850 for the last two weeks I worked. I texted the manager twice.";
+  const bad = "Nothing in the notes indicates a reply, so I have no record of any response. I worked those two weeks in full and am owed that amount.";
+  const probs = ungroundedPhrases(bad, source);
+  for (const ph of ["no record", "any response", "indicates a reply", "in full"]) assert.ok(probs.includes(ph), ph);
+});
+
 test("P2: the visitor's own words license the phrase", () => {
   const source = "I worked two weeks in good faith and expected to be paid. No one explained anything.";
   assert.deepEqual(ungroundedPhrases("I worked in good faith and expected to be paid.", source), []);

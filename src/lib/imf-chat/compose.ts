@@ -136,7 +136,10 @@ const CLAIM_WORDS = new Set(["damage", "damages", "damaged", "cleaning", "repair
 /** P2 (IFDO-PROSE-READ-1218): a characterization or non-event the visitor did not write is refused, phrase by phrase.
  *  "in good faith", "expected to be paid", "no explanation", "no response" are checked against the visitor's text. */
 const CHARACTER_PHRASES = ["good faith", "expected to be paid", "expected to", "no explanation", "no response", "no reply",
-  "no answer", "received no", "upset", "angry", "frustrat", "motive", "intentional", "deliberate", "afraid", "worried", "anxious"];
+  "no answer", "received no", "upset", "angry", "frustrat", "motive", "intentional", "deliberate", "afraid", "worried", "anxious",
+  // IFDO-PROSE-READ-1219: the TX prose defect ("Nothing in the notes indicates a reply ... no record of any response",
+  // "worked those two weeks in full") and the CA non-event ("in full" as a characterization of work or payment).
+  "no record", "any response", "any reply", "nothing in", "indicates a reply", "in full"];
 export function ungroundedPhrases(p: string, source: string): string[] {
   const norm = (t: string) => t.toLowerCase().replace(/\s+/g, " ");
   const lp = norm(p);
