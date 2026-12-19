@@ -31,7 +31,7 @@ function harness() {
   const prime = async (name: string, scope: string, n: number) => { for (let i = 0; i < n; i++) await store.rlHit(sha(name), scope, 86400, 1e9); };
   return { fullCase, prime };
 }
-const primeGlobal = (h: ReturnType<typeof harness>, n: number) => h.prime("imf-chat-global", "case_day", n);
+const primeGlobal = (h: ReturnType<typeof harness>, n: number) => h.prime("imf-chat-global-v2", "case_day", n);
 const primeTest = (h: ReturnType<typeof harness>, n: number) => h.prime("imf-chat-test-global", "test_case_day", n);
 
 test("(a) public count at 10: a beta-test request (both secrets) still queues", async () => {

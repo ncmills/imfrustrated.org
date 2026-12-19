@@ -355,11 +355,14 @@ async function submit(
     if (!(await store.rlHit(key, "case_24h", 86400, LIMITS.casesPer24h))) return limited("case_limit", retryAfterSecs(86400, now));
     if (!(await store.rlHit(key, "case_30d", 2592000, LIMITS.casesPer30d))) return limited("case_limit", retryAfterSecs(2592000, now));
   }
-  if (bypass) {
+  // IFDO-TEST-EXEMPT-3 (Control 12-18): a request carrying the review credential (exempt) is test
+  // traffic too. It takes the test counter, never the public one. Before this, review-credential
+  // runs used up the public 10-a-day and real visitors were told to come back tomorrow.
+  if (bypass || exempt) {
     if (!(await store.rlHit(sha256("imf-chat-test-global"), "test_case_day", 86400, LIMITS.testLettersPerDay))) {
       return limited("test_day_limit", retryAfterSecs(86400, now));
     }
-  } else if (!(await store.rlHit(sha256("imf-chat-global"), "case_day", 86400, LIMITS.globalCasesPerDay))) {
+  } else if (!(await store.rlHit(sha256("imf-chat-global-v2"), "case_day", 86400, LIMITS.globalCasesPerDay))) {
     return limited("day_limit", retryAfterSecs(86400, now));
   }
   await composeAndStore(store, c, env, now, opts.model);
