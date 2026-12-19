@@ -130,6 +130,13 @@ test("P3: the forwarding non-event is refused when the visitor did not give it",
   assert.deepEqual(ungroundedPhrases(good, good), [], "visitor-given address is not refused");
 });
 
+// ANSWERS-1218-J: a payment-date non-event the visitor never mentioned is refused.
+test("P5: an invented payment-date non-event is refused", () => {
+  const source = "My employer fired me on June 12, 2026 and never paid my final paycheck of $850. I texted the manager twice.";
+  const bad = "The payment is still outstanding, and I have not received the $850 or a payment date.";
+  assert.ok(ungroundedPhrases(bad, source).includes("payment date"));
+});
+
 // IFDO-PROSE-READ-1219 (TX rerun 20:30): the purpose sentence the visitor did not give is refused.
 test("P2: an invented purpose sentence is refused", () => {
   const source = "My employer fired me on June 12, 2026 and never paid my final paycheck of $850. I texted the manager twice.";
