@@ -15,3 +15,12 @@ export const cleanNotifyEmail = (raw: unknown): string | null => {
   if (v.length < 6 || v.length > 254) return null;
   return SHAPE.test(v) ? v : null;
 };
+
+// The create action's rule. Flag off: input ignored, nothing stored. Flag on: absent or blank = no email;
+// a value that is not plausible = refused (ok false), so the visitor is asked again, never stored.
+export const notifyEmailField = (env: FlagEnv, raw: unknown): { ok: true; email: string | null } | { ok: false } => {
+  if (!emailFlowOn(env)) return { ok: true, email: null };
+  if (raw === undefined || raw === null || (typeof raw === "string" && raw.trim() === "")) return { ok: true, email: null };
+  const email = cleanNotifyEmail(raw);
+  return email ? { ok: true, email } : { ok: false };
+};

@@ -6,6 +6,7 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { CRISIS_CARD, RESOURCES_LINE, crisisTierTurns } from "./crisis";
 import { chatEnabled, chatIsPublic } from "./flags";
+import { notifyEmailField } from "./notify-email";
 import { redact } from "./redact";
 import {
   NO_NAME_LINE, RECIPIENT_PROMPT, aiExtractPass, applyAnswer, resolveDeadline, resolveNextStep, confirmLine, guardFacts, isNameLike, mergeFacts, planNext, rulesExtract, stepsFor,
@@ -212,7 +213,10 @@ export async function handleCasePost(
     if (!bypass && !exempt && !(await store.rlHit(key, "turn", 3600, LIMITS.turnsPerHour))) return limited("rate_limited", retryAfterSecs(3600, now));
     const token = randomBytes(32).toString("base64url");
     const fixture = !test && isFixtureReq(req, env);  // is_test and review_fixture are never both true
-    const row = await store.insertCase({ token_hash: hashToken(token), disclaimer_v: dv, is_test: test || exempt, review_fixture: fixture });
+    // IFDO-EMAIL-1219: optional notify email, only when IMF_EMAIL_FLOW=1. Flag off = the column is never touched.
+    const ne = notifyEmailField(env, body.notify_email);
+    if (!ne.ok) return err(400, "bad_email");
+    const row = await store.insertCase({ token_hash: hashToken(token), disclaimer_v: dv, is_test: test || exempt, review_fixture: fixture, ...(ne.email ? { notify_email: ne.email } : {}) });
     log("create", row.id);
     return { status: 201, body: { ok: true, token, next: NEXT.state } };
   }
