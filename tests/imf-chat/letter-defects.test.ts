@@ -121,6 +121,15 @@ test("P2: the TX prose defect sentences are refused (no record, any response, in
   for (const ph of ["no record", "any response", "indicates a reply", "in full"]) assert.ok(probs.includes(ph), ph);
 });
 
+// IFDO-PROSE-READ-1219 (P3): the CA sentence after a "No, not yet." forwarding answer must be refused.
+test("P3: the forwarding non-event is refused when the visitor did not give it", () => {
+  const source = "I moved out on July 31, 2026. I asked for the deposit back by email on August 5, 2026. No, not yet.";
+  const bad = "I have not yet provided a forwarding address.";
+  assert.ok(ungroundedPhrases(bad, source).includes("have not yet provided a forwarding"), "non-event refused");
+  const good = "I gave them my forwarding address, 5 Oak St, Mesa, on August 6, 2026.";
+  assert.deepEqual(ungroundedPhrases(good, good), [], "visitor-given address is not refused");
+});
+
 test("P2: the visitor's own words license the phrase", () => {
   const source = "I worked two weeks in good faith and expected to be paid. No one explained anything.";
   assert.deepEqual(ungroundedPhrases("I worked in good faith and expected to be paid.", source), []);

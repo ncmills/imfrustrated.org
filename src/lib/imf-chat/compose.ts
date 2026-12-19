@@ -139,7 +139,9 @@ const CHARACTER_PHRASES = ["good faith", "expected to be paid", "expected to", "
   "no answer", "received no", "upset", "angry", "frustrat", "motive", "intentional", "deliberate", "afraid", "worried", "anxious",
   // IFDO-PROSE-READ-1219: the TX prose defect ("Nothing in the notes indicates a reply ... no record of any response",
   // "worked those two weeks in full") and the CA non-event ("in full" as a characterization of work or payment).
-  "no record", "any response", "any reply", "nothing in", "indicates a reply", "in full"];
+  "no record", "any response", "any reply", "nothing in", "indicates a reply", "in full",
+  // P3 (IFDO-PROSE-READ-1219): the CA defect, a forwarding address the visitor did not give (answered "No, not yet").
+  "have not yet provided a forwarding"];
 export function ungroundedPhrases(p: string, source: string): string[] {
   const norm = (t: string) => t.toLowerCase().replace(/\s+/g, " ");
   const lp = norm(p);
