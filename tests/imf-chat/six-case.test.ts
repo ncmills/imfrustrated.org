@@ -75,7 +75,7 @@ const confirmOf = (r: Awaited<ReturnType<typeof runCase>>) => r.asked.find((n) =
 test("case 1 Nick's shape: story, then 'Pay me', then 'Emailed and called' as the next two replies", async () => {
   const r = await runCase("AZ", "deposit", {
     recipient: "Desert Sun Rentals",
-    address: "12 Palm Rd, Tempe, AZ 85281",
+    address: "12 Palm Rd, Tempe, AZ 85281", rental_address: "12 Palm Rd, Tempe, AZ 85281",
     moveout: "2025",
     asked: "Emailed and called",
     asked_more: "November 3, 2025",
@@ -136,12 +136,13 @@ test("case 2 deposit story that gives everything: straight to the confirm line",
     "I moved out on June 30, 2025 and emailed them asking for it back on July 15, 2025. " +
     "I gave them my forwarding address in writing. They never sent a list of deductions. " +
     "I want the full deposit back within 14 days.";
-  const r = await runCase("OR", "deposit", { story, deadline: "no", next_step: "not sure", confirm: "looks good" });
+  const r = await runCase("OR", "deposit", { story, rental_address: "880 Alder Ave, Portland, OR 97209", deadline: "no", next_step: "not sure", confirm: "looks good" });
   assert.equal(r.storyFacts.counterparty, "Sunrise Property Group");
   assert.equal(r.storyFacts.amount_usd, 1800);
   assert.match(String(r.storyFacts.address), /450 Oak Street, Portland, OR 97201/);
   common(r, ["counterparty", "address", "moveout", "amount", "asked", "forwarding", "deductions", "want"]);
-  assert.deepEqual(r.steps, ["story", "deadline", "next_step", "confirm"]);
+  // ANSWERS-1219-P: the rental address is not in the story (the address there is the landlord's), so it is asked once.
+  assert.deepEqual(r.steps, ["story", "rental_address", "deadline", "next_step", "confirm"]);
   // FIRM-A2: declines both -> both stored as null, nothing in the confirm line.
   assert.equal(r.row.turns.find((t) => t.step === "deadline")!.deadline, null);
   assert.equal(r.row.turns.find((t) => t.step === "next_step")!.next_step, null);
@@ -209,7 +210,7 @@ test("case 6 the visitor corrects the confirm line once", async () => {
   const r = await runCase("CO", "deposit", {
     story: "My landlord kept my $3,000 deposit. I moved out on May 31, 2026.",
     counterparty: "Pine Ridge Homes",
-    address: "88 Elm Ave, Denver, CO 80203",
+    address: "88 Elm Ave, Denver, CO 80203", rental_address: "88 Elm Ave, Denver, CO 80203",
     asked: "I emailed them on June 20, 2026",
     forwarding: "Yes, in my move-out email",
     deductions: "They said cleaning but sent no list",
@@ -220,7 +221,7 @@ test("case 6 the visitor corrects the confirm line once", async () => {
     confirm_more: "no",
   });
   common(r, ["moveout", "amount"]);
-  assert.deepEqual(r.steps, ["story", "counterparty", "address", "asked", "forwarding", "deductions", "want", "deadline", "next_step", "confirm", "confirm_more"]);
+  assert.deepEqual(r.steps, ["story", "counterparty", "address", "rental_address", "asked", "forwarding", "deductions", "want", "deadline", "next_step", "confirm", "confirm_more"]);
   assert.equal(confirmOf(r),
     "So far: Pine Ridge Homes, Colorado, a $3,000 deposit, moved out on May 31, 2026, asked on June 20, 2026; deadline December 31, 2026. Fix anything that's wrong.");
   assert.equal(r.row.amount_usd, 2400, "the correction is applied");

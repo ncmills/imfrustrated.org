@@ -502,7 +502,7 @@ export function LetterChat({ beta }: { beta: string }) {
                 if (input.trim()) void turn(step, input, input);
               }}
             >
-              <p className="text-sm text-ink-soft">{step === "tenant_mail" ? C.TENANT_MAIL_HINT : C.PII_HINT}</p>
+              <p className="text-sm text-ink-soft">{step === "tenant_mail" ? C.TENANT_MAIL_HINT : step === "rental_address" ? C.RENTAL_ADDRESS_HINT : C.PII_HINT}</p>
               <label htmlFor="lc-text" className="sr-only">{next?.prompt}</label>
               <textarea
                 id="lc-text"
@@ -598,7 +598,7 @@ export function LetterChat({ beta }: { beta: string }) {
                 void ask();
               }}
             >
-              <p className="text-sm text-ink-soft">{step === "tenant_mail" ? C.TENANT_MAIL_HINT : C.PII_HINT}</p>
+              <p className="text-sm text-ink-soft">{step === "tenant_mail" ? C.TENANT_MAIL_HINT : step === "rental_address" ? C.RENTAL_ADDRESS_HINT : C.PII_HINT}</p>
               <label htmlFor="lc-q" className="sr-only">{C.FOLLOWUP_TITLE}</label>
               <textarea id="lc-q" className={field} rows={3} maxLength={2000} value={question} onChange={(e) => setQuestion(e.target.value)} />
               <button type="submit" className={`${primary} w-full`} disabled={busy || !question.trim() || pendingFollowup}>

@@ -47,7 +47,7 @@ function harness() {
 }
 
 const DEPOSIT_REPLIES = {
-  counterparty: "Acme Rentals LLC", address: "12 Palm Rd, Fresno, CA 93701", moveout: "October 3, 2026",
+  counterparty: "Acme Rentals LLC", address: "12 Palm Rd, Fresno, CA 93701", rental_address: "12 Palm Rd, Fresno, CA 93701", moveout: "October 3, 2026",
   asked: "I emailed them on October 20, 2026", forwarding: "yes", deductions: "none", want: "Return my deposit",
   dates: "October 3, 2026", tried: "I emailed them twice", deadline: "yes", next_step: "1", confirm: "yes",
   amount: "$1,200",

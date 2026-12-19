@@ -6,7 +6,7 @@ import { composeLetter, usableAddress, nextStepPhrase, factSentence, factsProble
 const TODAY = new Date("2026-12-18T12:00:00Z");
 const base = (over: Record<string, unknown> = {}, answers: Record<string, string> = {}) => ({
   state: "CA", category: "deposit", lawyer: false, today: TODAY,
-  facts: { state: "CA", category: "deposit", counterparty: "Maple Court Apartments", address: "100 Example Way, Los Angeles, CA 90012", amount_usd: 1000, ...over },
+  facts: { state: "CA", category: "deposit", counterparty: "Maple Court Apartments", address: "100 Example Way, Los Angeles, CA 90012", rental_address: "100 Example Way, Los Angeles, CA 90012", amount_usd: 1000, ...over },
   answers: { story: "They kept my $1,000 deposit after I moved out.", ...answers },
   visitorText: "They kept my $1,000 deposit after I moved out. 100 Example Way, Los Angeles, CA 90012. July 2026. Maple Court Apartments. No, not yet.",
 } as never);
@@ -95,7 +95,7 @@ import { composeLetter as composeL2 } from "../../src/lib/imf-chat/compose";
 test("L2: the plain letter speaks to the landlord as you, and labels the visitor's words neutrally", async () => {
   const answers = { story: "They kept my full $1,000 deposit after I moved out.", moveout: "July 31, 2026", deductions: "No, they sent nothing.", forwarding: "No, not yet.", tried: "I called the office." };
   const r = await composeL2({ state: "CA", category: "deposit", lawyer: false, today: new Date("2026-12-18T12:00:00Z"),
-    facts: { state: "CA", category: "deposit", counterparty: "Maple Court Apartments", address: "45 Oak Street, Los Angeles, CA 90012", amount_usd: 1000 },
+    facts: { state: "CA", category: "deposit", counterparty: "Maple Court Apartments", address: "45 Oak Street, Los Angeles, CA 90012", rental_address: "45 Oak Street, Los Angeles, CA 90012", amount_usd: 1000 },
     answers, visitorText: Object.values(answers).join("\n") } as never, null);
   assert.ok(r.letter);
   assert.ok(r.letter!.includes("What happened, in my words: They kept my full $1,000 deposit"), "visitor words under neutral label");

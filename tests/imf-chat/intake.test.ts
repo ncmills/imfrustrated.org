@@ -111,7 +111,7 @@ test("F4: parseDates keeps raw text and never guesses a year", () => {
 test("F4: a date without a year makes the chat ask for the year", () => {
   const f = guardFacts(rulesExtract(STORY, { state: "AZ" }));
   const ans: Answers = { story: STORY, counterparty: "Desert Rentals LLC", address: "12 Palm Rd, Tempe, AZ 85281" };
-  const f2 = applyAnswer(applyAnswer(f, "counterparty", ans.counterparty), "address", ans.address);
+  const f2 = applyAnswer(applyAnswer(applyAnswer(f, "counterparty", ans.counterparty), "address", ans.address), "rental_address", "9 Pine Rd, Gary, IN 46401");
   const n = planNext(f2, ans, "deposit") as Step;
   assert.equal(n.step, "moveout");
   assert.match(n.prompt, /year/i);
@@ -123,7 +123,7 @@ test("F4: a date without a year makes the chat ask for the year", () => {
 
 test("F4: the deposit flow asks move-out, date asked and forwarding address", () => {
   const ids = DEPOSIT_STEPS.map((s) => s.id);
-  assert.deepEqual(ids, ["counterparty", "address", "moveout", "amount", "asked", "forwarding", "deductions", "want"]);
+  assert.deepEqual(ids, ["counterparty", "address", "rental_address", "moveout", "amount", "asked", "forwarding", "deductions", "want"]);
   for (const s of DEPOSIT_STEPS) {
     assert.ok(s.prompt({}).length > 5, s.id);
     assert.doesNotMatch(s.prompt({}), /\b[A-Z]{2,}\b|_/, s.id);
@@ -136,7 +136,7 @@ test("F4: the deposit flow asks move-out, date asked and forwarding address", ()
 // ---------- F1: no step ignores an earlier answer ----------
 test("F1: planNext skips every step whose answer is already known", () => {
   const known: Facts = {
-    state: "AZ", category: "deposit", counterparty: "Desert Rentals LLC", address: "12 Palm Rd, Tempe, AZ 85281",
+    state: "AZ", category: "deposit", counterparty: "Desert Rentals LLC", address: "12 Palm Rd, Tempe, AZ 85281", rental_address: "12 Palm Rd, Tempe, AZ 85281",
     amount_usd: 3000, key_dates: [{ what: "moved out", date: "October 2025", raw: "October 2025", year: 2025 }],
     asked: "emailed them November 3, 2025", forwarding: "yes", deductions: "none", want: "return the full deposit",
     deadline: "2026-12-12", next_step: "small claims court", // FIRM-A2: both answered
@@ -166,7 +166,7 @@ test("F1: other categories keep the generic steps but skip known ones", () => {
 
 // ---------- F5: thin answers get exactly one follow-up ----------
 test("F5: a one- or two-word answer gets exactly one follow-up", () => {
-  const base: Facts = { counterparty: "Desert Rentals LLC", address: "12 Palm Rd, Tempe, AZ 85281", amount_usd: 3000,
+  const base: Facts = { counterparty: "Desert Rentals LLC", address: "12 Palm Rd, Tempe, AZ 85281", rental_address: "12 Palm Rd, Tempe, AZ 85281", amount_usd: 3000,
     key_dates: [{ what: "moved out", date: "October 2025", raw: "x", year: 2025 }],
     asked: "emailed November 3, 2025", forwarding: "yes", deductions: "none", deadline: null, next_step: null }; // FIRM-A2: declined
   const a1: Answers = { story: STORY, want: "Pay me" };
@@ -181,7 +181,7 @@ test("F5: a one- or two-word answer gets exactly one follow-up", () => {
 });
 
 test("F5: 'Emailed and called' with no date gets one follow-up asking when", () => {
-  const base: Facts = { counterparty: "Desert Rentals LLC", address: "12 Palm Rd, Tempe, AZ 85281", amount_usd: 3000,
+  const base: Facts = { counterparty: "Desert Rentals LLC", address: "12 Palm Rd, Tempe, AZ 85281", rental_address: "12 Palm Rd, Tempe, AZ 85281", amount_usd: 3000,
     key_dates: [{ what: "moved out", date: "October 2025", raw: "x", year: 2025 }] };
   const f = applyAnswer(base, "asked", "Emailed and called");
   const n = planNext(f, { story: STORY, asked: "Emailed and called" }, "deposit") as Step;
@@ -194,7 +194,7 @@ test("confirm: one correctable plain line, then one confirm_more at most", () =>
   const line = confirmLine(f);
   assert.equal(line, "So far: your landlord, Arizona, a $3,000 deposit, moved out in October. Fix anything that's wrong.");
   assert.doesNotMatch(line, /\b[A-Z]{2,}\b|_|USD|null|undefined/);
-  const done: Facts = { ...f, counterparty: "Desert Rentals LLC", address: "12 Palm Rd, Tempe, AZ 85281",
+  const done: Facts = { ...f, counterparty: "Desert Rentals LLC", address: "12 Palm Rd, Tempe, AZ 85281", rental_address: "12 Palm Rd, Tempe, AZ 85281",
     key_dates: [{ what: "moved out", date: "october", raw: "x", year: 2025 }], asked: "emailed November 3, 2025",
     forwarding: "yes", deductions: "none", want: "return the full deposit", deadline: null, next_step: null };
   assert.equal(stepOf(planNext(done, { story: STORY, confirm: "the amount is 3,200" }, "deposit")), "confirm_more");
@@ -207,7 +207,7 @@ function syntheticDeposit(step: string): string {
   const a: Record<string, string> = {
     story: STORY,
     counterparty: "Desert Rentals LLC",
-    address: "12 Palm Rd, Tempe, AZ 85281",
+    address: "12 Palm Rd, Tempe, AZ 85281", rental_address: "12 Palm Rd, Tempe, AZ 85281",
     moveout: "2025",
     asked: "Emailed and called",
     asked_more: "November 3, 2025",
@@ -227,7 +227,7 @@ test("replay: Nick's intake shape, questions in order, amount never asked", () =
   assert.ok(r.done);
   const steps = r.asked.map((s) => s.step);
   assert.deepEqual(steps, [
-    "story", "counterparty", "address", "moveout", "asked", "asked_more", "forwarding", "deductions", "want", "want_more", "deadline", "next_step", "confirm",
+    "story", "counterparty", "address", "rental_address", "moveout", "asked", "asked_more", "forwarding", "deductions", "want", "want_more", "deadline", "next_step", "confirm",
   ]);
   if (process.env.INTAKE_REPLAY) for (const s of r.asked) console.log(`${s.step}\t${s.prompt}`);
 });
@@ -269,7 +269,7 @@ test("recap lists a date once, and an unlabelled date from the story is the move
     key_dates: [{ what: "date", date: "September 30", raw: "r", year: null }, { what: "moved out", date: "September 30, 2026", raw: "r", year: 2026 }] };
   const line = confirmLine(f);
   assert.equal((line.match(/September 30/g) ?? []).length, 1, line);
-  const g: Facts = { state: "AZ", category: "deposit", counterparty: "Acme", address: "1 Main St 85001",
+  const g: Facts = { state: "AZ", category: "deposit", counterparty: "Acme", address: "1 Main St 85001", rental_address: "1 Main St 85001",
     key_dates: [{ what: "date", date: "September 30, 2026", raw: "r", year: 2026 }] };
   const n = planNext(g, { counterparty: "Acme", address: "1 Main St 85001" }, "deposit");
   assert.notEqual(typeof n === "string" ? n : n.step, "moveout");

@@ -312,7 +312,8 @@ async function replay(h: ReturnType<typeof harness>, answers: Record<string, str
   const seen: Array<{ step: string; counterparty: string | null }> = [];
   for (let i = 0; i < 30 && next.step !== "submit"; i++) {
     asked.push(next);
-    const a = answers[next.step];
+    // ANSWERS-1219-P: the rental address is asked for every deposit; the script gives it the same place as the address.
+    const a = answers[next.step] ?? (next.step === "rental_address" ? "12 Palm Rd, Tempe, AZ 85281" : undefined);
     assert.ok(a !== undefined, `no scripted answer for ${next.step}`);
     const r = await h.turn(t, next.step, a);
     assert.equal(r.status, 200, JSON.stringify(r.body));
@@ -327,7 +328,7 @@ const NICK = {
   story: "my landlord wont pay my 3k deposit back, I moved out in october",
   counterparty: "My landlord wont pay my deposit back",
   counterparty_more: "Desert Rentals LLC",
-  address: "12 Palm Rd, Tempe, AZ 85281",
+  address: "12 Palm Rd, Tempe, AZ 85281", rental_address: "12 Palm Rd, Tempe, AZ 85281",
   moveout: "2025",
   asked: "Emailed and called",
   asked_more: "November 3, 2025",
@@ -344,7 +345,7 @@ test("F1 replay through handleCasePost: story first, then only what is missing, 
   const h = harness();
   const { asked, submit } = await replay(h, NICK);
   assert.deepEqual(asked.map((n) => n.step), [
-    "story", "counterparty", "counterparty_more", "address", "moveout", "asked", "asked_more",
+    "story", "counterparty", "counterparty_more", "address", "rental_address", "moveout", "asked", "asked_more",
     "forwarding", "deductions", "want", "want_more", "deadline", "next_step", "confirm",
   ]);
   assert.ok(asked.every((n) => n.kind === "text" && n.prompt.length > 0));
