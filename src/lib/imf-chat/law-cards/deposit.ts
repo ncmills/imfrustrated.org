@@ -473,6 +473,16 @@ export const DEPOSIT_CARDS: Record<string, DepositCard> = {
     "penalty_cite": null,
     "penalty_url": null,
     "penalty_quote": null,
+  "IN": {
+    "state": "IN",
+    "status": "OK",
+    "cite": "Ind. Code § 32-31-3-12(a)",
+    "official_url": "https://iga.in.gov/laws/2026/ic/titles/32#32-31-3-12",
+    "deadline_days": 45,
+    "deadline_quote": "not more than forty-five (45) days after termination of the rental agreement and delivery of possession",
+    "penalty_cite": "Ind. Code § 32-31-3-12(b)",
+    "penalty_url": "https://iga.in.gov/laws/2026/ic/titles/32#32-31-3-12",
+    "penalty_quote": "a tenant may recover all of the security deposit due the tenant and reasonable attorney's fees",
     "verified_at": "2026-12-18"
   },
   "OK": {
