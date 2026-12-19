@@ -201,7 +201,7 @@ type Kind = {
 const KINDS: Record<string, Kind> = {
   refund: {
     cards: REFUND_CARDS, role: "customer", other: "business", topic: "a refund the business has not given",
-    subject: "Written demand for a refund", lawIntro: "law requires a written demand like this one before a consumer can sue.",
+    subject: "Written demand for a refund", lawIntro: "", // ANSWERS-1219-O: the preamble already says the demand is required; no repeat
     steps: [["story", "What happened"], ["amount", "Amount paid"], ["dates", "Key dates"], ["tried", "What I already tried"], ["want", "What I want"]],
     plainSaid: [["story", "What happened"], ["dates", "Key dates"], ["tried", "What I already tried"]],
     plainIntro: (inp) => [
@@ -434,7 +434,7 @@ export async function composeLetter(inp: ComposeIn, model: ModelCall | null): Pr
   // An earlier chosen date than the statute waiting period is replaced by the statute date.
   const dueText = chosen ? (k.waitFromCard && chosen < fromWait ? longDate(fromWait, tz) : longDate(chosen)) : null;
 
-  const law = [`${stateName} ${k.lawIntro} ${card.cite} says:`, "", `"${card.deadline_quote.trim()}"`];
+  const law = [(k.lawIntro ? `${stateName} ${k.lawIntro} ${card.cite} says:` : `${card.cite} says:`), "", `"${card.deadline_quote.trim()}"`];
   // ANSWERS-1218-I (IN): the landlord is not liable until the tenant gives a written mailing address. The letter says
   // this is that written notice, quotes the section word for word, and carries the visitor's mailing address line.
   if (card.notice_quote) {
