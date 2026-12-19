@@ -463,6 +463,18 @@ export const DEPOSIT_CARDS: Record<string, DepositCard> = {
     "deadline_quote": "A landlord shall deliver or mail to a tenant the full amount of any security deposit paid by the tenant, less any amounts that may be withheld under subs. (1) and (2), within 21 days after any of the following: ... If the tenant vacates the premises on the termination date of the rental agreement, the date on which the rental agreement terminates.",
     "penalty_quote": null
   },
+  "IN": {
+    "state": "IN",
+    "status": "OK",
+    "cite": "Ind. Code § 32-31-3-12(a)",
+    "official_url": "https://iga.in.gov/laws/2026/ic/titles/32#32-31-3-12",
+    "deadline_days": 45,
+    "deadline_quote": "not more than forty-five (45) days after termination of the rental agreement and delivery of possession",
+    "penalty_cite": "Ind. Code § 32-31-3-12(b)",
+    "penalty_url": "https://iga.in.gov/laws/2026/ic/titles/32#32-31-3-12",
+    "penalty_quote": "a tenant may recover all of the security deposit due the tenant and reasonable attorney's fees",
+    "verified_at": "2026-12-18"
+  },
   "OK": {
     "state": "OK",
     "status": "OK",
