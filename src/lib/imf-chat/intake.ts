@@ -24,6 +24,8 @@ export type Facts = {
   key_dates?: KeyDate[];
   asked?: string | null;
   forwarding?: string | null;
+  /** IFDO-IN-MAIL-1219: the visitor's own mailing address, asked only in Indiana (32-31-3-12 needs it in writing). */
+  tenant_mail?: string | null;
   deductions?: string | null;
   want?: string | null;
   tried?: string | null;
@@ -583,6 +585,15 @@ const yesNoStep = (id: "ended" | "unfair", prompt: string): StepDef => ({
   id, prompt: () => prompt, more: () => prompt, known: () => false, thin: () => false,
 });
 export const ENDED_STEP = yesNoStep("ended", "Has the job ended (you were fired, laid off, or you quit)? Please answer yes or no.");
+/** IFDO-IN-MAIL-1219: Indiana's 32-31-3-12 makes the landlord not liable until the tenant gives a written mailing address,
+ *  so the Indiana letter always needs the visitor's own mailing address. Asked only in Indiana, when the forwarding answer gave none. */
+export const IN_MAIL_STEP: StepDef = {
+  id: "tenant_mail",
+  prompt: () => "What mailing address should they send your deposit to? Your own address, with the street, city and zip code.",
+  more: () => "Can you add the street number, city and zip code?",
+  known: (f) => !!f.tenant_mail && /\d/.test(f.tenant_mail),
+  thin: (a) => !/\d/.test(a) || words(a) <= 2,
+};
 export const UNFAIR_STEP = yesNoStep("unfair", "Do you believe keeping your money without a refund is unfair or deceptive? Please answer yes or no.");
 
 /** Asked only where a state-law letter exists for that answer; elsewhere the library letter is used anyway. */
@@ -590,6 +601,7 @@ function yesNoFor(category: string | null | undefined, state: string | null | un
   if (!state) return [];
   if (category === "wages" && WAGE_CARDS[state]) return [ENDED_STEP];
   if (category === "refund" && REFUND_CARDS[state]) return [UNFAIR_STEP];
+  if (category === "deposit" && state === "IN") return [IN_MAIL_STEP];
   return [];
 }
 
@@ -677,7 +689,7 @@ export function applyAnswer(facts: Facts, step: string, text: string, opts: Plan
       else yearOnly(null);
       break;
     }
-    case "forwarding": case "deductions": case "want": case "tried":
+    case "forwarding": case "tenant_mail": case "deductions": case "want": case "tried":
       f[base] = appendText(f[base], t);
       break;
     case "deadline": {

@@ -141,6 +141,13 @@ test("intake asks the yes/no only where a state-law letter exists", async () => 
   assert.notEqual(typeof fl === "object" && fl.step, "ended");
 });
 
+// IFDO-IN-MAIL-1219: with no forwarding address, the visitor's own mailing address (tenant_mail) fills the Indiana notice line.
+test("IN letter uses the visitor's own mailing address when no forwarding address was given", async () => {
+  const r = await composeLetter(input({ state: "IN", answers: { story: "They kept my deposit.", asked: "Emailed on March 20", forwarding: "no", tenant_mail: "9 Pine Rd, Gary, IN 46401" }, visitorText: "They kept my deposit. Emailed on March 20. 9 Pine Rd, Gary, IN 46401" }), null);
+  assert.ok(r.letter, "letter built");
+  assert.match(r.letter!, /written notice of my mailing address under that section: 9 Pine Rd, Gary, IN 46401\./);
+});
+
 // ANSWERS-1218-I (IN): the Indiana letter quotes 32-31-3-12, says it is the written notice, and carries the mailing address.
 test("IN deposit letter quotes the mailing-address notice and states the visitor's mailing address", async () => {
   const card = DEPOSIT_CARDS.IN;
