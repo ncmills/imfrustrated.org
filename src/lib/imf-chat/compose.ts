@@ -109,8 +109,11 @@ export function strayFacts(out: string, source: string): string[] {
 }
 
 /** Facts paragraph must be plain prose: no law, no brackets, no placeholders. */
-export function factsProblems(p: string, source: string): string[] {
+export function factsProblems(p: string, source: string, opts: { noForwarding?: boolean } = {}): string[] {
   const probs: string[] = [];
+  // ANSWERS-1218-L (2): no usable forwarding address was given, so a paragraph that mentions forwarding is refused
+  // (the plain letter is used). A topic guard, not a phrase list.
+  if (opts.noForwarding && /\bforwarding\b/i.test(p)) probs.push("forwarding_without_address");
   if (/[\[\]{}<>]/.test(p)) probs.push("bracket");
   if (/§|\bv\.\s|\bU\.S\.C\b|\bCode\b|\bStat\b|statute|section \d/i.test(p)) probs.push("law");
   const words = p.trim().split(/\s+/).length;
@@ -260,12 +263,22 @@ function factsSystem(k: Kind): string {
   ].join("\n");
 }
 
+/** ANSWERS-1218-L (1): a bare "No" to a yes/no question ("No", "No, not yet.") is never passed to the prose model,
+ *  for every letter type. The model cannot restate what it never sees. */
+export function isBareNo(a: string | null | undefined): boolean {
+  return /^\s*(?:no|nope)\b[\s,.!]*(?:not yet|yet|not really|not at all)?[\s,.!]*$/i.test(a ?? "");
+}
+/** ANSWERS-1218-L (2): true when the visitor gave a usable forwarding address. */
+export function forwardingGiven(answers: Record<string, string>): boolean {
+  return !!usableAddress(answers.forwarding_more ?? answers.forwarding);
+}
+
 function notes(k: Kind, inp: ComposeIn): string {
   const lines: string[] = [];
   for (const [key, label] of k.steps) {
     const a = inp.answers[key] ?? inp.answers[`${key}_more`];
-    if (a) lines.push(`${label}: ${a}`);
-    if (inp.answers[key] && inp.answers[`${key}_more`]) lines.push(`${label} (more): ${inp.answers[`${key}_more`]}`);
+    if (a && !isBareNo(a)) lines.push(`${label}: ${a}`);
+    if (inp.answers[key] && inp.answers[`${key}_more`] && !isBareNo(inp.answers[key]) && !isBareNo(inp.answers[`${key}_more`])) lines.push(`${label} (more): ${inp.answers[`${key}_more`]}`);
   }
   if (inp.facts.counterparty) lines.push(`The ${k.other}: ${inp.facts.counterparty}`);
   return lines.join("\n");
@@ -357,7 +370,7 @@ async function factsParagraph(k: Kind, inp: ComposeIn, model: ModelCall | null):
     for (let i = 0; i < 2; i++) {
       try {
         const t = (await model(factsSystem(k), user)).trim();
-        if (t && factsProblems(t, inp.visitorText).length === 0) return { text: t, by: "model" };
+        if (t && factsProblems(t, inp.visitorText, { noForwarding: !forwardingGiven(inp.answers) }).length === 0) return { text: t, by: "model" };
       } catch {
         // fall through to retry, then the plain version
       }
