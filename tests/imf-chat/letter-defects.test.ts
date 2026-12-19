@@ -1,7 +1,7 @@
 // IFDO-REAL-VISITOR-DEFECTS-1218 (Control, 15:20): D1 forwarding, D2 closing grammar, D3 raw answers, D4 deadline (in compose).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { composeLetter, usableAddress, nextStepPhrase, factSentence, factsProblems, ungroundedPhrases } from "../../src/lib/imf-chat/compose";
+import { composeLetter, usableAddress, nextStepPhrase, factSentence, factsProblems, ungroundedPhrases, isBareNo, forwardingGiven } from "../../src/lib/imf-chat/compose";
 
 const TODAY = new Date("2026-12-18T12:00:00Z");
 const base = (over: Record<string, unknown> = {}, answers: Record<string, string> = {}) => ({
@@ -162,4 +162,28 @@ test("P2: factsProblems carries the phrase refusal", () => {
   const p = "You terminated my employment on June 12, 2026. I worked those two weeks in good faith and expected to be paid for them. I texted the manager twice and have received no response.";
   const probs = factsProblems(p, source);
   assert.ok(probs.some((x) => x === "ungrounded:good faith"), JSON.stringify(probs));
+});
+
+// ANSWERS-1218-L: the redesign. (1) a bare "No" never reaches the prose model; (2) with no usable forwarding address,
+// a facts paragraph that mentions forwarding is refused; (3) the exact 22:11 sentence is one of those.
+test("L1: a bare No answer is recognised and an address or a real answer is not", () => {
+  assert.equal(isBareNo("No, not yet."), true);
+  assert.equal(isBareNo("No"), true);
+  assert.equal(isBareNo("no."), true);
+  assert.equal(isBareNo("No, they sent nothing."), false);
+  assert.equal(isBareNo("5 Oak St, Mesa, AZ 85201"), false);
+  assert.equal(forwardingGiven({ forwarding: "No, not yet." }), false);
+  assert.equal(forwardingGiven({ forwarding: "5 Oak St, Mesa, AZ 85201" }), true);
+});
+
+test("L2: the exact 22:11 sentence is refused when no forwarding address was given", () => {
+  const p = "I moved out on July 31, 2026, and I asked you for my full $1,000 deposit by email on August 5, 2026. I have not yet given you a forwarding address, and you have kept the deposit.";
+  const src = "I moved out July 31. Asked for the deposit back by email August 5. No, not yet on the forwarding address.";
+  assert.ok(factsProblems(p, src, { noForwarding: true }).includes("forwarding_without_address"));
+});
+
+test("L3: with a usable forwarding address the same guard does not refuse a forwarding mention", () => {
+  const p = "I moved out on July 31, 2026, and I asked you for my full $1,000 deposit by email on August 5, 2026. You can send it to my forwarding address, 5 Oak St, Mesa, AZ 85201.";
+  const probs = factsProblems(p, "forwarding address 5 Oak St, Mesa, AZ 85201", { noForwarding: false });
+  assert.ok(!probs.includes("forwarding_without_address"), probs.join("|"));
 });

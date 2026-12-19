@@ -4,7 +4,7 @@
 // POST accepts the paragraph only when the same checks as compose.ts pass (factsProblems, then the whole
 // letter through letterProblems); otherwise the plain letter stays. Control-secret only, like review.
 import { composeInputFor, err, log, secretEq, type ApiIn, type ApiOut, type Env } from "./case-api";
-import { composeLetter, factsPromptFor, factsProblems, letterProblems, PLAIN_FACTS_MARK } from "./compose";
+import { composeLetter, factsPromptFor, factsProblems, forwardingGiven, letterProblems, PLAIN_FACTS_MARK } from "./compose";
 import type { ChatStore, CaseRow } from "./store";
 
 export const PROSE_WINDOW_MS = 24 * 60 * 60 * 1000;
@@ -57,7 +57,7 @@ export async function handleProsePost(req: ApiIn, store: ChatStore, env: Env, no
   if (Date.parse(c.created_at) < now - PROSE_WINDOW_MS) return err(409, "prose_rejected");
 
   const inp = composeInputFor(c, now);
-  if (factsProblems(paragraph.trim(), inp.visitorText).length > 0) {
+  if (factsProblems(paragraph.trim(), inp.visitorText, { noForwarding: !forwardingGiven(inp.answers) }).length > 0) {
     log("prose_dropped_checks", c.id);
     return { status: 200, body: { ok: false, reason: "checks_failed" } };
   }
