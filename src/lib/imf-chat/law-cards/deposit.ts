@@ -472,7 +472,7 @@ export const DEPOSIT_CARDS: Record<string, DepositCard> = {
     "cite": "Utah Code § 57-17-3(2)",
     "official_url": "https://le.utah.gov/xcode/Title57/Chapter17/C57-17-S3_2025050720250507.pdf",
     "deadline_days": 30,
-    "deadline_quote": "No later than 30 days after the day on which a renter vacates and returns possession of a rental property to the owner or the owner's agent",
+    "deadline_quote": "No later than 30 days after the day on which a renter vacates and returns possession of a rental property to the owner or the owner's agent, the owner or the owner's agent shall mail or deliver to the renter at the renter's last known address or electronically to the renter by a means provided to the owner or owner's agent by the renter: (a) the balance of any deposit; (b) the balance of any prepaid rent; and (c) if the owner or the owner's agent made any deductions from the deposit or prepaid rent, a written notice that itemizes and explains the reason for each deduction.",
     "penalty_cite": null,
     "penalty_url": null,
     "penalty_quote": null,
