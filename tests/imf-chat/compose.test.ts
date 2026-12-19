@@ -140,3 +140,14 @@ test("intake asks the yes/no only where a state-law letter exists", async () => 
   const fl = planNext({ ...facts, state: "FL" } as never, answered, "wages", { category: "wages" });
   assert.notEqual(typeof fl === "object" && fl.step, "ended");
 });
+
+// ANSWERS-1218-I (IN): the Indiana letter quotes 32-31-3-12, says it is the written notice, and carries the mailing address.
+test("IN deposit letter quotes the mailing-address notice and states the visitor's mailing address", async () => {
+  const card = DEPOSIT_CARDS.IN;
+  assert.ok(card, "IN card present");
+  assert.match(card.notice_quote ?? "", /not liable under this chapter until the tenant supplies the landlord in writing with a mailing address/);
+  const r = await composeLetter(input({ state: "IN", answers: { story: "They kept my deposit.", asked: "Emailed on March 20", forwarding: "5 Oak St, Mesa" }, visitorText: "They kept my deposit. Emailed on March 20. 5 Oak St, Mesa" }), null);
+  assert.ok(r.letter, "letter built");
+  assert.match(r.letter!, /written notice of my mailing address under that section: 5 Oak St, Mesa\./);
+  assert.match(r.letter!, /not liable under this chapter until the tenant supplies/);
+});

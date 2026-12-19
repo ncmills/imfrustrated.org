@@ -13,6 +13,9 @@ export type DepositCard = {
   penalty_cite: string | null;
   penalty_url: string | null;
   penalty_quote: string | null;
+  /** IN (ANSWERS-1218-I): a second section the letter must quote, the tenant's written mailing-address notice. */
+  notice_cite?: string | null;
+  notice_quote?: string | null;
   verified_at: string;
   /** Other official pages a quote also draws on (shown as sources; checked by the monthly re-check). */
   extra_urls?: Array<{ label: string; url: string }>;
@@ -473,6 +476,20 @@ export const DEPOSIT_CARDS: Record<string, DepositCard> = {
     "penalty_cite": null,
     "penalty_url": null,
     "penalty_quote": null,
+    "verified_at": "2026-12-18"
+  },
+  "IN": {
+    "state": "IN",
+    "status": "OK",
+    "cite": "Ind. Code § 32-31-3-12(a)",
+    "official_url": "https://iga.in.gov/laws/2026/ic/titles/32#32-31-3-12",
+    "deadline_days": 45,
+    "deadline_quote": "not more than forty-five (45) days after termination of the rental agreement and delivery of possession",
+    "penalty_cite": "Ind. Code § 32-31-3-12(b)",
+    "penalty_url": "https://iga.in.gov/laws/2026/ic/titles/32#32-31-3-12",
+    "penalty_quote": "a tenant may recover all of the security deposit due the tenant and reasonable attorney's fees",
+    "notice_cite": "Ind. Code § 32-31-3-12(a)",
+    "notice_quote": "The landlord is not liable under this chapter until the tenant supplies the landlord in writing with a mailing address to which to deliver the notice and amount prescribed by this subsection.",
     "verified_at": "2026-12-18"
   },
   "OK": {
