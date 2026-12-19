@@ -44,6 +44,9 @@ export const PARKING_LINK = "Parking ticket? Use our parking appeal letters";
 export const PII_HINT =
   "Don't type your name, address, account numbers or SSN. The letter leaves blanks for those.";
 
+// ANSWERS-1219-N: on the tenant_mail step only, the visitor is asked for their own address on purpose; the hint says so.
+export const TENANT_MAIL_HINT = "Give the address the landlord should send your deposit to. It goes into your letter as your mailing address for the deposit.";
+
 export const REDACTED_NOTE = "We removed something that looked like personal details. The letter will leave a blank for it.";
 
 // §1.5, U8 draft A as approved by Nick (CONTROL 2026-11-08), beta-hold line struck. The [state]
