@@ -13,13 +13,13 @@ const FIXTURE = { "x-imf-beta": "beta-tok", "x-imf-review-fixture": "fx-secret" 
 const T0 = Date.UTC(2026, 10, 1, 12);
 const sha = (s: string) => createHash("sha256").update(s).digest("hex");
 
-function harness() {
+function harness(env: Env = ENV) {
   let now = T0;
   const store = fakeStore(() => now);
   let ipN = 0;
   const fullCase = async (h: Record<string, string>) => {
     const ip = `203.0.113.${++ipN}`;  // distinct IP each time: isolates the site-wide counters from per-IP caps
-    const call = (body: unknown) => handleCasePost({ body, ip, header: (n: string) => h[n.toLowerCase()] ?? null } as ApiIn, store, ENV, now);
+    const call = (body: unknown) => handleCasePost({ body, ip, header: (n: string) => h[n.toLowerCase()] ?? null } as ApiIn, store, env, now);
     const c = await call({ action: "create", disclaimer_v: "d1" });
     assert.equal(c.status, 201);
     const token = c.body.token as string;
@@ -74,4 +74,16 @@ test("(e) testLettersPerDay beta letters queue, the 13th is refused, and none co
   assert.equal((await h.fullCase(BOTH)).body.error, "test_day_limit");
   const pub = await h.fullCase(PUBLIC);   // public count was 0 -> still queues
   assert.equal(pub.status, 202);
+});
+
+// IFDO-TEST-EXEMPT-3 (Control 12-18 21:37): a review-credential request takes the test counter, so with the
+// public count at 10 it still gets a letter. Only a request with that credential is exempt; a plain public
+// request is still capped (test (b) above).
+test("(d) public count at 10: a review-credential request still queues (test counter, not public)", async () => {
+  const REVIEW_ENV: Env = { ...ENV, IMF_CHAT_PUBLIC: "1", IMF_CHAT_REVIEW_SECRET: "rv-secret" };  // public chat: no beta gate
+  const h = harness(REVIEW_ENV);
+  await primeGlobal(h, LIMITS.globalCasesPerDay);
+  const r = await h.fullCase({ "x-imf-review-secret": "rv-secret" });
+  assert.equal(r.status, 202);
+  assert.equal(r.body.status, "queued");
 });
