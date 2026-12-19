@@ -463,6 +463,18 @@ export const DEPOSIT_CARDS: Record<string, DepositCard> = {
     "deadline_quote": "A landlord shall deliver or mail to a tenant the full amount of any security deposit paid by the tenant, less any amounts that may be withheld under subs. (1) and (2), within 21 days after any of the following: ... If the tenant vacates the premises on the termination date of the rental agreement, the date on which the rental agreement terminates.",
     "penalty_quote": null
   },
+  "UT": {
+    "state": "UT",
+    "status": "OK",
+    "cite": "Utah Code § 57-17-3(2)",
+    "official_url": "https://le.utah.gov/xcode/Title57/Chapter17/C57-17-S3_2025050720250507.pdf",
+    "deadline_days": 30,
+    "deadline_quote": "No later than 30 days after the day on which a renter vacates and returns possession of a rental property to the owner or the owner's agent",
+    "penalty_cite": null,
+    "penalty_url": null,
+    "penalty_quote": null,
+    "verified_at": "2026-12-18"
+  },
   "OK": {
     "state": "OK",
     "status": "OK",
