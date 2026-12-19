@@ -145,7 +145,9 @@ const CHARACTER_PHRASES = ["good faith", "expected to be paid", "expected to", "
   // IFDO-PROSE-READ-1219 (TX rerun 20:30): a purpose the visitor did not give ("so that this matter is addressed in writing").
   "so that this matter", "writing to you directly",
   // ANSWERS-1218-J (TX read 20:57): a non-event the visitor never mentioned ("or a payment date").
-  "payment date"];
+  "payment date",
+  // IFDO-TEST-EXEMPT-3 (CA rerun 21:40): a non-event the visitor never described ("any other statement about why").
+  "any other statement"];
 export function ungroundedPhrases(p: string, source: string): string[] {
   const norm = (t: string) => t.toLowerCase().replace(/\s+/g, " ");
   const lp = norm(p);

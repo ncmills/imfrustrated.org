@@ -137,6 +137,13 @@ test("P5: an invented payment-date non-event is refused", () => {
   assert.ok(ungroundedPhrases(bad, source).includes("payment date"));
 });
 
+// IFDO-TEST-EXEMPT-3 (CA rerun 21:40): an invented "any other statement" non-event is refused.
+test("P6: an invented 'any other statement' non-event is refused", () => {
+  const source = "I moved out on July 31, 2026 and asked for my deposit by email on August 5. They sent nothing.";
+  const bad = "You have not sent me any itemized list of deductions or any other statement about why the money was withheld.";
+  assert.ok(ungroundedPhrases(bad, source).includes("any other statement"));
+});
+
 // IFDO-PROSE-READ-1219 (TX rerun 20:30): the purpose sentence the visitor did not give is refused.
 test("P2: an invented purpose sentence is refused", () => {
   const source = "My employer fired me on June 12, 2026 and never paid my final paycheck of $850. I texted the manager twice.";
