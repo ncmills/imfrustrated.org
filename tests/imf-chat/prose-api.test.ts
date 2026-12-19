@@ -94,6 +94,9 @@ test("POST with a law mention or a stray number is refused and the plain letter 
     const out = await handleProsePost({ body: { case_id: ID, letter_version: 1, paragraph }, ip: "x", header: hdr(SECRET) }, store, ENV, NOW);
     assert.equal(out.body.ok, false);
     assert.equal(out.body.reason, "checks_failed");
+    // ANSWERS-1219-O (1): the refusal names the rule, never the visitor's text
+    const checks = (out.body as { checks?: string[] }).checks;
+    assert.ok(Array.isArray(checks) && checks.length > 0, "refusal lists the rule(s) that refused");
   }
   assert.equal(store.cases.get(ID)!.letter, before);
   assert.equal(store.cases.get(ID)!.letter_version, 1);

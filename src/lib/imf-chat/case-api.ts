@@ -168,8 +168,8 @@ export function retryAfterSecs(windowSecs: number, nowMs: number): number {
 export function limited(error: string, retryAfter: number): ApiOut {
   return { status: 429, body: { error }, headers: { "Retry-After": String(Math.max(1, Math.ceil(retryAfter))) } };
 }
-export const log = (event: string, caseId?: string) =>
-  console.log("[imf-chat]", JSON.stringify(caseId ? { event, case: caseId } : { event }));
+export const log = (event: string, caseId?: string, detail?: string) =>
+  console.log("[imf-chat]", JSON.stringify({ event, ...(caseId ? { case: caseId } : {}), ...(detail ? { detail } : {}) }));
 
 /** IFDO-PASS-2: a "beta test" request carries BOTH a valid beta token and a valid test-run header.
  *  Only such a request skips the per-IP limits (hourly turns, per-IP case caps). The test header
