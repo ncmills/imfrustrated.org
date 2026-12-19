@@ -20,9 +20,16 @@ export function loadStore(jsonlText) {
     .filter(Boolean);
 }
 
+// Legal text = a quoted span of 30+ characters in a paragraph that cites a statute (§, U.S.C., ILCS, Code, Ann.).
+// Frontmatter is skipped. Quotes in other paragraphs are not legal text and are not checked.
+const CITE = /§|U\.S\.C\.|ILCS|\bCode\b|\bAnn\./;
 export function extractQuotes(body) {
+  const text = body.replace(/^---[\s\S]*?\n---/, "");
   const out = [];
-  for (const m of body.matchAll(/[\u201C"]([^\u201D"]{30,}?)[\u201D"]/g)) out.push(norm(m[1]));
+  for (const para of text.split(/\n\s*\n/)) {
+    if (!CITE.test(para)) continue;
+    for (const m of para.matchAll(/[\u201C"]([^\u201D"]{30,}?)[\u201D"]/g)) out.push(norm(m[1]));
+  }
   return out;
 }
 

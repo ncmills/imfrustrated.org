@@ -11,7 +11,7 @@ test("a verbatim quote passes, including curly quotes and line breaks", () => {
 });
 
 test("a paraphrase presented in quotes fails", () => {
-  const body = 'The statute says "the landlord can keep the deposit for any damages they had".';
+  const body = 'Under Ala. Code § 35-9A-201, "the landlord can keep the deposit for any damages they had".';
   assert.equal(unverifiedQuotes(body, store).length, 1);
 });
 
