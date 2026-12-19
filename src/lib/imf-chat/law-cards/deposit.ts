@@ -484,7 +484,7 @@ export const DEPOSIT_CARDS: Record<string, DepositCard> = {
     "cite": "Ind. Code § 32-31-3-12(a)",
     "official_url": "https://iga.in.gov/laws/2026/ic/titles/32#32-31-3-12",
     "deadline_days": 45,
-    "deadline_quote": "not more than forty-five (45) days after termination of the rental agreement and delivery of possession",
+    "deadline_quote": "Upon termination of a rental agreement, a landlord shall return to the tenant the security deposit minus any amount applied to: (1) the payment of accrued rent; (2) the amount of damages that the landlord has suffered or will reasonably suffer by reason of the tenant's noncompliance with law or the rental agreement; and (3) unpaid utility or sewer charges that the tenant is obligated to pay under the rental agreement; all as itemized by the landlord with the amount due in a written notice that is delivered to the tenant not more than forty-five (45) days after termination of the rental agreement and delivery of possession.",
     "penalty_cite": "Ind. Code § 32-31-3-12(b)",
     "penalty_url": "https://iga.in.gov/laws/2026/ic/titles/32#32-31-3-12",
     "penalty_quote": "a tenant may recover all of the security deposit due the tenant and reasonable attorney's fees",
