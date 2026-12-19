@@ -130,6 +130,14 @@ test("P3: the forwarding non-event is refused when the visitor did not give it",
   assert.deepEqual(ungroundedPhrases(good, good), [], "visitor-given address is not refused");
 });
 
+// IFDO-PROSE-READ-1219 (TX rerun 20:30): the purpose sentence the visitor did not give is refused.
+test("P2: an invented purpose sentence is refused", () => {
+  const source = "My employer fired me on June 12, 2026 and never paid my final paycheck of $850. I texted the manager twice.";
+  const bad = "I am writing to you directly so that this matter is addressed in writing.";
+  const probs = ungroundedPhrases(bad, source);
+  assert.ok(probs.includes("writing to you directly") && probs.includes("so that this matter"), probs.join("|"));
+});
+
 test("P2: the visitor's own words license the phrase", () => {
   const source = "I worked two weeks in good faith and expected to be paid. No one explained anything.";
   assert.deepEqual(ungroundedPhrases("I worked in good faith and expected to be paid.", source), []);
