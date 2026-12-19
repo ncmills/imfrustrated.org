@@ -57,9 +57,12 @@ export async function handleProsePost(req: ApiIn, store: ChatStore, env: Env, no
   if (Date.parse(c.created_at) < now - PROSE_WINDOW_MS) return err(409, "prose_rejected");
 
   const inp = composeInputFor(c, now);
-  if (factsProblems(paragraph.trim(), inp.visitorText, { noForwarding: !forwardingGiven(inp.answers) }).length > 0) {
-    log("prose_dropped_checks", c.id);
-    return { status: 200, body: { ok: false, reason: "checks_failed" } };
+  const probs = factsProblems(paragraph.trim(), inp.visitorText, { noForwarding: !forwardingGiven(inp.answers) });
+  if (probs.length > 0) {
+    // ANSWERS-1219-O (1): name the rule that refused, not the visitor's text. Labels are rule kinds and words from the
+    // model's paragraph only (e.g. "ungrounded:damage", "stray:45", "law", "forwarding_without_address").
+    log("prose_dropped_checks", c.id, probs.join(","));
+    return { status: 200, body: { ok: false, reason: "checks_failed", checks: probs } };
   }
   const composed = await composeLetter(inp, async () => paragraph.trim());
   if (composed.facts_by !== "model" || !composed.letter || letterProblems(composed.letter).length > 0) {
