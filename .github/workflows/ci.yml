@@ -14,6 +14,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -29,3 +31,11 @@ jobs:
         run: npm run test:log-pii
       - name: lib tests
         run: npm run test:lib
+      - name: Blog citation gate tests
+        run: node --test tests/blog/citation-gate.test.mjs
+      - name: Blog citation gate (changed posts only)
+        if: github.event_name == 'pull_request'
+        run: |
+          files=$(git diff --name-only --diff-filter=AM origin/${{ github.base_ref }}...HEAD -- 'content/blog/*.mdx')
+          if [ -z "$files" ]; then echo "no blog posts changed"; exit 0; fi
+          node scripts/blog-citation-check.mjs $files
