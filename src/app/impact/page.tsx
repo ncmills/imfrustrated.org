@@ -4,6 +4,14 @@ import { Header, Reveal, SiteFooter } from "@/components/ClientSections";
 import { chatPublic } from "@/lib/imf-chat/flags";
 import { buildOpenGraph } from "@/lib/og";
 import { testimonials } from "@/data/testimonials";
+import { getAllLetters } from "@/data/letters";
+import { getAllParkingCities } from "@/data/parking";
+
+/* Counts DERIVED from the data layer, as on the home page (never hand-typed). */
+const letterCount = getAllLetters().length;
+const parkingCities = getAllParkingCities();
+const parkingCityCount = parkingCities.length;
+const parkingDefenseCount = parkingCities.reduce((n, c) => n + c.defenses.length, 0);
 
 /* Ruling IFDO-IMPACT-PAGE (Nick, 2026-11-22): the number is the word "dozens", not a
  * count, with no source line; real testimonials only, words never edited. */
@@ -44,6 +52,20 @@ export default function ImpactPage() {
             <div className="bg-card border border-rule rounded-2xl p-7 md:p-9">
               <p className="font-disp font-semibold text-sage text-3xl md:text-4xl tracking-[-0.03em]">
                 Dozens of people helped so far.
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal delay={3}>
+            <div className="mt-10">
+              <h2 className="font-disp font-semibold text-sage text-2xl mb-4">What the site has today</h2>
+              <ul className="space-y-3 text-sage-2 leading-relaxed list-disc pl-5">
+                <li>{letterCount} ready-to-send letters, each citing real statute (the <Link href="/letters" className="underline decoration-clay/60 underline-offset-4">Letter Library</Link>).</li>
+                <li>{parkingCityCount} cities with parking-ticket defenses ({parkingDefenseCount} defenses in total).</li>
+                <li>Free: $0, and no account needed. You send the letter yourself.</li>
+              </ul>
+              <p className="mt-6 text-sage-2">
+                Start a <Link href="/letter-chat" className="underline decoration-clay/60 underline-offset-4">letter</Link>, or see <Link href="/how-it-works" className="underline decoration-clay/60 underline-offset-4">how it works</Link>.
               </p>
             </div>
           </Reveal>
