@@ -432,7 +432,7 @@ export const DEPOSIT_STEPS: StepDef[] = [
     prompt: (f) => `What is ${f.counterparty ? f.counterparty + "'s" : "their"} mailing address?`,
     more: () => "Can you add the street number, city and zip code?",
     known: (f) => !!f.address && /\d/.test(f.address),
-    thin: (a) => !/\d/.test(a) || words(a) <= 2,
+    thin: (a) => !isAddressShaped(a) || words(a) <= 2,
   },
   // ANSWERS-1219-P (1): the rental itself, asked once for every deposit letter.
   {
@@ -440,7 +440,7 @@ export const DEPOSIT_STEPS: StepDef[] = [
     prompt: () => "What is the address of the place you rented?",
     more: () => "Can you add the street number, city and zip code?",
     known: (f) => !!f.rental_address && /\d/.test(f.rental_address),
-    thin: (a) => !/\d/.test(a) || words(a) <= 2,
+    thin: (a) => !isAddressShaped(a) || words(a) <= 2,
   },
   {
     id: "moveout",
@@ -602,7 +602,7 @@ export const IN_MAIL_STEP: StepDef = {
   prompt: () => "What mailing address should they send your deposit to? Your own address, with the street, city and zip code.",
   more: () => "Can you add the street number, city and zip code?",
   known: (f) => !!f.tenant_mail && /\d/.test(f.tenant_mail),
-  thin: (a) => !/\d/.test(a) || words(a) <= 2,
+  thin: (a) => !isAddressShaped(a) || words(a) <= 2,
 };
 export const UNFAIR_STEP = yesNoStep("unfair", "Do you believe keeping your money without a refund is unfair or deceptive? Please answer yes or no.");
 
@@ -655,6 +655,19 @@ export function planNext(
 
 const appendText = (old: string | null | undefined, t: string) => (old ? `${old}. ${t}` : t);
 
+/** RF1220: an address field takes an address, not a chat answer. Short, at most two lines, a digit and a letter,
+ *  and not a run of sentences. Anything else is not stored, so the step is asked again. */
+export function isAddressShaped(s: string | null | undefined): boolean {
+  const t = String(s ?? "").trim();
+  if (!t || t.length > 140) return false;
+  if (t.split(/\r?\n/).filter((l) => l.trim()).length > 2) return false;
+  if (!/\d/.test(t) || !/[a-z]/i.test(t) || /^(yes|no)\b/i.test(t)) return false;
+  if (t.split(/\s+/).length > 24) return false;
+  // Sentences: a full stop or question mark followed by a capitalised word ("St. Louis" and "Apt. 4" are not).
+  if (/\?/.test(t) || /(?<![A-Z])[a-z]{3,}[.!]\s+[A-Z]/.test(t)) return false;
+  return true;
+}
+
 /** Folds one answer into the facts. Pure; Part B calls it once per turn. */
 export function applyAnswer(facts: Facts, step: string, text: string, opts: PlanOpts = {}): Facts {
   const t = String(text ?? "").trim();
@@ -679,10 +692,13 @@ export function applyAnswer(facts: Facts, step: string, text: string, opts: Plan
       if (isNameLike(t)) f.counterparty = t;
       break;
     case "address":
-      f.address = step === base ? t : appendText(f.address, t);
+      if (isAddressShaped(t)) f.address = step === base ? t : appendText(f.address, t);
       break;
     case "rental_address":
-      f.rental_address = step === base ? t : appendText(f.rental_address, t);
+      if (isAddressShaped(t)) f.rental_address = step === base ? t : appendText(f.rental_address, t);
+      break;
+    case "tenant_mail":
+      if (isAddressShaped(t)) f.tenant_mail = step === base ? t : appendText(f.tenant_mail, t);
       break;
     case "amount": {
       const v = parseAmount(t, { bare: true });
@@ -702,7 +718,7 @@ export function applyAnswer(facts: Facts, step: string, text: string, opts: Plan
       else yearOnly(null);
       break;
     }
-    case "forwarding": case "tenant_mail": case "deductions": case "want": case "tried":
+    case "forwarding": case "deductions": case "want": case "tried":
       f[base] = appendText(f[base], t);
       break;
     case "deadline": {
