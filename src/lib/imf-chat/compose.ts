@@ -11,7 +11,7 @@ import { REFUND_CARDS } from "./law-cards/refunds";
 
 /** Same shape for every problem type. */
 export type LawCard = DepositCard;
-import { YES_ANSWER, type Facts } from "./intake";
+import { YES_ANSWER, isAddressShaped, type Facts } from "./intake";
 import { federalLetter, pickFederalCard } from "./federal-letters";
 import { parkingLetter } from "./parking";
 
@@ -188,7 +188,6 @@ type Kind = {
   plainSaid: Array<[string, string]>;       // intake steps listed in the plain (no-model) version
   plainIntro: (inp: ComposeIn) => string[];
   demand: (inp: ComposeIn, due: string | null) => string;
-  defaultNext: string;
   extra?: (inp: ComposeIn) => string;       // e.g. where to send it
   /** The cards only fit some stories in this category (e.g. final pay needs a job that ended). */
   applies?: (inp: ComposeIn) => boolean;
@@ -209,7 +208,6 @@ const KINDS: Record<string, Kind> = {
       ...(inp.facts.amount_usd != null ? [`The amount is ${money(inp.facts.amount_usd)}.`] : []),
     ],
     demand: (inp, due) => `Please refund me ${inp.facts.amount_usd != null ? money(inp.facts.amount_usd) : "the full amount I paid"}${byClause(due)}.`,
-    defaultNext: "file a claim in small claims court",
     waitFromCard: true,
     // The "unfair or deceptive" sentence is the visitor's own claim: used only when they answered yes.
     applies: (inp) => YES_ANSWER.test(inp.answers.unfair ?? ""),
@@ -224,11 +222,10 @@ const KINDS: Record<string, Kind> = {
     plainSaid: [["story", "What happened, in my words"], ["moveout", "Move-out"], ["asked", "When I asked for my deposit back"], ["forwarding", "Forwarding address"],
       ["deductions", "Deductions"], ["dates", "Key dates"], ["tried", "What I already tried"]],
     plainIntro: (inp) => [
-      inp.facts.rental_address ? `I rented ${inp.facts.rental_address} from you.` : "I rented my home from you.",
+      usableAddress(inp.facts.rental_address) ? `I rented ${usableAddress(inp.facts.rental_address)} from you.` : "I rented my home from you.",
       ...(inp.facts.amount_usd != null ? [`I paid you a security deposit of ${money(inp.facts.amount_usd)}.`] : []),
     ],
     demand: (inp, due) => `Please return ${inp.facts.amount_usd != null ? `my ${money(inp.facts.amount_usd)} security deposit` : "my full security deposit"}, or send me a written, itemized list of any deductions together with the rest of the deposit${byClause(due)}.`,
-    defaultNext: "file a claim in small claims court",
     extra: (inp) => { const a = usableAddress(inp.answers.forwarding_more ?? inp.answers.forwarding); return a ? `You can send it to the forwarding address I gave you (${oneLine(a)}).` : ""; },
   },
   wages: {
@@ -241,7 +238,6 @@ const KINDS: Record<string, Kind> = {
       ...(inp.facts.amount_usd != null ? [`You owe me ${money(inp.facts.amount_usd)}.`] : []),
     ],
     demand: (inp, due) => `Please pay me ${inp.facts.amount_usd != null ? `the ${money(inp.facts.amount_usd)} you owe me` : "all of my unpaid final wages"}${byClause(due)}.`,
-    defaultNext: "file a wage claim with the state labor department",
     // Final-pay law only when the VISITOR says the job ended (no software judgment); else the library letter.
     applies: (inp) => YES_ANSWER.test(inp.answers.ended ?? ""),
   },
@@ -313,13 +309,14 @@ const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
 const byClause = (due: string | null) => (due ? ` by ${due}` : "");
 export function usableAddress(s: string | undefined | null): string | null {
   const t = (s ?? "").replace(/\s+/g, " ").trim();
-  if (!t || !/\d/.test(t) || !/[a-z]/i.test(t) || /^(yes|no)\b/i.test(t)) return null;
+  if (!t || !isAddressShaped(t)) return null;
   return t;
 }
-/** D2: the visitor's next step must read after "I plan to": a verb phrase, or a known phrase turned into one. */
-export function nextStepPhrase(s: string | null | undefined, fallback: string): string {
+/** D2: the visitor's next step must read after "I plan to": a verb phrase, or a known phrase turned into one. RF1220: null when the visitor chose nothing
+ *  (declined, never asked, or not understood); the letter then carries no next step, never a default one. */
+export function nextStepPhrase(s: string | null | undefined): string | null {
   const t = (s ?? "").replace(/\s+/g, " ").trim().replace(/\.$/, "");
-  if (!t) return fallback;
+  if (!t) return null;
   if (/^(file|sue|send|ask|talk|contact|report|take|call|write|request|demand|move|sign|apply|seek|hire|get|bring)\b/i.test(t)) return t;
   const complaint = /^an? complaint (?:to|with) (.+)$/i.exec(t);
   if (complaint) return `file a complaint with ${complaint[1]}`;
@@ -328,7 +325,7 @@ export function nextStepPhrase(s: string | null | undefined, fallback: string): 
   if (/small claims|court|lawsuit|\bsue\b/i.test(t)) return "file a claim in small claims court";
   if (/labor|labour|agency|department|complaint/i.test(t)) return "file a complaint with your state labor agency";
   if (/attorney|lawyer|legal aid/i.test(t)) return "talk to a lawyer or legal aid office";
-  return fallback;
+  return null;
 }
 /** D3: a yes/no reply or a bare fragment is not a fact. Returns the fact sentence, or null to leave the line out. */
 export function factSentence(key: string, v: string): string | null {
@@ -448,10 +445,11 @@ export async function composeLetter(inp: ComposeIn, model: ModelCall | null): Pr
     law.push("", other ? `${card.penalty_cite} says:` : "The same section also says:", "", `"${card.penalty_quote.trim()}"`);
   }
 
+  const nextStep = nextStepPhrase(inp.facts.next_step); // RF1220: only a step the visitor chose
   const demand = [
     k.demand(inp, dueText),
     k.extra ? k.extra(inp) : "",
-    `If I don't receive ${dueText ? `it by ${dueText}` : "it"}, I plan to ${nextStepPhrase(inp.facts.next_step, k.defaultNext)}.`,
+    nextStep ? `If I don't receive ${dueText ? `it by ${dueText}` : "it"}, I plan to ${nextStep}.` : "",
   ].filter(Boolean).join(" ");
 
   const letter = [
@@ -459,7 +457,7 @@ export async function composeLetter(inp: ComposeIn, model: ModelCall | null): Pr
     "",
     who,
     "",
-    `Re: ${k.subject}${inp.category === "deposit" && inp.facts.rental_address ? ` for ${oneLine(inp.facts.rental_address)}` : ""}`,
+    `Re: ${k.subject}${inp.category === "deposit" && usableAddress(inp.facts.rental_address) ? ` for ${oneLine(usableAddress(inp.facts.rental_address)!)}` : ""}`,
     "",
     `Dear ${who}:`,
     "",
