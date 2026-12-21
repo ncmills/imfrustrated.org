@@ -352,8 +352,14 @@ export function LetterChat({ beta }: { beta: string }) {
     const a = document.createElement("a");
     a.href = url;
     a.download = "letter.txt";
+    // Attach before click and revoke later: some mobile browsers (Safari, Firefox) cancel the
+    // download, or save an empty file, if the blob URL is revoked in the same tick as the click.
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => {
+      a.remove();
+      URL.revokeObjectURL(url);
+    }, 1000);
   }
 
   const errorBox = error ? (
