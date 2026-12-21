@@ -9,7 +9,7 @@ import { chatEnabled, chatIsPublic } from "./flags";
 import { notifyEmailField } from "./notify-email";
 import { redact } from "./redact";
 import {
-  NO_NAME_LINE, RECIPIENT_PROMPT, aiExtractPass, applyAnswer, resolveDeadline, resolveNextStep, confirmLine, guardFacts, isNameLike, mergeFacts, planNext, rulesExtract, stepsFor,
+  NO_NAME_LINE, RECIPIENT_PROMPT, aiExtractPass, applyAnswer, resolveDeadline, resolveNextStep, confirmLine, guardFacts, isFieldValue, isNameLike, mergeFacts, planNext, rulesExtract, stepsFor,
   type Answers, type ExtractPass, type Facts,
 } from "./intake";
 import type { CaseRow, ChatStore } from "./store";
@@ -251,6 +251,8 @@ export async function handleCasePost(
       return { status: 200, body: { ok: true, status: "crisis", card: CRISIS_CARD } };
     }
     resources = tier === "B";
+    // An address-type field takes one typed value, never a pasted chat answer (after the crisis screen, which always wins).
+    if (!isFieldValue(step, text)) return err(400, "field_value");
   }
   if (!bypass && !exempt && !(await store.rlHit(key, "turn", 3600, LIMITS.turnsPerHour))) return limited("rate_limited", retryAfterSecs(3600, now));
   const at = new Date(now).toISOString();
