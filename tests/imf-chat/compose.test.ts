@@ -90,7 +90,7 @@ test("wages: a state with a card gets a custom final-pay letter; no card (FL) ->
   assert.match(r.letter!, /Re: My unpaid final wages/);
   assert.match(r.letter!, /RCW 49\.48\.010/);
   assert.match(r.letter!, /Please pay me the \$340 you owe me\./);  // D4: no visitor date
-  assert.match(r.letter!, /file a wage claim with the state labor department/);
+  assert.doesNotMatch(r.letter!, /I plan to/, "RF1220: no default next step when the visitor chose none");
   assert.deepEqual(letterProblems(r.letter!), []);
   const t = await composeLetter({ ...base, state: "FL" }, null);
   assert.equal(t.kind, "template");
