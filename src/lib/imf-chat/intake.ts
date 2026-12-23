@@ -655,11 +655,31 @@ export function planNext(
 
 const appendText = (old: string | null | undefined, t: string) => (old ? `${old}. ${t}` : t);
 
+// Form fields that hold ONE typed value (an address, or the forwarding yes/no-or-address). A pasted
+// chat answer (several sentences, a list, chat markup, a question, or a long block) is not a value
+// for these fields: it is rejected at the API and never stored or printed in the letter.
+export const SINGLE_VALUE_STEPS = new Set(["address", "rental_address", "tenant_mail", "forwarding"]);
+const FIELD_MAX_CHARS = 200;
+const FIELD_MAX_WORDS = 30;
+const CHAT_MARKUP = /\n\s*\n|\*\*|`|<\/?[a-z]|\]\(|^\s*(?:[>#*\u2022-]|\d+[.)]\s)|\b(?:assistant|user|human|bot|claude)\s*:/i;
+const SECOND_SENTENCE = /[!?]|\.\s+(?:I|You|We|They|It|The|This|That|Thanks|Here|Sure|Please)\b/;
+/** True when text is a plausible single typed value for a single-value field (any other step: always true). */
+export function isFieldValue(step: string, text: string): boolean {
+  const base = step.replace(/_more$/, "");
+  if (!SINGLE_VALUE_STEPS.has(base)) return true;
+  const t = String(text ?? "").trim();
+  if (!t) return false;
+  if (t.length > FIELD_MAX_CHARS || words(t) > FIELD_MAX_WORDS || t.split(/\r?\n/).length > 3) return false;
+  return !CHAT_MARKUP.test(t) && !SECOND_SENTENCE.test(t);
+}
+
 /** Folds one answer into the facts. Pure; Part B calls it once per turn. */
 export function applyAnswer(facts: Facts, step: string, text: string, opts: PlanOpts = {}): Facts {
   const t = String(text ?? "").trim();
   const base = step.replace(/_more$/, "");
   let f: Facts = { ...facts, key_dates: facts.key_dates ? [...facts.key_dates] : undefined };
+  // A pasted chat answer is never stored as an address-type field value.
+  if (!isFieldValue(step, t)) return f;
   const yearOnly = (what: string | null) => {
     const y = t.match(/\b((?:19|20)\d{2})\b/);
     if (!y) return;

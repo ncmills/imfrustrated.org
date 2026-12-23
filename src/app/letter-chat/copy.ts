@@ -94,6 +94,7 @@ export const ERRORS: Record<string, string> = {
   beta_only: "This page isn't open yet.",
   story_length: "That's more than we can take for the whole story (6,000 characters). Please shorten it.",
   turn_length: "Please keep each message under 2,000 characters.",
+  field_value: "This box takes only the one thing it asks for, typed on one line. Please type just that, without a pasted reply.",
   case_closed: "This case is closed.",
   not_found: "We couldn't find that case. The link may have expired.",
 };

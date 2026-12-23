@@ -27,22 +27,21 @@ test("D1: a real forwarding address is still used", async () => {
 });
 
 test("D2: the closing reads 'I plan to' + a verb for every visitor next step", () => {
-  assert.equal(nextStepPhrase("Small claims court", "x"), "file a claim in small claims court");
-  assert.equal(nextStepPhrase("a complaint to your state labor agency", "x"), "file a complaint with your state labor agency");
-  assert.equal(nextStepPhrase("file a claim in small claims court.", "x"), "file a claim in small claims court");
-  assert.equal(nextStepPhrase("talk to a lawyer", "x"), "talk to a lawyer");
-  assert.equal(nextStepPhrase("a complaint to the CFPB", "x"), "file a complaint with the CFPB");
-  assert.equal(nextStepPhrase("a report to the FTC at ReportFraud.ftc.gov", "x"), "report them to the FTC at ReportFraud.ftc.gov");
-  assert.equal(nextStepPhrase("Something odd", "fallback verb"), "fallback verb");
-  assert.equal(nextStepPhrase(null, "fallback verb"), "fallback verb");
+  assert.equal(nextStepPhrase("Small claims court"), "file a claim in small claims court");
+  assert.equal(nextStepPhrase("a complaint to your state labor agency"), "file a complaint with your state labor agency");
+  assert.equal(nextStepPhrase("file a claim in small claims court."), "file a claim in small claims court");
+  assert.equal(nextStepPhrase("talk to a lawyer"), "talk to a lawyer");
+  assert.equal(nextStepPhrase("a complaint to the CFPB"), "file a complaint with the CFPB");
+  assert.equal(nextStepPhrase("a report to the FTC at ReportFraud.ftc.gov"), "report them to the FTC at ReportFraud.ftc.gov");
+  // Nothing chosen, or nothing we can phrase: no phrase (never a default threat).
+  assert.equal(nextStepPhrase("Something odd"), null);
+  assert.equal(nextStepPhrase(null), null);
 });
 
-test("D2: the closing of a custom deposit letter reads 'I plan to' + a verb, with the default and with a visitor step", async () => {
+test("D2: the closing of a custom deposit letter reads 'I plan to' + a verb only for a visitor-chosen step", async () => {
   const r = await composeLetter(base({}, {}) as never, null);
   assert.equal(r.kind, "custom", "CA deposit with facts is a custom letter");
-  const m = r.letter!.match(/I plan to ([^.]+)\./);
-  assert.ok(m, "closing sentence present");
-  assert.match(m![1], /^file a claim in small claims court$/);
+  assert.equal(/I plan to/.test(r.letter!), false, "no step chosen: no 'I plan to' sentence");
   const r2 = await composeLetter(base({ next_step: "Small claims court" }) as never, null);
   assert.ok(r2.letter!.includes("I plan to file a claim in small claims court."));
   const r3 = await composeLetter(base({ next_step: "a complaint to the CFPB" }) as never, null);
