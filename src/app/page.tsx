@@ -433,7 +433,7 @@ export default function Home() {
           </div>
 
           <Reveal className="text-center mt-9">
-            <Link href="/free-tools" className="text-sm text-sage-2 hover:text-clay transition-colors duration-300">
+            <Link href="/letters" className="text-sm text-sage-2 hover:text-clay transition-colors duration-300">
               More about each tool, plus guides &amp; further reading →
             </Link>
           </Reveal>

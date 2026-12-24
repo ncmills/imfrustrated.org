@@ -392,7 +392,7 @@ export default async function LetterPage({
                   More {meta.label.toLowerCase()} letters
                 </Link>
                 <Link href="/letters" className="hover:text-clay-soft transition-colors duration-300">All letters</Link>
-                <Link href="/free-tools" className="hover:text-clay-soft transition-colors duration-300">Free tools</Link>
+                <Link href="/letters" className="hover:text-clay-soft transition-colors duration-300">Free tools</Link>
                 <Link href="/" className="hover:text-clay-soft transition-colors duration-300">Home</Link>
               </div>
             </div>
