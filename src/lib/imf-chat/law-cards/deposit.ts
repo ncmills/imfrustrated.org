@@ -98,13 +98,13 @@ export const DEPOSIT_CARDS: Record<string, DepositCard> = {
     "state": "FL",
     "status": "OK",
     "cite": "Fla. Stat. § 83.49",
-    "official_url": "https://www.flsenate.gov/Laws/Statutes/2024/83.49",
+    "official_url": "https://www.flsenate.gov/Laws/Statutes/2026/0083.49",
     "deadline_days": 15,
     "penalty_cite": "Fla. Stat. § 83.49",
-    "penalty_url": "https://www.flsenate.gov/Laws/Statutes/2024/83.49",
-    "verified_at": "2026-12-14",
-    "deadline_quote": "Upon the vacating of the premises for termination of the lease, if the landlord does not intend to impose a claim on the security deposit, the landlord shall have 15 days to return the security deposit together with interest if otherwise required, or the landlord shall have 30 days to give the tenant written notice by certified mail to the tenant's last known mailing address of his or her intention to impose a claim on the deposit and the reason for imposing the claim.",
-    "penalty_quote": "If the landlord fails to give the required notice within the 30-day period, he or she forfeits the right to impose a claim upon the security deposit and may not seek a setoff against the deposit but may file an action for damages after return of the deposit."
+    "penalty_url": "https://www.flsenate.gov/Laws/Statutes/2026/0083.49",
+    "verified_at": "2026-12-23",
+    "deadline_quote": "Upon the vacating of the premises for termination of the rental agreement, if the landlord does not intend to impose a claim on the security deposit, the landlord must return the security deposit, together with interest if otherwise required, within 15 days after the termination of the rental agreement. If the landlord intends to impose a claim on the deposit, the landlord must, within 30 days after the termination of the rental agreement, provide the tenant written notice by certified mail to the tenant’s last known mailing address or by e-mail in accordance with s. 83.505 of his or her intention to impose a claim on the deposit and the reason for imposing the claim.",
+    "penalty_quote": "If the landlord fails to give the required written notice within the 30-day period, he or she forfeits the right to impose a claim upon the security deposit and may not seek a setoff against the deposit but may file an action for damages after returning the security deposit to the tenant."
   },
   "GA": {
     "state": "GA",
