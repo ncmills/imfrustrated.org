@@ -227,7 +227,12 @@ const KINDS: Record<string, Kind> = {
       inp.facts.rental_address ? `I rented ${inp.facts.rental_address} from you.` : "I rented my home from you.",
       ...(inp.facts.amount_usd != null ? [`I paid you a security deposit of ${money(inp.facts.amount_usd)}.`] : []),
     ],
-    demand: (inp, due) => `Please return ${inp.facts.amount_usd != null ? `my ${money(inp.facts.amount_usd)} security deposit` : "my full security deposit"}, or send me a written, itemized list of any deductions together with the rest of the deposit${byClause(due)}.`,
+    demand: (inp, due) => {
+      const what = inp.facts.amount_usd != null ? `my ${money(inp.facts.amount_usd)} security deposit` : "my full security deposit";
+      // Florida gives no right to an itemized list; 83.49(3)(a) gives 15 days, or a 30-day notice of claim.
+      if (inp.state === "FL") return `Please return ${what}. Under Fla. Stat. § 83.49(3)(a), it is due within 15 days after the rental agreement ended, unless within 30 days you send me written notice of a claim stating its amount and reason, by certified mail to my last known mailing address, or by e-mail if we signed an addendum agreeing to e-mail notices under § 83.505. If you miss the 30-day notice, you forfeit the right to impose a claim upon the security deposit.`;
+      return `Please return ${what}, or send me a written, itemized list of any deductions together with the rest of the deposit${byClause(due)}.`;
+    },
     defaultNext: "file a claim in small claims court",
     extra: (inp) => { const a = usableAddress(inp.answers.forwarding_more ?? inp.answers.forwarding); return a ? `You can send it to the forwarding address I gave you (${oneLine(a)}).` : ""; },
   },
