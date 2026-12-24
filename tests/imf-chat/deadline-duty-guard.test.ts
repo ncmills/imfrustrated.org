@@ -11,7 +11,7 @@ const DUTY = /\b(shall|must|is required|due and payable)\b/i;
 // Cards already on main whose deadline quote is a fragment with no duty verb (found 12-19 by this guard). They are
 // listed, not fixed here: each needs the official statute re-read (Control). A NEW card, or one of these changed to
 // another fragment, fails the test.
-const KNOWN_FRAGMENTS = new Set(["AL"]); // AL until Control reads its text (ANSWERS-1219-S)
+const KNOWN_FRAGMENTS = new Set<string>(); // AL left this list with its full 35-9A-201(b), (c) quote
 
 test("every law card's deadline quote states a duty (shall, must, or is required)", () => {
   const all: Array<[string, { deadline_quote?: string | null }]> = [
@@ -19,4 +19,10 @@ test("every law card's deadline quote states a duty (shall, must, or is required
   ];
   const bad = all.filter(([s, c]) => c.deadline_quote && !DUTY.test(c.deadline_quote) && !KNOWN_FRAGMENTS.has(s)).map(([s]) => s);
   assert.deepEqual(bad, [], `deadline quotes with no duty verb: ${bad.join(",")}`);
+});
+
+test("Alabama: the deadline quote is 35-9A-201 (b) and (c), from their first words to their last", () => {
+  const q = DEPOSIT_CARDS.AL.deadline_quote ?? "";
+  assert.ok(q.startsWith("(b) Upon termination of the tenancy, money held by the landlord as security"), q.slice(0, 80));
+  assert.ok(q.endsWith("shall provide the tenant an itemized list of amounts withheld."), q.slice(-80));
 });
