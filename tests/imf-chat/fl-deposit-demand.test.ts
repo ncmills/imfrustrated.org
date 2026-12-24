@@ -1,11 +1,10 @@
-// Job 6: the Florida deposit demand follows Fla. Stat. s. 83.49(3)(a); every other state keeps the general demand.
+// Job 6 (owner ruling 2026-12-24): the Florida deposit demand is one sentence; every other state keeps the general demand.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { composeLetter, type ComposeIn } from "../../src/lib/imf-chat/compose";
 import { DEPOSIT_CARDS } from "../../src/lib/imf-chat/law-cards/deposit";
 
-const FL = (amount: string) =>
-  `Please return my ${amount}. Under Fla. Stat. § 83.49(3)(a), it is due within 15 days after the rental agreement ended, unless within 30 days you send me written notice of a claim stating its amount and reason, by certified mail to my last known mailing address, or by e-mail if we signed an addendum agreeing to e-mail notices under § 83.505. If you miss the 30-day notice, you forfeit the right to impose a claim upon the security deposit.`;
+const FL = (amount: string) => `Please return my ${amount}.`;
 const GENERAL = (amount: string) => `Please return ${amount}, or send me a written, itemized list of any deductions together with the rest of the deposit.`;
 const AFTER = "You can send it to the forwarding address I gave you (5 Oak St, Mesa). If I don't receive it, I plan to file a claim in small claims court.";
 
@@ -29,6 +28,13 @@ test("Florida deposit demand reads exactly as approved", async () => {
 
 test("Florida with no amount keeps the full-deposit wording", async () => {
   assert.equal(await demandOf("FL", null), `${FL("full security deposit")} ${AFTER}`);
+});
+
+test("Florida demand never contains itemized, forfeit or within 30 days", async () => {
+  for (const amount of [1200, null]) {
+    const d = (await demandOf("FL", amount)) ?? "";
+    for (const word of ["itemized", "forfeit", "within 30 days"]) assert.ok(!d.includes(word), `${word} in: ${d}`);
+  }
 });
 
 test("every other state with a deposit card keeps the general demand", async () => {

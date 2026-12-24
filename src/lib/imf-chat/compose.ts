@@ -229,8 +229,8 @@ const KINDS: Record<string, Kind> = {
     ],
     demand: (inp, due) => {
       const what = inp.facts.amount_usd != null ? `my ${money(inp.facts.amount_usd)} security deposit` : "my full security deposit";
-      // Florida gives no right to an itemized list; 83.49(3)(a) gives 15 days, or a 30-day notice of claim.
-      if (inp.state === "FL") return `Please return ${what}. Under Fla. Stat. § 83.49(3)(a), it is due within 15 days after the rental agreement ended, unless within 30 days you send me written notice of a claim stating its amount and reason, by certified mail to my last known mailing address, or by e-mail if we signed an addendum agreeing to e-mail notices under § 83.505. If you miss the 30-day notice, you forfeit the right to impose a claim upon the security deposit.`;
+      // Florida demand: one sentence (owner ruling 2026-12-24); the statute quotes are separate, above the demand.
+      if (inp.state === "FL") return `Please return ${what}.`;
       return `Please return ${what}, or send me a written, itemized list of any deductions together with the rest of the deposit${byClause(due)}.`;
     },
     defaultNext: "file a claim in small claims court",
