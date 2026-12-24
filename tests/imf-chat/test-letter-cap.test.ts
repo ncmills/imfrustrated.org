@@ -65,10 +65,10 @@ test("(d) test counter at 40: a beta-test request gets test_day_limit with Retry
   assert.equal(r.status, 429);
   assert.equal(r.body.error, "test_day_limit");
   assert.ok(Number(r.headers?.["Retry-After"]) >= 1);
-  assert.equal(LIMITS.testLettersPerDay, 12);
+  assert.equal(LIMITS.testLettersPerDay, 60);
 });
 
-test("(e) testLettersPerDay beta letters queue, the 13th is refused, and none consumed the public counter", async () => {
+test("(e) testLettersPerDay beta letters queue, the 61st is refused, and none consumed the public counter", async () => {
   const h = harness();
   for (let i = 0; i < LIMITS.testLettersPerDay; i++) assert.equal((await h.fullCase(BOTH)).status, 202);
   assert.equal((await h.fullCase(BOTH)).body.error, "test_day_limit");

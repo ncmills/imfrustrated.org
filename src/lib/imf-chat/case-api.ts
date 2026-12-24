@@ -41,9 +41,9 @@ export const LIMITS = {
   turnsPerHour: 30,
   casesPer24h: 3,
   casesPer30d: 10,   // SITE-CAPS-1218: 30-day cap raised from 3 to 10 per IP
-  globalCasesPerDay: 10,
+  globalCasesPerDay: 30, // plan I-14 (owner 12-18: raise modestly); the $2 a day model ceiling is the hard limit
   // Hard bound on real-pipeline beta-test letters (both secrets) per fixed day; separate counter.
-  testLettersPerDay: 12,
+  testLettersPerDay: 60, // plan I-14: a 30-case proof run fits in one day
 };
 
 export type Next = { step: string; prompt: string; kind?: string };
