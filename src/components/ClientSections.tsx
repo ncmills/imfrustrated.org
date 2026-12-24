@@ -138,17 +138,16 @@ export function Header({ chatPublic = false }: { chatPublic?: boolean } = {}) {
         </Link>
 
         <nav className="hidden md:flex items-center gap-4 lg:gap-7 text-[0.85rem] lg:text-[0.92rem] whitespace-nowrap font-medium text-sage-2">
-          <Link href="/free-tools" onClick={() => trackCtaClicked("nav_free_tools")} className="hover:text-sage transition-colors duration-300">
-            Free tools
-          </Link>
+          {chatPublic && (
+            <Link href="/letter-chat" onClick={() => trackCtaClicked("nav_letter_chat")} className="hover:text-sage transition-colors duration-300">
+              Letter chat
+            </Link>
+          )}
           <Link href="/letters" onClick={() => trackCtaClicked("nav_letters")} className="hover:text-sage transition-colors duration-300">
             Letters
           </Link>
-          <Link href="/how-it-works" onClick={() => trackCtaClicked("nav_how_it_works")} className="hover:text-sage transition-colors duration-300">
-            How it works
-          </Link>
-          <Link href="/faq" onClick={() => trackCtaClicked("nav_faq")} className="hover:text-sage transition-colors duration-300">
-            FAQ
+          <Link href="/letters/parking" onClick={() => trackCtaClicked("nav_parking")} className="hover:text-sage transition-colors duration-300">
+            Parking tickets
           </Link>
           <Link href="/about" onClick={() => trackCtaClicked("nav_about")} className="hover:text-sage transition-colors duration-300">
             About
@@ -165,8 +164,8 @@ export function Header({ chatPublic = false }: { chatPublic?: boolean } = {}) {
               onClick={() => trackCtaClicked("header_write_my_letter")}
               className="mag inline-flex items-center gap-2 px-2.5 py-2 text-[0.7rem] min-[375px]:px-3.5 min-[375px]:text-[0.8rem] sm:px-5 sm:py-2.5 sm:text-[0.88rem] border border-sage/40 text-sage font-semibold rounded-full hover:bg-bg-2 transition-colors duration-300 shrink-0 whitespace-nowrap"
             >
-              <span className="sm:hidden">Letter chat</span>
-              <span className="hidden sm:inline">Write my letter</span>
+              <span className="sm:hidden">Write a letter</span>
+              <span className="hidden sm:inline">Write a letter</span>
             </Link>
           )}
           <button
@@ -189,17 +188,16 @@ export function Header({ chatPublic = false }: { chatPublic?: boolean } = {}) {
 
       {menuOpen && (
         <nav id="mobile-menu" aria-label="Menu" className="md:hidden bg-bg border-b border-rule shadow-[0_8px_24px_rgba(38,48,43,0.08)] px-4 py-2 flex flex-col text-[1rem] font-medium text-sage">
-          <Link href="/free-tools" onClick={() => { trackCtaClicked("nav_free_tools"); setMenuOpen(false); }} className="py-3 border-b border-rule">
-            Free tools
-          </Link>
+          {chatPublic && (
+            <Link href="/letter-chat" onClick={() => { trackCtaClicked("nav_letter_chat"); setMenuOpen(false); }} className="py-3 border-b border-rule">
+              Letter chat
+            </Link>
+          )}
           <Link href="/letters" onClick={() => { trackCtaClicked("nav_letters"); setMenuOpen(false); }} className="py-3 border-b border-rule">
             Letters
           </Link>
-          <Link href="/how-it-works" onClick={() => { trackCtaClicked("nav_how_it_works"); setMenuOpen(false); }} className="py-3 border-b border-rule">
-            How it works
-          </Link>
-          <Link href="/faq" onClick={() => { trackCtaClicked("nav_faq"); setMenuOpen(false); }} className="py-3 border-b border-rule">
-            FAQ
+          <Link href="/letters/parking" onClick={() => { trackCtaClicked("nav_parking"); setMenuOpen(false); }} className="py-3 border-b border-rule">
+            Parking tickets
           </Link>
           <Link href="/about" onClick={() => { trackCtaClicked("nav_about"); setMenuOpen(false); }} className="py-3">
             About
