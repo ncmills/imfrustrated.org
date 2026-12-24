@@ -232,12 +232,20 @@ export default async function LetterPage({
               </pre>
             </div>
             <CopyLetterButton text={letter.body} label="Copy letter" category={letter.category} />
-            <p className="text-sage-2 text-xs italic leading-relaxed mt-6 max-w-prose">
-              This template is for informational use only. It is not legal advice and does not create an attorney-client relationship. Square-bracketed placeholders must be replaced with your specific facts. State law and procedural details vary; if a deadline is close or your situation is complicated, contact a licensed attorney, your local legal aid office, or your state bar&rsquo;s lawyer referral service.
-            </p>
-            <p className="text-sage-2 text-xs italic leading-relaxed mt-3 max-w-prose">
-              I&rsquo;m Frustrated dot Org publishes free legal information and self-help tools. It is not a law firm and does not give legal advice. Using this site does not create an attorney-client relationship. For advice about your situation, contact a licensed attorney or your local legal aid office.
-            </p>
+            {letter.slug === "security-deposit-demand" ? (
+              <p className="text-sage-2 text-xs italic leading-relaxed mt-6 max-w-prose">
+                {"Self-help template for informational use only. I'm Frustrated.org is not a law firm and does not give legal advice. Verify every date and amount before mailing."}
+              </p>
+            ) : (
+              <>
+                <p className="text-sage-2 text-xs italic leading-relaxed mt-6 max-w-prose">
+                  This template is for informational use only. It is not legal advice and does not create an attorney-client relationship. Square-bracketed placeholders must be replaced with your specific facts. State law and procedural details vary; if a deadline is close or your situation is complicated, contact a licensed attorney, your local legal aid office, or your state bar&rsquo;s lawyer referral service.
+                </p>
+                <p className="text-sage-2 text-xs italic leading-relaxed mt-3 max-w-prose">
+                  I&rsquo;m Frustrated dot Org publishes free legal information and self-help tools. It is not a law firm and does not give legal advice. Using this site does not create an attorney-client relationship. For advice about your situation, contact a licensed attorney or your local legal aid office.
+                </p>
+              </>
+            )}
           </Reveal>
         </section>
 

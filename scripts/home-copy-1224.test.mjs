@@ -81,3 +81,25 @@ test("Job 70: home page title is exactly the approved title", () => {
   assert.ok(HOME.includes("export const metadata"), "home page has no metadata export");
   assert.ok(HOME.includes(`title: "${H_TITLE}"`), "home title is not the exact approved title");
 });
+
+/* Job 71 — one disclaimer under Copy letter on security-deposit-demand only. */
+const LETTER = read("src/app/letters/[category]/[slug]/page.tsx");
+const NOTICE = "Self-help template for informational use only. I'm Frustrated.org is not a law firm and does not give legal advice. Verify every date and amount before mailing.";
+const OLD_A = "This template is for informational use only. It is not legal advice";
+const OLD_B = "I&rsquo;m Frustrated dot Org publishes free legal information";
+
+test("Job 71: exactly one disclaimer block under Copy letter on security-deposit-demand, with the exact words", () => {
+  const copy = LETTER.indexOf('label="Copy letter"');
+  assert.ok(copy > 0, "Copy letter button missing");
+  assert.equal(LETTER.split(NOTICE).length - 1, 1, "approved notice must appear exactly once");
+  const n = LETTER.indexOf(NOTICE);
+  assert.ok(n > copy, "notice must sit under Copy letter");
+  assert.ok(LETTER.includes('"security-deposit-demand"'), "notice must be scoped to security-deposit-demand");
+  const a = LETTER.indexOf(OLD_A), b = LETTER.indexOf(OLD_B);
+  assert.ok(a > n && b > n, "old disclaimers must sit after the notice, in the other branch");
+  assert.ok(LETTER.slice(n, a).includes(": ("), "old disclaimers must be the else branch of the single-notice test");
+});
+
+test("Job 71 positive control: the two old disclaimers still exist for every other letter", () => {
+  assert.ok(LETTER.includes(OLD_A) && LETTER.includes(OLD_B));
+});
