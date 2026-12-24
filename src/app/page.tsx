@@ -1,6 +1,12 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { Header, TrackedCtaLink, Reveal, Interactions, SiteFooter } from "@/components/ClientSections";
 import { chatPublic } from "@/lib/imf-chat/flags";
+
+/* Home <title> only (Job 70). Other metadata still comes from the root layout. */
+export const metadata: Metadata = {
+  title: "Write your own dispute letter, step by step | I'm Frustrated.org",
+};
 import {
   getAllLetters,
   getAvailableCategories,

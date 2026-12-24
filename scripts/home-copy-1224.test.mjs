@@ -73,3 +73,11 @@ test("Job 68: footer no longer links DoppelWriter; AISSDI and I Don't Have a Wil
   assert.ok(list.includes('domain: "idonthaveawill.com"'), "I Don't Have a Will link missing");
   assert.ok(FOOTER.includes("Also free, from the same desk"), "footer heading words changed");
 });
+
+/* Job 70 — home <title>, exact words. */
+const H_TITLE = "Write your own dispute letter, step by step | I'm Frustrated.org";
+
+test("Job 70: home page title is exactly the approved title", () => {
+  assert.ok(HOME.includes("export const metadata"), "home page has no metadata export");
+  assert.ok(HOME.includes(`title: "${H_TITLE}"`), "home title is not the exact approved title");
+});
