@@ -1,0 +1,63 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+/* Owner order SITES-ORDER-1224-1607 (IFDO-A lane): Jobs 67, 68, 70, 71.
+ * Source-text checks, run with `node --test scripts/home-copy-1224.test.mjs`. */
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const read = (p) => readFileSync(join(root, p), "utf8");
+
+const HOME = read("src/app/page.tsx");
+const ABOUT = read("src/app/about/page.tsx");
+const DATA = read("src/data/testimonials.ts");
+
+/* Job 67 — exact words. */
+const T_HEADING = "Early notes from people we helped";
+const T_CAPTION = "These notes are from early one-on-one help, before the site became self-help only.";
+/* Every quote, word for word, as it sits in src/data/testimonials.ts today. */
+const QUOTES = [
+  ["Riley S. & Isabella H.", "Thank you so much for your quick and effective help with our landlord-tenant dispute! We are no longer ‘frustrated.’"],
+  ["Chloe H.", "… They are easy to communicate with and quickly come up with solutions. I would not have been able to navigate my landlord situation without them!"],
+  ["Johnluke L.", "I came to the site with a simple but critical family-law issue and needed a solution ASAP. It was there when I needed it, … and helped me reach resolution quicker than I thought possible!"],
+  ["Stella B.", "… a colleague recommended I reach out. Their guidance has been invaluable — genuine concern for others’ wellbeing. … I’m confident they’ll do their absolute best to help."],
+];
+const MOVED = ["Johnluke L.", "Stella B."];
+
+test("Job 67: home testimonials carry the approved heading and caption", () => {
+  assert.ok(HOME.includes(T_HEADING), "heading missing");
+  assert.ok(HOME.includes(T_CAPTION), "caption missing");
+  assert.ok(!HOME.includes("From frustration to resolution"), "old heading still present");
+});
+
+test("Job 67: home renders only the landlord quotes; the two non-landlord quotes are not on home", () => {
+  assert.ok(HOME.includes("homeTestimonials.map"), "home must map homeTestimonials");
+  assert.ok(!HOME.includes("{testimonials.map"), "home still maps the full list");
+  const home = DATA.match(/export const homeTestimonials[^\n]*ABOUT_NOTE_NAMES\.includes/);
+  assert.ok(home, "homeTestimonials must exclude ABOUT_NOTE_NAMES");
+  const names = DATA.match(/const ABOUT_NOTE_NAMES = (\[[^\]]*\])/);
+  assert.ok(names, "ABOUT_NOTE_NAMES missing");
+  for (const n of MOVED) assert.ok(names[1].includes(`"${n}"`), `${n} not excluded from home`);
+});
+
+test("Job 67: the non-landlord quotes render on About, after the origin story", () => {
+  assert.ok(ABOUT.includes("aboutNotes.map"), "About must map aboutNotes");
+  const origin = ABOUT.indexOf("We built the third option");
+  const notes = ABOUT.indexOf("aboutNotes.map");
+  const body = ABOUT.indexOf("sections.map");
+  assert.ok(origin > 0 && notes > origin, "notes must come after the origin story");
+  assert.ok(body > notes, "notes must come before the body sections");
+});
+
+test("Job 67: every quote is unchanged word for word in the data file", () => {
+  for (const [name, text] of QUOTES) {
+    assert.ok(DATA.includes(`{ name: "${name}", text: "${text}" }`), `quote changed or missing: ${name}`);
+  }
+});
+
+test("Job 67 positive control: the quote pattern matches the real data file", () => {
+  const found = [...DATA.matchAll(/\{ name: "([^"]+)", text: "((?:[^"\\]|\\.)*)" \}/g)].map((x) => [x[1], x[2]]);
+  assert.deepEqual(found, QUOTES);
+});

@@ -9,7 +9,7 @@ import {
 } from "@/data/letters";
 import type { LetterCategory } from "@/data/letters/types";
 import { getAllParkingCities } from "@/data/parking";
-import { testimonials } from "@/data/testimonials";
+import { homeTestimonials } from "@/data/testimonials";
 
 /* ─── Data ─── */
 
@@ -504,12 +504,15 @@ export default function Home() {
           <Reveal className="text-center max-w-2xl mx-auto mb-12">
             <p className="font-accent italic text-xl text-clay">in their own words</p>
             <h2 className="font-disp font-semibold text-sage text-3xl md:text-[2.75rem] tracking-[-0.03em] mt-1.5">
-              From frustration to resolution
+              Early notes from people we helped
             </h2>
+            <p className="text-sage-2 mt-4 leading-relaxed">
+              These notes are from early one-on-one help, before the site became self-help only.
+            </p>
           </Reveal>
           <Reveal>
             <div className="columns-1 md:columns-2 gap-5">
-              {testimonials.map((t) => (
+              {homeTestimonials.map((t) => (
                 <figure key={t.name} className="break-inside-avoid mb-5 bg-card border border-rule rounded-2xl p-6">
                   <span className="font-accent text-clay text-4xl leading-none block -mb-2" style={{ fontStyle: "italic" }} aria-hidden>&ldquo;</span>
                   <blockquote className="text-sage-2 leading-relaxed">{t.text}</blockquote>
