@@ -20,7 +20,6 @@ export interface NetworkSite {
 export const NETWORK_SITES: NetworkSite[] = [
   { domain: "aissdi.com", label: "AISSDI", tagline: "free SSDI approval-odds and judge lookup" },
   { domain: "idonthaveawill.com", label: "I Don't Have a Will", tagline: "free will builder" },
-  { domain: "doppelwriter.com", label: "DoppelWriter", tagline: "AI writing in your own voice" },
 ];
 
 /** Returns sites excluding the current domain (prevents self-linking). */

@@ -61,3 +61,15 @@ test("Job 67 positive control: the quote pattern matches the real data file", ()
   const found = [...DATA.matchAll(/\{ name: "([^"]+)", text: "((?:[^"\\]|\\.)*)" \}/g)].map((x) => [x[1], x[2]]);
   assert.deepEqual(found, QUOTES);
 });
+
+/* Job 68 — footer: remove the DoppelWriter link only. The footer is fed by NETWORK_SITES. */
+const NET = read("src/lib/network-sites.ts");
+const FOOTER = read("src/components/NetworkFooter.tsx");
+
+test("Job 68: footer no longer links DoppelWriter; AISSDI and I Don't Have a Will remain", () => {
+  const list = NET.slice(NET.indexOf("NETWORK_SITES: NetworkSite[] = ["), NET.indexOf("];", NET.indexOf("NETWORK_SITES: NetworkSite[] = [")));
+  assert.ok(!/doppelwriter\.com/.test(list), "DoppelWriter still in the footer list");
+  assert.ok(list.includes('domain: "aissdi.com"'), "AISSDI link missing");
+  assert.ok(list.includes('domain: "idonthaveawill.com"'), "I Don't Have a Will link missing");
+  assert.ok(FOOTER.includes("Also free, from the same desk"), "footer heading words changed");
+});
