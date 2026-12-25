@@ -232,7 +232,7 @@ export default function HowItWorksPage() {
                 </a>
                 <div className="mt-12 flex justify-center gap-6 text-sm flex-wrap text-[#cdd6cd]">
                   <Link href="/about" className="hover:text-clay-soft transition-colors duration-300">About us</Link>
-                  <Link href="/letters" className="hover:text-clay-soft transition-colors duration-300">Free tools</Link>
+                  <Link href="/#offerings" className="hover:text-clay-soft transition-colors duration-300">Free tools</Link>
                   <Link href="/faq" className="hover:text-clay-soft transition-colors duration-300">FAQ</Link>
                   <Link href="/" className="hover:text-clay-soft transition-colors duration-300">Home</Link>
                 </div>
