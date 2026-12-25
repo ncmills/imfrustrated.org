@@ -58,6 +58,8 @@ export const ackLine = (state: string) =>
 // IFDO-REDESIGN (Nick 12-14 approved): letters are now written on the site at submit.
 export const WAIT_TIME_LINE = "Your letter usually appears within a few seconds.";
 export const ACK_LINK_PROMPT = "Your private link keeps working for 30 days. Bookmark it or copy it here:";
+// Job 109: for chats under the new terms (lib/imf-chat/terms). No time limit: nothing enforces one.
+export const LINK_PROMPT_NEW = "Bookmark your private link or copy it here:";
 export const WAIT_CLOSE_LINE = "You don't need to keep this page open.";
 export const WAITING_IN_LINE_LINE = "Waiting in line. Your letter starts when the ones ahead of it are done.";
 export const ACK_LINK_NOTE = "Anyone with the link can see your case, so keep it to yourself.";

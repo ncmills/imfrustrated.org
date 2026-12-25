@@ -3,6 +3,7 @@
 // "What we collect" only when chatIsPublic() — the same flag pair that opens /api/chat/* to the
 // public (CONTROL REVIEWS-1121-2030 (2)e) — and the markers are renumbered (§ I-VII).
 import { chatIsPublic, type FlagEnv } from "../../lib/imf-chat/flags";
+import { NEW_TERMS_FROM, termsDate } from "../../lib/imf-chat/terms";
 
 export type Para = string | { lead: string; text: string };
 export type Section = { marker: string; title: string; paragraphs: Para[] };
@@ -72,8 +73,29 @@ export const LETTER_CHAT_SECTION: Omit<Section, "marker"> = {
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
-export function privacySections(env: FlagEnv): Section[] {
+// Job 109: what chats started on or after NEW_TERMS_FROM are told instead. Keyed by the old lead.
+const NEW_TEXT: Record<string, string> = {
+  "How long we keep it.": "We keep your case, including what you typed and your letter. We do not promise to delete it by any set date, so treat it as kept. Save or print your letter.",
+};
+
+/** With no date the section is the approved one. With a date, each changed paragraph appears twice:
+ *  the old words, unchanged, for chats started before it, then the new words for chats started after. */
+function chatSection(from: string | null): Omit<Section, "marker"> {
+  if (!from) return LETTER_CHAT_SECTION;
+  const date = termsDate(from);
+  const paragraphs = LETTER_CHAT_SECTION.paragraphs.flatMap((p): Para[] => {
+    if (typeof p === "string" || !NEW_TEXT[p.lead]) return [p];
+    const lead = p.lead.slice(0, -1);
+    return [
+      { lead: `${lead} (chats started before ${date}).`, text: p.text },
+      { lead: `${lead} (chats started on or after ${date}).`, text: NEW_TEXT[p.lead] },
+    ];
+  });
+  return { ...LETTER_CHAT_SECTION, paragraphs };
+}
+
+export function privacySections(env: FlagEnv, from: string | null = NEW_TERMS_FROM): Section[] {
   if (!chatIsPublic(env)) return BASE;
-  const out = [BASE[0], { ...LETTER_CHAT_SECTION, marker: "" }, ...BASE.slice(1)];
+  const out = [BASE[0], { ...chatSection(from), marker: "" }, ...BASE.slice(1)];
   return out.map((s, i) => ({ ...s, marker: `§ ${ROMAN[i]}` }));
 }

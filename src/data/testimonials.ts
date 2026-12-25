@@ -9,3 +9,9 @@ export const testimonials: { name: string; text: string }[] = [
   { name: "Johnluke L.", text: "I came to the site with a simple but critical family-law issue and needed a solution ASAP. It was there when I needed it, … and helped me reach resolution quicker than I thought possible!" },
   { name: "Stella B.", text: "… a colleague recommended I reach out. Their guidance has been invaluable — genuine concern for others’ wellbeing. … I’m confident they’ll do their absolute best to help." },
 ];
+
+/* Job 67 (owner order, 2026-12-24): the two non-landlord notes move off the home page and onto
+ * About, under the origin story. Words are unchanged; /impact still shows the full list. */
+const ABOUT_NOTE_NAMES = ["Johnluke L.", "Stella B."];
+export const aboutNotes = testimonials.filter((t) => ABOUT_NOTE_NAMES.includes(t.name));
+export const homeTestimonials = testimonials.filter((t) => !ABOUT_NOTE_NAMES.includes(t.name));

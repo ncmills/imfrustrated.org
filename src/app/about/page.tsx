@@ -4,6 +4,7 @@ import { TwoChoiceBox } from "@/components/TwoChoiceBox";
 import { Header, Reveal, SiteFooter } from "@/components/ClientSections";
 import { chatPublic } from "@/lib/imf-chat/flags";
 import { buildOpenGraph } from "@/lib/og";
+import { aboutNotes } from "@/data/testimonials";
 
 const team = [
   { name: "Nick Mills", title: "President and Director" },
@@ -110,6 +111,18 @@ export default function AboutPage() {
               We built the third option: free, self-help.
             </p>
           </Reveal>
+        </section>
+
+        {/* Early notes (moved from the home page, Job 67) */}
+        <section className="relative max-w-3xl mx-auto px-6 md:px-8 pb-4">
+          <div className="grid gap-5">
+            {aboutNotes.map((t) => (
+              <figure key={t.name} className="bg-card border border-rule rounded-2xl p-6">
+                <blockquote className="text-sage-2 leading-relaxed">{t.text}</blockquote>
+                <figcaption className="text-clay font-semibold text-xs tracking-[0.08em] uppercase mt-4">{t.name}</figcaption>
+              </figure>
+            ))}
+          </div>
         </section>
 
         {/* Body sections */}
