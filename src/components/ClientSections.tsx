@@ -417,7 +417,6 @@ export function SiteFooter({ chatPublic = false }: { chatPublic?: boolean } = {}
                   ...(chatPublic ? [{ href: "/letter-chat", label: "Write my letter (chatbot)" }] : []),
                   { href: "/letters", label: "The Letter Library" },
                   { href: "/letters/parking", label: "Parking ticket defenses" },
-                  { href: "/free-tools", label: "Free tools" },
                 ].map((l) => (
                   <li key={l.href}>
                     <Link
