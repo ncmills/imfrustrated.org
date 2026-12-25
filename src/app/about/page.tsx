@@ -219,7 +219,7 @@ export default function AboutPage() {
               </a>
               <div className="mt-10 flex justify-center gap-6 text-sm flex-wrap text-[#cdd6cd]">
                 <Link href="/how-it-works" className="hover:text-clay-soft transition-colors duration-300">How it works</Link>
-                <Link href="/free-tools" className="hover:text-clay-soft transition-colors duration-300">Free tools</Link>
+                <Link href="/#offerings" className="hover:text-clay-soft transition-colors duration-300">Free tools</Link>
                 <Link href="/faq" className="hover:text-clay-soft transition-colors duration-300">FAQ</Link>
                 <Link href="/" className="hover:text-clay-soft transition-colors duration-300">Home</Link>
               </div>
