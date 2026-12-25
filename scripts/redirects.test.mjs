@@ -23,11 +23,53 @@ test("/parking resolves to /letters/parking with status 301", () => {
   assert.equal(r.status, 301);
 });
 
-test("/free-tools resolves to /letters with status 301", () => {
+test("/free-tools resolves to /#offerings (the home section that lists the tools) with status 301", () => {
   const r = find("/free-tools");
   assert.ok(r, "no redirect for /free-tools in next.config.ts");
-  assert.equal(r.destination, "/letters");
+  assert.equal(r.destination, "/#offerings");
   assert.equal(r.status, 301);
+});
+
+// SITE4B: a link named "Free tools" must open what it names. /letters shows letters, not tools.
+// Label = text after the last ">" before </Link>, as in header-nav.test.mjs.
+function linksLabelled(src) {
+  const out = [];
+  const re = /<Link\s+href="([^"]+)"/g;
+  let m;
+  while ((m = re.exec(src))) {
+    const end = src.indexOf("</Link>", m.index);
+    const chunk = src.slice(m.index, end);
+    out.push({ href: m[1], label: chunk.slice(chunk.lastIndexOf(">") + 1).trim() });
+  }
+  return out;
+}
+
+test("positive control: the Free tools check flags a link that opens /letters", () => {
+  const src = '<Link href="/letters" className="x">Free tools</Link>';
+  const hits = linksLabelled(src).filter((l) => l.label === "Free tools" && l.href.split("#")[0] === "/letters");
+  assert.equal(hits.length, 1);
+});
+
+test("no link named 'Free tools' opens /letters", () => {
+  const bad = [];
+  for (const f of walk(join(root, "src/app")).filter((x) => x.endsWith(".tsx"))) {
+    for (const l of linksLabelled(readFileSync(f, "utf8"))) {
+      if (l.label === "Free tools" && l.href.split("#")[0] === "/letters") bad.push(`${f.slice(root.length + 1)} -> ${l.href}`);
+    }
+  }
+  assert.deepEqual(bad, []);
+});
+
+test("every link named 'Free tools' opens the home section /#offerings, and that section exists", () => {
+  const named = [];
+  for (const f of walk(join(root, "src/app")).filter((x) => x.endsWith(".tsx"))) {
+    for (const l of linksLabelled(readFileSync(f, "utf8"))) if (l.label === "Free tools") named.push(l.href);
+  }
+  assert.ok(named.length >= 7, `expected the Free tools links, found ${named.length}`);
+  assert.deepEqual([...new Set(named)], ["/#offerings"]);
+  const home = readFileSync(join(root, "src/app/page.tsx"), "utf8");
+  assert.ok(home.includes('id="offerings"'), "home page has no id=\"offerings\" section");
+  assert.ok(!home.includes("More about each tool"), "the More about each tool line is still on the home page");
 });
 
 // Internal links: any href prop or href object key that points at /free-tools or /parking.

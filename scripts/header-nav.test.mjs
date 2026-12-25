@@ -56,9 +56,9 @@ test("the header button still points at the letter chat", () => {
     "the 'Write a letter' button must link to /letter-chat");
 });
 
-test("/free-tools redirects to /letters with status 301 (from the resolved redirect list)", async () => {
+test("/free-tools redirects to /#offerings with status 301 (from the resolved redirect list)", async () => {
   const r = (await resolvedRedirects()).find((x) => x.source === "/free-tools");
   assert.ok(r, "no /free-tools redirect in next.config.ts");
-  assert.equal(r.destination, "/letters");
+  assert.equal(r.destination, "/#offerings");
   assert.equal(r.status, 301);
 });
