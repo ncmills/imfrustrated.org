@@ -43,8 +43,8 @@ test("public: section present right after \"What we collect\", before \"Where it
   assert.deepEqual(plain(s.filter((x) => x.title !== "The letter chat").map((x) => x.paragraphs)), MAIN.map((x) => x.paragraphs));
 });
 
-test("public: every approved lead + paragraph is present verbatim, in order", () => {
-  const chat = privacySections(PUBLIC).find((x) => x.title === "The letter chat")!;
+test("public: every approved lead + paragraph is present verbatim, in order (no start date)", () => {
+  const chat = privacySections(PUBLIC, null).find((x) => x.title === "The letter chat")!;
   assert.deepEqual(chat.paragraphs, APPROVED.map(([lead, text]) => ({ lead, text })));
   for (const [, text] of APPROVED) {
     for (const sentence of text.split(/(?<=\.)\s+/)) {

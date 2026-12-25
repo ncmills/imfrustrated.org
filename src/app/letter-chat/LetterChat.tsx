@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import * as C from "./copy";
 import { showWaitingBlock } from "./waiting";
 import { showsTextInput } from "./input-mode";
+import { LinkPrompt } from "./link-prompt";
 import { createPollLoop } from "@/lib/imf-chat/poll-schedule";
 
 // /letter-chat client flow (spec §1 steps 1-9). Every visible line comes from ./copy or from
@@ -531,7 +532,7 @@ export function LetterChat({ beta }: { beta: string }) {
         <div className="space-y-3 rounded-xl border border-rule bg-card p-4">
           {showWaitingBlock(poll) && stateLabel ? <p className="text-ink">{C.ackLine(stateLabel)}</p> : null}
           {showWaitingBlock(poll) ? <p className="text-ink">{C.WAIT_TIME_LINE}</p> : null}
-          {showWaitingBlock(poll) && linkBox ? <p className="text-ink">{C.ACK_LINK_PROMPT}</p> : null}
+          {showWaitingBlock(poll) && linkBox ? <LinkPrompt at={now} before={C.ACK_LINK_PROMPT} after={C.LINK_PROMPT_NEW} /> : null}
           {linkBox}
           {linkBox ? <p className="text-ink-soft">{C.ACK_LINK_NOTE}</p> : null}
           {showWaitingBlock(poll) ? <p className="text-ink">{C.WAIT_CLOSE_LINE}</p> : null}
