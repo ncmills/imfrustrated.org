@@ -141,7 +141,7 @@ export default async function CategoryHubPage({
               <div className="mt-10 flex justify-center gap-6 text-sm flex-wrap text-sage-2">
                 <Link href="/letters" className="hover:text-clay transition-colors duration-300">All letters</Link>
                 <Link href="/how-it-works" className="hover:text-clay transition-colors duration-300">How it works</Link>
-                <Link href="/#offerings" className="hover:text-clay transition-colors duration-300">Free tools</Link>
+                <Link href="/free-tools" className="hover:text-clay transition-colors duration-300">Free tools</Link>
                 <Link href="/" className="hover:text-clay transition-colors duration-300">Home</Link>
               </div>
             </div>

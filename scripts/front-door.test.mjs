@@ -43,11 +43,11 @@ test("positive control: the section scan fails when a section is deleted", () =>
   assert.ok(!/<section id="how"/.test(src));
 });
 
-test('header has the gated "Write a letter" (-> /letter-chat) and no email-draft entry point', () => {
+test('header has the gated "Write my letter" (-> /letter-chat) and no email-draft entry point', () => {
   const src = read("src/components/ClientSections.tsx");
   const header = src.slice(src.indexOf("export function Header"), src.indexOf("export function FadeInSection"));
   assert.match(header, /"\/letter-chat"/);
-  assert.match(header, /Write a letter/);
+  assert.match(header, /Write my letter/);
   assert.doesNotMatch(header, /Get a draft letter/);
   assert.doesNotMatch(header, /#contact/);
 });

@@ -306,7 +306,7 @@ export default async function ParkingCityPage({
                   Other cities
                 </Link>
                 <Link href="/letters" className="hover:text-clay-soft transition-colors duration-300">All letters</Link>
-                <Link href="/#offerings" className="hover:text-clay-soft transition-colors duration-300">Free tools</Link>
+                <Link href="/free-tools" className="hover:text-clay-soft transition-colors duration-300">Free tools</Link>
                 <Link href="/" className="hover:text-clay-soft transition-colors duration-300">Home</Link>
               </div>
             </div>

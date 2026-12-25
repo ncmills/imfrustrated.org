@@ -294,6 +294,7 @@ export default function LettersHubPage() {
               </p>
               <div className="mt-11 flex justify-center gap-6 text-sm flex-wrap text-[#cdd6cd]">
                 <Link href="/how-it-works" className="hover:text-clay-soft transition-colors duration-300">How it works</Link>
+                <Link href="/free-tools" className="hover:text-clay-soft transition-colors duration-300">Free tools</Link>
                 <Link href="/about" className="hover:text-clay-soft transition-colors duration-300">About us</Link>
                 <Link href="/" className="hover:text-clay-soft transition-colors duration-300">Home</Link>
               </div>
