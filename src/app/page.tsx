@@ -493,6 +493,7 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            <p className="text-sage-2 leading-relaxed mt-6 max-w-3xl mx-auto text-center">If you have a lawyer or a court case, you can still write a letter here, but show it to your lawyer before you send it.</p>
             <p className="text-sage-2 text-[0.95rem] leading-relaxed mt-6 max-w-3xl mx-auto text-center">{alsoOutside}</p>
             <p className="text-center mt-4">
               <Link href="/faq" className="text-sm font-semibold text-clay hover:text-sage transition-colors duration-300">Read the FAQ &rarr;</Link>
