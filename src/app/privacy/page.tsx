@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   }),
 };
 
-const LAST_UPDATED = "May 20, 2026";
+const LAST_UPDATED = "December 26, 2026";
 
 const sections = privacySections(process.env);
 
