@@ -122,14 +122,15 @@ export function Header({ chatPublic = false }: { chatPublic?: boolean } = {}) {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-bg ${
         scrolled
           ? // Fully opaque once scrolled. The old bg-paper/85 translucency let
             // mid-page content ghost through the bar — over the dark contact
             // panel it read as a broken duplicate band painting over the form
-            // (2026-08-20 design review, footer-1920).
-            "header-blur bg-bg border-b border-rule shadow-[0_1px_0_rgba(38,48,43,0.04)]"
-          : "bg-transparent"
+            // (2026-08-20 design review, footer-1920). The page colour now sits
+            // under both states, so the bar never goes see-through at the top.
+            "header-blur border-b border-rule shadow-[0_1px_0_rgba(38,48,43,0.04)]"
+          : ""
       }`}
     >
       <div className="px-4 sm:px-6 lg:px-20 flex items-center justify-between gap-2 h-16 md:h-20">
@@ -162,7 +163,7 @@ export function Header({ chatPublic = false }: { chatPublic?: boolean } = {}) {
             <Link
               href="/letter-chat"
               onClick={() => trackCtaClicked("header_write_my_letter")}
-              className="mag inline-flex items-center gap-2 px-2.5 py-2 text-[0.7rem] min-[375px]:px-3.5 min-[375px]:text-[0.8rem] sm:px-5 sm:py-2.5 sm:text-[0.88rem] border border-sage/40 text-sage font-semibold rounded-full hover:bg-bg-2 transition-colors duration-300 shrink-0 whitespace-nowrap"
+              className="mag inline-flex items-center gap-2 px-2.5 py-2 min-h-[44px] text-[0.7rem] min-[375px]:px-3.5 min-[375px]:text-[0.8rem] sm:px-5 sm:py-2.5 sm:text-[0.88rem] border border-sage/40 text-sage font-semibold rounded-full hover:bg-bg-2 transition-colors duration-300 shrink-0 whitespace-nowrap"
             >
               <span className="sm:hidden">Write a letter</span>
               <span className="hidden sm:inline">Write a letter</span>
@@ -177,7 +178,7 @@ export function Header({ chatPublic = false }: { chatPublic?: boolean } = {}) {
               if (!menuOpen) trackCtaClicked("nav_mobile_menu");
               setMenuOpen((o) => !o);
             }}
-            className="md:hidden inline-flex items-center justify-center w-9 h-9 min-[375px]:w-10 min-[375px]:h-10 -mr-1 rounded-full text-sage hover:bg-bg-2 transition-colors duration-300 shrink-0"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 -mr-1 rounded-full text-sage hover:bg-bg-2 transition-colors duration-300 shrink-0"
           >
             <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
