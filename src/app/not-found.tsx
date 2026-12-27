@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { SiteFooter } from "@/components/ClientSections";
 import { chatPublic } from "@/lib/imf-chat/flags";
+import { getAllLetters } from "@/data/letters";
 
 export default function NotFound() {
+  const chatOn = chatPublic(process.env);
+  const letterCount = getAllLetters().length;
   return (
     /* 404 is a page Google sends people to from stale results, so it gets the
        real footer too — otherwise the one route with no way onward is the one a
@@ -18,9 +21,19 @@ export default function NotFound() {
         <p className="text-muted-warm text-lg mt-6 mb-9 leading-relaxed">
           The page you&rsquo;re looking for doesn&rsquo;t exist — but we do. Come home.
         </p>
-        <Link href="/" className="btn-forest">
-          Back to home
-        </Link>
+        <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
+          <Link href="/" className="btn-forest">
+            Back to home
+          </Link>
+          {chatOn && (
+            <Link href="/letter-chat" className="btn-clay">
+              Start letter chat
+            </Link>
+          )}
+          <Link href="/letters" className="btn-ghost">
+            {`Browse ${letterCount} letters`}
+          </Link>
+        </div>
       </div>
     </div>
     <SiteFooter chatPublic={chatPublic(process.env)} />
