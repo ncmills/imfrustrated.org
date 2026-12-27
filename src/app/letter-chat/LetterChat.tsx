@@ -6,6 +6,7 @@ import { showWaitingBlock } from "./waiting";
 import { showsTextInput } from "./input-mode";
 import { LinkPrompt } from "./link-prompt";
 import { createPollLoop } from "@/lib/imf-chat/poll-schedule";
+import { scrollNeeded } from "@/lib/reveal-newest";
 
 // /letter-chat client flow (spec §1 steps 1-9). Every visible line comes from ./copy or from
 // the server (cards, prompts, status lines). The token lives in the URL hash (#t=...), so it is
@@ -127,6 +128,8 @@ export function LetterChat({ beta }: { beta: string }) {
   const honeypot = useRef<HTMLInputElement>(null);
   const resumed = useRef(false);
   const firstInput = useRef<HTMLElement | null>(null);
+  const lastBubble = useRef<HTMLLIElement>(null);
+  const answerPanel = useRef<HTMLDivElement>(null);
 
   const applyPoll = useCallback((p: Poll) => {
     if (p.transient) {
@@ -232,6 +235,16 @@ export function LetterChat({ beta }: { beta: string }) {
   useEffect(() => {
     firstInput.current?.focus();
   }, [next?.step, phase]);
+
+  // After the log or the step changes, scroll the page just far enough that the newest bubble
+  // is not hidden behind the sticky answer panel (phone widths).
+  useEffect(() => {
+    const bubble = lastBubble.current;
+    const panel = answerPanel.current;
+    if (!bubble || !panel) return;
+    const need = scrollNeeded(bubble.getBoundingClientRect().bottom, panel.getBoundingClientRect().top);
+    if (need > 0) window.scrollBy({ top: need });
+  }, [log.length, next?.step, phase, card]);
 
   async function post(url: string, body: Record<string, unknown>): Promise<Record<string, unknown>> {
     const r = await fetch(url, {
@@ -409,6 +422,7 @@ export function LetterChat({ beta }: { beta: string }) {
         {log.map((b, i) => (
           <li
             key={i}
+            ref={i === log.length - 1 ? lastBubble : undefined}
             className={`max-w-[calc(100%-48px)] whitespace-pre-wrap rounded-xl px-3 py-2 ${
               b.who === "bot" ? "bg-mist text-ink" : "ml-auto bg-sage text-card"
             }`}
@@ -422,7 +436,7 @@ export function LetterChat({ beta }: { beta: string }) {
 
       {/* ---- 2-4. State, safety chips, category, guided intake. */}
       {phase === "intake" && !card ? (
-        <div className="sticky bottom-0 space-y-3 border-t border-rule bg-bg py-3">
+        <div ref={answerPanel} className="sticky bottom-0 space-y-3 border-t border-rule bg-bg py-3">
           {resources ? <p role="status" className="rounded-lg border border-clay bg-card p-3 text-ink">{resources}</p> : null}
           {redacted ? <p role="status" className="text-sm text-ink-soft">{C.REDACTED_NOTE}</p> : null}
 
