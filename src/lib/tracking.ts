@@ -11,6 +11,9 @@ export const EVENT_NAMES = {
   intakeSubmitted: "intake_submitted",
   intakeError: "intake_error",
   ctaClicked: "cta_clicked",
+  chatStarted: "chat_started",
+  letterGenerated: "letter_generated",
+  emailCaptured: "email_captured",
 } as const;
 
 export type IntakeErrorKind = "validation" | "api" | "network";
@@ -40,4 +43,15 @@ export function trackIntakeError(kind: IntakeErrorKind) {
 }
 export function trackCtaClicked(target: string) {
   capture(EVENT_NAMES.ctaClicked, { target });
+}
+
+/** Letter chat funnel (SEO-CONV-GAPS-1219): fixed props only, no visitor text. */
+export function trackChatStarted() {
+  capture(EVENT_NAMES.chatStarted, {});
+}
+export function trackLetterGenerated() {
+  capture(EVENT_NAMES.letterGenerated, {});
+}
+export function trackEmailCaptured() {
+  capture(EVENT_NAMES.emailCaptured, {});
 }
