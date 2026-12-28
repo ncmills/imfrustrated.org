@@ -146,7 +146,7 @@ Enclosures: [copy of lease; move-in inspection report (if any); dated move-out p
       {
         question: "How long does my landlord have to return my security deposit?",
         answer:
-          "It varies by state, but most states fall in a 14- to 45-day window. Common examples: New York is 14 days (GOL § 7-108), Florida is 15 days for a no-claim refund (Fla. Stat. § 83.49), California is 21 days (Civ. Code § 1950.5), and Texas, Pennsylvania, Ohio, Washington, Massachusetts, and Georgia are all 30 days. Illinois is 30 days to send the itemized statement and 30 more to refund the balance.",
+          "It varies by state, but most states fall in a 14- to 45-day window. Common examples: New York is 14 days (GOL § 7-108), Florida is 15 days for a no-claim refund (Fla. Stat. § 83.49), California is 21 days (Civ. Code § 1950.5), and Texas, Pennsylvania, Ohio, Washington, Massachusetts, and Georgia are all 30 days. Illinois is 30 days to send the itemized statement, and 45 days to refund the full deposit if none is sent.",
       },
       {
         question: "Can my landlord keep my deposit for normal wear and tear?",
