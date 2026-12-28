@@ -40,7 +40,7 @@ export default async function LetterChatPage({ searchParams }: Props) {
     <div className="min-h-screen">
       <Header />
       <main className="mx-auto max-w-2xl px-4 pt-24 pb-10 md:pt-28">
-        <h1 className="sr-only">Letter chat: write your letter with the law cited</h1>
+        <h1 className="mb-4 text-2xl font-bold">Letter chat: write your letter with the law cited</h1>
         <p className="mb-6 rounded border px-3 py-2 text-sm" role="note" data-testid="letter-chat-notice">
           {PAGE_NOTICE}
         </p>
