@@ -170,7 +170,7 @@ Enclosures: [copy of lease; move-in inspection report (if any); dated move-out p
       },
     ],
     publishedAt: "2026-05-15",
-    updatedAt: "2026-08-18",
+    updatedAt: "2026-12-28",
   },
   {
     slug: "repair-request-formal",
