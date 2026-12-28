@@ -7,6 +7,7 @@ import { showsTextInput } from "./input-mode";
 import { LinkPrompt } from "./link-prompt";
 import { createPollLoop } from "@/lib/imf-chat/poll-schedule";
 import { scrollNeeded } from "@/lib/reveal-newest";
+import { resumeLines } from "@/lib/resume-lines";
 
 // /letter-chat client flow (spec §1 steps 1-9). Every visible line comes from ./copy or from
 // the server (cards, prompts, status lines). The token lives in the URL hash (#t=...), so it is
@@ -23,6 +24,7 @@ type Poll = {
   ok?: boolean; letter_version?: number; transient?: boolean; error?: string; status?: string; progress?: string; line?: string; paused?: "day_cap"; card?: Card;
   letter?: string; cover?: string | null; sources?: unknown; followups?: Followup[];
   next?: { step: string; prompt: string };
+  picked?: { state?: string | null; category?: string | null };
 };
 
 const TERMINAL = new Set(["crisis", "out", "urgent", "lawyer", "closed"]);
@@ -157,7 +159,8 @@ export function LetterChat({ beta }: { beta: string }) {
       // server reports, with one welcome-back line (U6). `resumed` makes it fire once per load.
       if (!resumed.current && p.next) {
         resumed.current = true;
-        setLog([{ who: "bot", text: C.WELCOME_BACK }, { who: "bot", text: p.next.prompt }]);
+        const picked = resumeLines(p.picked ?? {}).map((text): Bubble => ({ who: "bot", text }));
+        setLog([{ who: "bot", text: C.WELCOME_BACK }, ...picked, { who: "bot", text: p.next.prompt }]);
         setNext(p.next);
       } else {
         setNext((n) => n ?? p.next ?? { step: "state", prompt: C.STATE_PROMPT });

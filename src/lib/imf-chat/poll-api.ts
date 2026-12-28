@@ -91,7 +91,10 @@ async function pollBody(c: CaseRow, j: JobInfo | null, store: ChatStore, now: nu
   const base = { ok: true, status: c.status, letter_version: c.letter_version };
 
   if (c.status === "crisis") return { status: 200, body: { ...base, card: CRISIS_CARD } };
-  if (c.status === "intake") return { status: 200, body: { ...base, next: nextStepFor(c, now) } };
+  if (c.status === "intake") {
+    // IF-02: the answers already picked (state, topic), so a returned visitor sees them again.
+    return { status: 200, body: { ...base, next: nextStepFor(c, now), picked: { state: c.state, category: c.category } } };
+  }
   if (c.status === "queued") {
     const queuedJob = !!j && j.status === "queued";
     const age = queuedJob ? now - Date.parse(j.created_at) : 0;
