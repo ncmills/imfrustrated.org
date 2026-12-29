@@ -187,7 +187,7 @@ export default function RootLayout({
             "url": "https://imfrustrated.org",
             "logo": "https://imfrustrated.org/logo.svg",
             "email": "info@imfrustrated.org",
-            "sameAs": ["https://idonthaveawill.com", "https://aissdi.com", "https://doppelwriter.com"],
+            "sameAs": ["https://idonthaveawill.com", "https://aissdi.com"],
             "hasOfferCatalog": {
               "@type": "OfferCatalog",
               "name": "Free Legal Resources",

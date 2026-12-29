@@ -19,7 +19,7 @@ test("home page links /letter-chat and /letters", () => {
 const HOME_SECTIONS = [
   ["two-choice block (front door)", /Front door: exactly two ways to start/],
   ["sample-letter preview", /aria-label="Sample dispute letter preview"/],
-  ["three sister-site cards", /const tools:[\s\S]*idonthaveawill\.com[\s\S]*aissdi\.com[\s\S]*doppelwriter\.com[\s\S]*tools\.map\(/],
+  ["two sister-site cards", /const tools:[\s\S]*idonthaveawill\.com[\s\S]*aissdi\.com[\s\S]*tools\.map\(/],
   ["letter library + category chips", /letterCategories\.map\(/],
   ["parking cities", /featuredParkingCities\.map\(/],
   ["how it works", /<section id="how"/],

@@ -17,11 +17,11 @@ The site was redesigned from the old "warm editorial" look to **Breathing Room**
 
 ## Site surfaces
 
-- `/` — homepage. Sections in order: Hero (DIY message + dispute chips) → **"Everything IFDO gives you"** → How It Works (3 rings) → Testimonials → Contact (sage panel + intake form). The offerings section numbers all five things IFDO hands a visitor: **01** The Letter Library (featured, with per-category chips), **02** I Don't Have A Will, **03** A.I. SSDI, **04** DoppelWriter, **05** Ask a Volunteer Attorney. Landed 2026-08-07 in `d2ff645` — "rework homepage for immediate clarity (5-second test)".
+- `/` — homepage. Sections in order: Hero (DIY message + dispute chips) → **"Everything IFDO gives you"** → How It Works (3 rings) → Testimonials → Contact (sage panel + intake form). The offerings section numbers the three things IFDO hands a visitor: **01** The Letter Library (featured, with per-category chips), **02** I Don't Have A Will, **03** A.I. SSDI. Landed 2026-08-07 in `d2ff645` — "rework homepage for immediate clarity (5-second test)".
   - **The letter total and the per-category counts are DERIVED** from `src/data/letters` (`getAllLetters()` / `getAvailableCategories()` / `getLettersByCategory()`), not typed. Do not hardcode them back: they had already drifted once — the page said "74 letters" with Consumer at 18 when the library held 75 with Consumer at 19.
   - Testimonials are a 4-quote masonry wall of **real, named** quotes. (An older note here claimed they were folded into a single pull-quote — wrong; `b89f207` restored them as a wall.) Never invent quotes here — see `feedback_no_fabricated_social_proof`.
 - `/how-it-works` — three-chapter explainer for the volunteer-attorney conversation.
-- `/free-tools` — featured library page. Currently **four** cards: I Don't Have A Will, Letter Templates, A.I. SSDI, DoppelWriter. Add new tools as new featured cards here, and keep the set in sync with the homepage offerings section.
+- `/free-tools` — featured library page. Currently **three** cards: I Don't Have A Will, Letter Templates, A.I. SSDI. DoppelWriter is Nick's own product, not the nonprofit's: never list or link it here (ruling 2026-12-28). Add new tools as new featured cards here, and keep the set in sync with the homepage offerings section.
 - `/letters` + `/letters/[category]` + `/letters/[category]/[slug]` — the programmatic SEO letter-template library (added May 2026). See "Letter library" below.
 - `/letters/parking` + `/letters/parking/[city]` + `/letters/parking/[city]/[defense]` — the parking-ticket library. See "Parking library" below.
 - `/about`, `/faq` — supporting pages.

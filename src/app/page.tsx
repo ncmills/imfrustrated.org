@@ -84,7 +84,7 @@ const featuredParkingCities = [...parkingCities]
   .slice(0, 8);
 
 /* Self-help tools (sister sites). Letter Library + Ask-an-attorney are handled
- * separately below so all five offerings sit in one scannable section. */
+ * separately below so all three offerings sit in one scannable section. */
 const tools: {
   n: string;
   badge: string;
@@ -105,13 +105,6 @@ const tools: {
     name: "AISSDI",
     href: "https://aissdi.com",
     desc: "Denied Social Security disability? Estimate your approval odds, look up your assigned judge, and weigh your appeal — from public SSA data.",
-  },
-  {
-    n: "04",
-    badge: "Free voice rewriter",
-    name: "DoppelWriter",
-    href: "https://doppelwriter.com",
-    desc: "Make a form letter sound like you. Paste a draft and it rewrites the letter in your own voice — so it reads like a real person, not a template.",
   },
 ];
 
@@ -332,7 +325,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ─── Everything IFDO gives you (all five offerings, scannable) ─── */}
+        {/* ─── Everything IFDO gives you (all three offerings, scannable) ─── */}
         <section id="offerings" className="relative max-w-6xl mx-auto px-6 md:px-8 py-16 md:py-20">
           <Reveal className="text-center max-w-2xl mx-auto mb-12">
             <p className="font-accent italic text-xl text-clay">everything in one place</p>
@@ -340,7 +333,7 @@ export default function Home() {
               Everything IFDO gives you
             </h2>
             <p className="text-sage-2 mt-4 leading-relaxed">
-              Four free ways to handle a legal headache yourself &mdash; send a
+              Three free ways to handle a legal headache yourself &mdash; send a
               letter or use a self-help tool.
             </p>
           </Reveal>
@@ -414,8 +407,8 @@ export default function Home() {
             </div>
           </Reveal>
 
-          {/* Offerings 02–04 — self-help tools (sister sites) */}
-          <div className="grid md:grid-cols-3 gap-5">
+          {/* Offerings 02–03 — self-help tools (sister sites) */}
+          <div className="grid md:grid-cols-2 gap-5">
             {tools.map((t, i) => (
               <Reveal key={t.name} delay={((i + 2) as 2 | 3 | 4)}>
                 <a

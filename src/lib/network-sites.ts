@@ -3,9 +3,9 @@
  *
  * Network footers are siloed by topic so links stay topically relevant and don't
  * read as a cross-niche link scheme. Equity funnels UPSTREAM toward the highest-
- * priority site only. Cluster priority: aissdi > idonthaveawill > doppelwriter > imfrustrated.
+ * priority site only. Cluster priority: aissdi > idonthaveawill > imfrustrated.
  * This site (imfrustrated, priority 4) links ONLY to sites above it → aissdi,
- * idonthaveawill, doppelwriter (all three). Nick reconfirmed the one-way funnel
+ * idonthaveawill (both). Nick reconfirmed the one-way funnel
  * on 2026-08-18: it is deliberate, and it stays. Never add a Planning-cluster or
  * Peptide-cluster site here, and never a personal site.
  */
