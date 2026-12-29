@@ -16,7 +16,8 @@ test("no source that becomes a page names DoppelWriter", () => {
   assert.deepEqual(named(files), []);
 });
 
-const built = walk(".next/server/app").filter((f) => /\.(html|rsc|body|meta)$/.test(f));
+// A plain build writes pages under app/, the host's adapter (Next 16.3.8+) under route-cache/.
+const built = [".next/server/app", ".next/server/route-cache", ".next/server/pages"].flatMap(walk).filter((f) => /\.(html|rsc|body|meta)$/.test(f));
 
 test("no built page names DoppelWriter", { skip: built.length ? false : "no build here" }, () => {
   assert.ok(built.some((f) => f.endsWith(".html")), "build has no HTML pages");
