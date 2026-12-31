@@ -303,7 +303,8 @@ export const PLAIN_FACTS_MARK = "The facts, in my own words:";
 
 function plainFacts(k: Kind, inp: ComposeIn): string {
   const bullets = k.plainSaid.flatMap(([key, label]) => {
-    const v = factSentence(key, inp.answers[`${key}_more`] ?? inp.answers[key] ?? "");
+    const more = inp.answers[`${key}_more`];
+    const v = factSentence(key, (more && !BARE_ANSWER.test(more.trim()) ? more : inp.answers[key]) ?? "");
     return v ? [[label, v] as const] : [];
   });
   let out = k.plainIntro(inp).join(" ");
@@ -335,6 +336,8 @@ export function nextStepPhrase(s: string | null | undefined, fallback: string): 
   if (/attorney|lawyer|legal aid/i.test(t)) return "talk to a lawyer or legal aid office";
   return fallback;
 }
+/** A whole answer that only says yes, no or "not yet": nothing a letter can report. */
+const BARE_ANSWER = /^(?:yes|yeah|yep|no|nope|never|not yet|not really|i (?:have ?n[o'\u2019]t|did ?n[o'\u2019]t|have not|did not)(?: asked?)?)(?:[\s,]+not yet)?[\s.!]*$/i;
 /** D3: a yes/no reply or a bare fragment is not a fact. Returns the fact sentence, or null to leave the line out. */
 export function factSentence(key: string, v: string): string | null {
   const t = v.replace(/\s+/g, " ").trim();
@@ -344,6 +347,7 @@ export function factSentence(key: string, v: string): string | null {
     if (/^no\b/i.test(t)) return "You did not send me an itemized list of deductions.";
   }
   if (key === "tried" && /^(no one|nobody|none|nothing|no)\b/i.test(t)) return "I have not tried anything yet.";
+  if (BARE_ANSWER.test(t)) return null;
   if (key === "story") return stripSelfIntro(t) || null;
   return t || null;
 }
