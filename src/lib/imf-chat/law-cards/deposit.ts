@@ -532,6 +532,7 @@ export const DEPOSIT_CARDS: Record<string, DepositCard> = {
     "state": "WV",
     "status": "OK",
     "cite": "W. Va. Code § 37-6A-2(a); § 37-6A-1(7)",
+    "extra_urls": [{ "label": "W. Va. Code § 37-6A-1", "url": "https://code.wvlegislature.gov/37-6A-1/" }],
     "official_url": "https://code.wvlegislature.gov/37-6A-2/",
     "deadline_days": null,
     "deadline_quote": "within the applicable notice period, any security deposit held by the landlord, minus any deductions for damages or other charges, shall be delivered to the tenant ... \"Notice period\" means: (A) within 60 days of the termination of the tenancy; or (B) within 45 days of the occupation of the premise by a subsequent tenant, whichever time period is shorter.",
