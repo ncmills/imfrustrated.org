@@ -745,13 +745,16 @@ export function applyAnswer(facts: Facts, step: string, text: string, opts: Plan
 
 const money = (n: number) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 
+/** "an $800 deposit", "an $11,000 deposit", "a $1,100 deposit": the article follows how the number is read. */
+export const aDeposit = (n: number) => `${/^\$(8|(11|18)(?!\d))/.test(money(n)) ? "an" : "a"} ${money(n)} deposit`;
+
 /** One plain, correctable line: no ids, codes or all-caps. */
 export function confirmLine(f: Facts): string {
   const parts: string[] = [];
   if (f.counterparty) parts.push(f.counterparty);
   else if (f.counterparty_role) parts.push(`your ${f.counterparty_role}`);
   if (f.state && STATE_NAMES[f.state]) parts.push(STATE_NAMES[f.state]);
-  if (f.amount_usd != null) parts.push(f.category === "deposit" ? `a ${money(f.amount_usd)} deposit` : `${money(f.amount_usd)} at stake`);
+  if (f.amount_usd != null) parts.push(f.category === "deposit" ? aDeposit(f.amount_usd) : `${money(f.amount_usd)} at stake`);
   const dates = f.key_dates ?? [];
   const sameDay = (a: string, b: string) => a.toLowerCase().replace(/[^a-z0-9]/g, "").includes(b.toLowerCase().replace(/[^a-z0-9]/g, "")) || b.toLowerCase().replace(/[^a-z0-9]/g, "").includes(a.toLowerCase().replace(/[^a-z0-9]/g, ""));
   for (const d of dates) {
