@@ -487,10 +487,10 @@ export const DEPOSIT_CARDS: Record<string, DepositCard> = {
     "deadline_quote": "Upon termination of a rental agreement, a landlord shall return to the tenant the security deposit minus any amount applied to: (1) the payment of accrued rent; (2) the amount of damages that the landlord has suffered or will reasonably suffer by reason of the tenant's noncompliance with law or the rental agreement; and (3) unpaid utility or sewer charges that the tenant is obligated to pay under the rental agreement; all as itemized by the landlord with the amount due in a written notice that is delivered to the tenant not more than forty-five (45) days after termination of the rental agreement and delivery of possession.",
     "penalty_cite": "Ind. Code § 32-31-3-12(b)",
     "penalty_url": "https://iga.in.gov/laws/2026/ic/titles/32#32-31-3-12",
-    "penalty_quote": "a tenant may recover all of the security deposit due the tenant and reasonable attorney's fees",
+    "penalty_quote": "If a landlord fails to comply with subsection (a), a tenant may recover all of the security deposit due the tenant and reasonable attorney's fees.",
     "notice_cite": "Ind. Code § 32-31-3-12(a)",
     "notice_quote": "The landlord is not liable under this chapter until the tenant supplies the landlord in writing with a mailing address to which to deliver the notice and amount prescribed by this subsection.",
-    "verified_at": "2026-12-18"
+    "verified_at": "2026-12-31"
   },
   "OK": {
     "state": "OK",
@@ -501,8 +501,8 @@ export const DEPOSIT_CARDS: Record<string, DepositCard> = {
     "deadline_quote": "the landlord shall return the balance of the security deposit without interest to the tenant within forty-five (45) days after the termination of tenancy, delivery of possession and written demand by the tenant",
     "penalty_cite": "Okla. Stat. tit. 41, § 115(E)",
     "penalty_url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os41.pdf",
-    "penalty_quote": "the tenant may recover the damage and security deposit and prepaid rent, if any",
-    "verified_at": "2026-12-18"
+    "penalty_quote": "If a landlord or manager fails to comply with this section or fails to return any prepaid rent required to be paid to a tenant under this act, the tenant may recover the damage and security deposit and prepaid rent, if any.",
+    "verified_at": "2026-12-31"
   },
   "AL": {
     "state": "AL",
@@ -513,8 +513,8 @@ export const DEPOSIT_CARDS: Record<string, DepositCard> = {
     "deadline_quote": "(b) Upon termination of the tenancy, money held by the landlord as security may be applied to the payment of accrued rent and the amount of damages that the landlord has suffered by reason of the tenant’s noncompliance with Section 35-9A-301 all as itemized by the landlord in a written notice delivered to the tenant together with the amount due 60 days after termination of the tenancy and delivery of possession. (c) If the landlord does not refund the entire deposit, the landlord, within the 60-day period, shall provide the tenant an itemized list of amounts withheld.",
     "penalty_cite": "Ala. Code § 35-9A-201(f)",
     "penalty_url": "https://alaleg.gov/code-of-alabama?section=35-9A-201",
-    "penalty_quote": "the landlord shall pay the tenant double the amount of the tenant’s original deposit",
-    "verified_at": "2026-12-18"
+    "penalty_quote": "If the landlord fails to mail a timely refund or accounting within the 60-day period, the landlord shall pay the tenant double the amount of the tenant’s original deposit.",
+    "verified_at": "2026-12-31"
   },
   "NJ": {
     "state": "NJ",
@@ -525,8 +525,8 @@ export const DEPOSIT_CARDS: Record<string, DepositCard> = {
     "deadline_quote": "Within 30 days after the termination of the tenant's lease or licensee's agreement, the owner or lessee shall return by personal delivery, registered or certified mail the sum so deposited",
     "penalty_cite": "N.J.S.A. 46:8-21.1",
     "penalty_url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1/44365/44555",
-    "penalty_quote": "shall award recovery of double the amount of said moneys",
-    "verified_at": "2026-12-18"
+    "penalty_quote": "In any action by a tenant, licensee, executor, administrator or surviving spouse, or other person acting on behalf of a tenant, licensee, executor, administrator or surviving spouse, for the return of moneys due under this section, the court upon finding for the tenant, licensee, executor, administrator or surviving spouse shall award recovery of double the amount of said moneys, together with full costs of any action and, in the court's discretion, reasonable attorney's fees.",
+    "verified_at": "2026-12-31"
   },
   "WV": {
     "state": "WV",
@@ -535,10 +535,10 @@ export const DEPOSIT_CARDS: Record<string, DepositCard> = {
     "official_url": "https://code.wvlegislature.gov/37-6A-2/",
     "deadline_days": null,
     "deadline_quote": "within the applicable notice period, any security deposit held by the landlord, minus any deductions for damages or other charges, shall be delivered to the tenant ... \"Notice period\" means: (A) within 60 days of the termination of the tenancy; or (B) within 45 days of the occupation of the premise by a subsequent tenant, whichever time period is shorter.",
-    "penalty_cite": "W. Va. Code § 37-6A-5(a)(2)",
+    "penalty_cite": "W. Va. Code § 37-6A-5(a)",
     "penalty_url": "https://code.wvlegislature.gov/37-6A-5/",
-    "penalty_quote": "one and a half times the amount wrongfully withheld",
-    "verified_at": "2026-12-18"
+    "penalty_quote": "(a) If a landlord fails to comply with any of the provisions of this article, and such noncompliance is willful or not in good faith, the tenant is entitled to a judgment for: (1) The amount of any unreturned security deposit; and (2) Damages for annoyance or inconvenience resulting from the landlord's nonconformance equal to one and a half times the amount wrongfully withheld, unless the tenant owes rent to the landlord, in which case, the court shall order an amount equal to any amount awarded to the tenant pursuant to this subsection to be credited against any rent due to the landlord.",
+    "verified_at": "2026-12-31"
   },
   "WY": {
     "state": "WY",
@@ -548,8 +548,8 @@ export const DEPOSIT_CARDS: Record<string, DepositCard> = {
     "deadline_days": 30,
     "penalty_cite": "Wyo. Stat. Ann. § 1-21-1208",
     "penalty_url": "https://wyoleg.gov/statutes/compress/title01.pdf",
-    "verified_at": "2026-12-14",
+    "verified_at": "2026-12-31",
     "deadline_quote": "The balance of any deposit and prepaid rent and a written itemization of any deductions from the deposit together with reasons therefor, shall be delivered or mailed without interest to the renter within thirty (30) days after termination of the rental agreement or within fifteen (15) days after receipt of the renter's new mailing address, whichever is later.",
-    "penalty_quote": "...the renter may recover the full deposit and court costs."
+    "penalty_quote": "If the owner of a residential rental unit or his agent unreasonably fails to comply with subsection (a) or (b) of this section, the renter may recover the full deposit and court costs."
   }
 };
