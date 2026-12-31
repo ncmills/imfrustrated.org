@@ -8,6 +8,7 @@ import { CRISIS_CARD, RESOURCES_LINE, crisisTierTurns } from "./crisis";
 import { chatEnabled, chatIsPublic } from "./flags";
 import { notifyEmailField } from "./notify-email";
 import { redact } from "./redact";
+import { offSubject } from "./subject";
 import {
   NO_NAME_LINE, RECIPIENT_PROMPT, aiExtractPass, applyAnswer, resolveDeadline, resolveNextStep, confirmLine, guardFacts, isNameLike, mergeFacts, planNext, rulesExtract, stepsFor,
   type Answers, type ExtractPass, type Facts,
@@ -243,7 +244,7 @@ export async function handleCasePost(
     const text = String(raw);
     if (!text.trim() || text.length > TURN_MAX) return err(400, "turn_length");
     // Current + previous visitor text turn (a phrase split across two turns still stops).
-    const prev = [...c.turns].reverse().find((t) => TEXT_STEPS.has(t.step) && t.text)?.text;
+    const prev = [...c.turns].reverse().find((t) => (TEXT_STEPS.has(t.step) || t.step === "off_subject") && t.text)?.text;
     const tier = crisisTierTurns(text, prev);
     if (tier === "A") {
       await store.updateCase(c.id, { status: "crisis", stop_reason: "crisis_screen" });
@@ -286,6 +287,19 @@ export async function handleCasePost(
   } else {
     const r = redact(String(raw).trim());
     redacted = r.redacted;
+    // Job 1: off the subject -> the fixed line and the same question again. The text is kept only under
+    // "off_subject" (never a letter step), so the crisis screen above still sees a phrase split over two turns.
+    const off = offSubject(r.text);
+    if (off) {
+      const rest = turns.filter((t) => t.step !== "off_subject");
+      await store.updateCase(c.id, { turns: [...rest, { step: "off_subject", text: r.text, at }] });
+      log("off_subject", c.id);
+      const again = promptFor(step, factsFrom(c), c.category, offerBase(c.turns, now));
+      return {
+        status: 200,
+        body: { ok: true, status: "intake", next: { step, prompt: `${off}\n\n${again}`, kind: "text" }, ...(resources ? { resources: RESOURCES_LINE } : {}), ...(redacted ? { redacted: true } : {}) },
+      };
+    }
     // F4: each text step is kept once (a resend replaces it), and STORY_MAX caps the total of
     // ALL visitor text turns, so neither repeated steps nor spreading text across steps bypass it.
     const kept = turns.filter((t) => t.step !== step);
