@@ -169,7 +169,7 @@ export default async function ParkingCityPage({
             <div className="mt-7 bg-clay/10 border border-clay/30 rounded-2xl px-6 py-5">
               <p className="font-disp font-semibold text-sage text-lg">
                 {c.contestDeadlineDays > 0
-                  ? `You have about ${c.contestDeadlineDays} days from the date on the ticket.`
+                  ? `You have ${c.contestDeadlineExact ? "" : "about "}${c.contestDeadlineDays} days from the date on the ticket.`
                   : "Your deadline is the hearing date printed on your ticket."}
               </p>
               <p className="text-sage-2 text-base leading-[1.6] mt-1">{c.contestDeadlineNote}</p>

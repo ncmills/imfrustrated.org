@@ -49,6 +49,8 @@ export interface ParkingCity {
   submitInPerson?: string;
   howToContest: string[];
   contestDeadlineDays: number;
+  /** True only when the city's official page states this number exactly; otherwise the heading says "about". */
+  contestDeadlineExact?: boolean;
   contestDeadlineNote: string;
   penaltyNote: string;
   municipalCodeRefs: CodeRef[];

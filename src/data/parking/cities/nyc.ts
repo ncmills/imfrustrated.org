@@ -582,6 +582,7 @@ export const nycCity: ParkingCity = {
     "Any NYC Department of Finance business center — walk-in, first-come first-served, no appointment necessary, Monday–Friday 8:30 a.m.–4:30 p.m. Bring a valid driver's license, vehicle registration, and title or rental agreement. You do not need an attorney. If walk-in hours don't work, you can also schedule an in-person hearing via NYC's appointment system (nyc.gov/site/finance/about/make-an-appointment.page). Note: DOF states that appearing in person does not increase your chances of getting a ticket dismissed, and encourages online, mobile-app, or mail hearings to save time.",
   howToContest: cityHowToContest,
   contestDeadlineDays: 30,
+  contestDeadlineExact: true,
   contestDeadlineNote:
     "\"To dispute a parking ticket or camera violation, you must request a hearing within 30 days of the date the ticket or camera violation was issued to you to avoid paying late fees.\" The clock starts on the date the ticket was issued (not a later mailing date), and DOF states that contacting anyone other than the Department of Finance does not pause the deadline. Source: NYC DOF Dispute a Ticket FAQs, https://www.nyc.gov/site/finance/vehicles/dispute-a-ticket-faqs.page (also stated on https://www.nyc.gov/site/finance/vehicles/dispute-a-ticket.page: \"you must request a hearing within 30 days after the ticket was issued to avoid paying late penalties\").",
   penaltyNote:
