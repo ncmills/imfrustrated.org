@@ -60,7 +60,8 @@ const COPY = readFileSync(join(process.cwd(), "src/app/letter-chat/copy.ts"), "u
 
 test("resume: the UI uses the server's next step and shows the welcome-back line once", () => {
   assert.match(COPY, /export const WELCOME_BACK = "Welcome back\. Picking up where you left off\.";/);
-  assert.match(UI, /if \(!resumed\.current && p\.next\) \{\s*resumed\.current = true;\s*setLog\(\[\{ who: "bot", text: C\.WELCOME_BACK \}/);
+  // The picked state and topic lines (IF-02) are built between the latch and the first setLog.
+  assert.match(UI, /if \(!resumed\.current && p\.next\) \{\s*resumed\.current = true;\s*(?:const picked = [^\n]*\n\s*)?setLog\(\[\{ who: "bot", text: C\.WELCOME_BACK \}/);
   assert.doesNotMatch(UI, /restart at state/);
 });
 
